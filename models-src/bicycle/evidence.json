@@ -1,0 +1,441 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "benchmark",
+      "title": "Meijaard, Papadopoulos, Ruina and Schwab 2007 · Linearized dynamics equations for the balance and steer of a bicycle, Proc. R. Soc. A 463",
+      "url": "https://eklausmeier.lima-city.de/pdf/meijaard2007.pdf",
+      "location": "Table 1, Eqs. 5.3 and 6.1 to 6.4, Table 2, Fig. 3 and the text beside it",
+      "sha256": "31ad475a5fbd737e4d01d3db4da7d96397a314c8bc6469f1fbbd813e586a643f",
+      "accessed": "2026-12-23",
+      "recheckBy": "2027-12-23"
+    },
+    {
+      "id": "selfstable",
+      "title": "Kooijman, Meijaard, Papadopoulos, Ruina and Schwab 2011 · A bicycle can be self-stable without gyroscopic or caster effects, Science 332",
+      "url": "https://gwern.net/doc/technology/2011-koojiman.pdf",
+      "location": "Main text and supplement chapters 1, 2 and 6",
+      "sha256": "e5cc150f93435dc8f18445ed9c724016acff70e68bf07d56577614529496037e",
+      "accessed": "2026-12-23",
+      "recheckBy": "2027-12-23"
+    }
+  ],
+  "limits": [
+    "This is one benchmark bicycle with a rigid rider, not your bicycle. Other bicycles have other speed ranges, or none.",
+    "A real rider also balances by steering. This model shows only what the bicycle does with nobody in control.",
+    "The equations are for small angles. The run stops when lean or steer reaches 30 degrees. The final tumble is only a drawing.",
+    "The model leaves out tire softness, friction, air drag and slowing down. Speed stays constant.",
+    "The push is a lean rate of 40 degrees per second, chosen for this lesson. A different push changes how far the bike leans, not which speeds recover in these equations."
+  ],
+  "claims": [
+    {
+      "id": "self",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        6
+      ],
+      "text": "A bicycle with nobody steering can steer itself and recover from a fall.",
+      "basis": "The researchers say this about bicycles without a rider. A rigid rider with hands off is treated the same way.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "A riderless bicycle can automatically steer itself so as to recover from falls"
+      }
+    },
+    {
+      "id": "under",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "Steering toward a fall brings the wheels back under the rider.",
+      "basis": "This is how moving bicycles are balanced, with or without a rider in control.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "balance by steering toward a fall, which brings the wheels back under the rider"
+      }
+    },
+    {
+      "id": "range",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2,
+        3,
+        6
+      ],
+      "text": "This benchmark bicycle balances itself only from about 4.3 m/s to 6 m/s.",
+      "basis": "In exact numbers the range is 4.292 to 6.024 m/s, or 15.45 to 21.69 km/h.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "speed range from about 4.3 m/s to 6 m/s"
+      }
+    },
+    {
+      "id": "fast",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Above the upper speed limit the bicycle becomes mildly unstable.",
+      "basis": "The unstable motion there grows without wobbling. At 30 km/h it grows by about 15 percent each second.",
+      "sources": [
+        "benchmark"
+      ],
+      "passages": {
+        "benchmark": "capsize speed, and the bicycle becomes"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "text": "The lean, steering and road track after the push come from the published equations.",
+      "basis": "The benchmark matrices are solved in small time steps. The guided examples run at 18, 12 and 30 kilometers per hour. Tests confirm nine published eigenvalues from Table 2."
+    },
+    {
+      "id": "locked",
+      "kind": "sourced",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "With locked steering a moving bicycle falls exactly as a standing one does.",
+      "basis": "The turning effect of the spinning wheels is taken up by the road, so it cannot hold the bicycle up.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "A bicycle with locked steering falls over when moving forward exactly as it does when not rolling"
+      }
+    },
+    {
+      "id": "helps",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Wheel spin and trail are often important helpers.",
+      "basis": "Taking either one away from this benchmark bicycle removes its ability to balance itself. The weight of the front part matters too.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "both are often important contributors"
+      }
+    },
+    {
+      "id": "neither",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Neither wheel spin nor trail is needed in every bicycle that balances itself.",
+      "basis": "The researchers built a special bicycle with the spin effect cancelled and slightly negative trail. It recovered from a push.",
+      "sources": [
+        "selfstable"
+      ],
+      "passages": {
+        "selfstable": "neither gyroscopic torques nor trail are necessary"
+      }
+    },
+    {
+      "id": "trail8",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The trail of this bicycle is 0.08 m.",
+      "basis": "Table 1 lists it. In centimeters that is 8 cm. The teal line is the steering line and the short bar on the road is the trail.",
+      "sources": [
+        "benchmark"
+      ],
+      "passages": {
+        "benchmark": "1.02 m 0.08 m"
+      }
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The wooden rider, frame tubes, road tiles and final tumble are drawing choices.",
+      "basis": "Wheelbase, wheel sizes, steering angle and trail follow Table 1. Lean and steer angles are not exaggerated."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "With free steering, whole speeds from 16 to 21 km/h recover.",
+      "basis": "16 km/h is 4.44 m/s and 21 km/h is 5.83 m/s, both inside 4.292 to 6.024 m/s. 15 km/h is 4.17 m/s and 22 km/h is 6.11 m/s, both outside.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "steerFree",
+          "eq": 1
+        },
+        {
+          "field": "speedKmh",
+          "min": 16,
+          "max": 21
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run",
+        "self"
+      ],
+      "narration": [
+        "drawing",
+        "run",
+        "locked"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "self",
+        "under"
+      ],
+      "narration": [
+        "run",
+        "under"
+      ],
+      "callout.0": [
+        "self"
+      ],
+      "callout.1": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "range"
+      ],
+      "narration": [
+        "range",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "fast"
+      ],
+      "narration": [
+        "fast",
+        "run"
+      ],
+      "callout.0": [
+        "run",
+        "fast"
+      ]
+    },
+    {
+      "title": [
+        "locked"
+      ],
+      "narration": [
+        "locked"
+      ],
+      "callout.0": [
+        "locked",
+        "drawing"
+      ],
+      "callout.1": [
+        "locked"
+      ]
+    },
+    {
+      "title": [
+        "neither",
+        "helps"
+      ],
+      "narration": [
+        "helps",
+        "neither",
+        "trail8"
+      ],
+      "callout.0": [
+        "trail8"
+      ]
+    },
+    {
+      "title": [
+        "self",
+        "range"
+      ],
+      "narration": [
+        "range",
+        "self"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "range"
+      ],
+      "callout.0": [
+        "self",
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "speed-16",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "speedKmh": 16
+      },
+      "accepted": true,
+      "basis": "16 / 3.6 = 4.444 m/s, above 4.292",
+      "checks": [
+        {
+          "field": "steerFree",
+          "eq": 1
+        },
+        {
+          "field": "speedKmh",
+          "eq": 16
+        },
+        {
+          "field": "speedMs",
+          "min": 4.438444444444444,
+          "max": 4.450444444444445
+        }
+      ]
+    },
+    {
+      "id": "speed-21",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "speedKmh": 21
+      },
+      "accepted": true,
+      "basis": "21 / 3.6 = 5.833 m/s, below 6.024",
+      "checks": [
+        {
+          "field": "steerFree",
+          "eq": 1
+        },
+        {
+          "field": "speedKmh",
+          "eq": 21
+        },
+        {
+          "field": "speedMs",
+          "min": 5.827333333333333,
+          "max": 5.839333333333333
+        }
+      ]
+    },
+    {
+      "id": "speed-15",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "speedKmh": 15
+      },
+      "accepted": false,
+      "basis": "15 / 3.6 = 4.167 m/s, below 4.292",
+      "checks": [
+        {
+          "field": "steerFree",
+          "eq": 1
+        },
+        {
+          "field": "speedKmh",
+          "eq": 15
+        },
+        {
+          "field": "speedMs",
+          "min": 4.160666666666667,
+          "max": 4.172666666666667
+        }
+      ]
+    },
+    {
+      "id": "speed-22",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "speedKmh": 22
+      },
+      "accepted": false,
+      "basis": "22 / 3.6 = 6.111 m/s, above 6.024",
+      "checks": [
+        {
+          "field": "steerFree",
+          "eq": 1
+        },
+        {
+          "field": "speedKmh",
+          "eq": 22
+        },
+        {
+          "field": "speedMs",
+          "min": 6.1051111111111105,
+          "max": 6.117111111111111
+        }
+      ]
+    },
+    {
+      "id": "locked-fall",
+      "claim": "run",
+      "step": 4,
+      "variant": "locked",
+      "params": {
+        "speedKmh": 18
+      },
+      "basis": "Locked steering leaves one equation, a falling pendulum. Growth rate w is the square root of 9.81 x 80.95 / 80.817, or 3.135 per second. Lean is 40 / w x sinh(w t), which reaches 30 degrees at 0.508 s.",
+      "checks": [
+        {
+          "field": "fallSec",
+          "min": 0.45,
+          "max": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "poroelastic",
+      "title": "Waszkiewicz et al. · Under pressure: poroelastic regulation of flow in espresso brewing (arXiv v2)",
+      "url": "https://arxiv.org/abs/2512.21528v2",
+      "location": "Fig. 1D, Sec. II.A, Sec. III.A Eq. 16, Sec. IV Figs. 5 and 6",
+      "accessed": "2026-12-23",
+      "sha256": "298439e207ac74f925b147e4112e5e77fdb15eb77c5901de7a88a4adf12b0bd4",
+      "recheckBy": "2027-12-23"
+    },
+    {
+      "id": "cameron",
+      "title": "Cameron et al. 2020 · Systematically Improving Espresso, Matter",
+      "url": "https://www.osti.gov/servlets/purl/1973594",
+      "location": "Introduction and Fig. 4",
+      "accessed": "2026-12-23",
+      "sha256": "127a5e83eaed9c00ebc03f13cb0f6d78fc374b227abbcc47f8199d80ccbbbcb7",
+      "recheckBy": "2027-12-23"
+    },
+    {
+      "id": "asme",
+      "title": "ASME · How Espresso Machines Work: The Engineering Inside",
+      "url": "https://www.asme.org/topics-resources/content/how-espresso-machines-work-the-engineering-inside",
+      "location": "Opening section on key components",
+      "accessed": "2026-12-23",
+      "sha256": "069eca9e98f6b3108ecca2e5da18612442ab66b583ade6b7c78dfebd38a14fe8",
+      "recheckBy": "2027-12-23"
+    }
+  ],
+  "limits": [
+    "Pressure data come from one coffee at one grind, read by eye from a published chart. Other coffees will peak elsewhere.",
+    "Settled flow was measured near 100 seconds, after a normal shot has ended. The cup shows 20 seconds at that flow, not a real shot from the first drop.",
+    "The grind trend comes from a second study at 6 bar with a different grinder, dose and machine. It is based on whole shot times and is applied here to settled flow at every pressure, which is an assumption.",
+    "Pressure means pressure at the coffee. The gauge is drawn at the regulator, where real pressure is higher. Grind size is a percentage of a grinder setting, not a particle size.",
+    "The model covers flow only. It does not predict taste, strength, clogging or uneven flow."
+  ],
+  "claims": [
+    {
+      "id": "path",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "text": "Water flows from the pump through a pressure regulator and a heat exchanger into the brewing group.",
+      "basis": "The first study describes this path for its heat-exchanger machine. Other machines arrange these parts differently.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "Water flows from the pump via pressure regulator, then through a heat exchanger"
+      }
+    },
+    {
+      "id": "tank",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "The pump draws water from the reservoir.",
+      "basis": "The drawing calls the reservoir a tank.",
+      "sources": [
+        "asme"
+      ],
+      "passages": {
+        "asme": "the pump, which draws water from the reservoir"
+      }
+    },
+    {
+      "id": "nine-bar",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "Espresso commonly uses water pressure around 9 bar.",
+      "basis": "This is a common practice, not a physical requirement.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "high pressure, commonly around 9 bar"
+      }
+    },
+    {
+      "id": "store",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "A large amount of water in the boiler is kept hot and heats fresh water in the exchanger.",
+      "basis": "The study says the hot store gives repeatable conditions. The drawing shows the exchanger as a straight tube.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "large amount of water in a boiler is kept at high temperature"
+      }
+    },
+    {
+      "id": "group",
+      "kind": "sourced",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "In the brewing group water passes a shower screen, the coffee grounds and the basket sieve, then reaches the cup.",
+      "basis": "The drawing follows this order. The study also calls the shower screen a dispersion screen.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "water passes through a shower screen then the coffee grounds and filter basket sieve"
+      }
+    },
+    {
+      "id": "low-pressure",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "At low pressure the long-time flow rises almost linearly with pressure.",
+      "basis": "The study reports this below about 5 bar.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "linear response is seen at low brewing pressures"
+      }
+    },
+    {
+      "id": "squeeze",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "Pressure deforms the coffee bed and shrinks the spaces between grains, which resists flow.",
+      "basis": "This is the authors' main proposed mechanism. They also discuss moving fine particles, jamming and preferred flow paths. Their squeeze model levels off and does not reproduce the measured fall. The drawn compression is exaggerated.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "reduction of inter-pore spaces poses additional resistance to flow"
+      }
+    },
+    {
+      "id": "finer",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Grinding finer decreases the flow rate.",
+      "basis": "This holds while water passes evenly through the bed.",
+      "sources": [
+        "cameron"
+      ],
+      "passages": {
+        "cameron": "grinding ﬁner, packing the bed more tightly"
+      }
+    },
+    {
+      "id": "grind-rule",
+      "kind": "estimated",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "The model applies the measured 6 bar grind trend at every pressure.",
+      "basis": "Shot time is read as 31.04 minus 11.3 times the change in setting from 1.7. The setting 1.7 is called 100%. Combining two studies with different coffee and machines is an assumption."
+    },
+    {
+      "id": "clog",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Very fine grinds can partly clog and make the flow uneven.",
+      "basis": "The study describes too many fine particles, clumps and uneven density.",
+      "sources": [
+        "cameron"
+      ],
+      "passages": {
+        "cameron": "partially clogged ﬂow is operative when there are too many ﬁnes"
+      }
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Part shapes, sizes, pump internals, grain sizes, water colors and flow speeds are drawing choices.",
+      "basis": "The basket keeps the study's 58 mm by 14 mm proportions. The grains are drawn far larger than real grounds."
+    },
+    {
+      "id": "fell",
+      "kind": "sourced",
+      "steps": [
+        0,
+        4,
+        6
+      ],
+      "text": "In the tests, raising a low pressure increased the flow, while raising a high pressure decreased it.",
+      "basis": "Fig. 5C shows the trend over time and Fig. 6 shows it for settled flow. The authors' own fitted curve levels off and does not reproduce the fall.",
+      "sources": [
+        "poroelastic"
+      ],
+      "passages": {
+        "poroelastic": "this is contrasted with opposite trend for large pressures"
+      }
+    },
+    {
+      "id": "peak",
+      "kind": "estimated",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "Settled flow peaked at about 4.5 to 5 bar and was lower at each higher pressure tested.",
+      "basis": "Read by eye from the points in Fig. 6: 2.06 g/s at 4.5 bar, 1.83 at 8.7 and 1.59 at 12.4. Expect reading errors of a few hundredths. One coffee and one grind were tested."
+    },
+    {
+      "id": "cup-rule",
+      "kind": "estimated",
+      "steps": [
+        4,
+        5,
+        6
+      ],
+      "text": "The cup shows 20 seconds at the settled flow for the chosen settings.",
+      "basis": "Mass is flow times 20 s. Flow comes from straight lines between the measured points. A real shot starts slowly, so this is not a full shot."
+    },
+    {
+      "id": "coarser",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "With a coarser grind setting, shots were shorter.",
+      "basis": "Measured at 6 bar with a different grinder and dose. The text calls the trend linear. The caption of Fig. 4A calls it inversely proportional, but the plotted points follow a straight line, so the model uses the line.",
+      "sources": [
+        "cameron"
+      ],
+      "passages": {
+        "cameron": "a coarser grind setting resulting in shorter shot times"
+      }
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "On the reference grind, only 5 bar brings the cup to 40 g on this slider.",
+      "basis": "At 5 bar flow is 2.06 minus 0.12 times 0.5 / 1.1, or 2.005 g/s. Twenty seconds gives 40.1 g. At 4 bar it is 36.0 g and at 6 bar 38.7 g.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "grindPct",
+          "eq": 100
+        },
+        {
+          "field": "cupGrams",
+          "min": 40
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "path",
+        "group"
+      ],
+      "narration": [
+        "path",
+        "store",
+        "group",
+        "fell"
+      ],
+      "callout.0": [
+        "group",
+        "drawing"
+      ],
+      "callout.1": [
+        "store",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "nine-bar",
+        "path"
+      ],
+      "narration": [
+        "tank",
+        "path",
+        "nine-bar"
+      ],
+      "callout.0": [
+        "path",
+        "drawing"
+      ],
+      "callout.1": [
+        "path",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "store"
+      ],
+      "narration": [
+        "path",
+        "store",
+        "drawing"
+      ],
+      "callout.0": [
+        "store",
+        "drawing"
+      ],
+      "callout.1": [
+        "path",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "group"
+      ],
+      "narration": [
+        "group"
+      ],
+      "callout.0": [
+        "group",
+        "drawing"
+      ],
+      "callout.1": [
+        "group",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "fell",
+        "peak"
+      ],
+      "narration": [
+        "low-pressure",
+        "peak",
+        "fell",
+        "squeeze"
+      ],
+      "callout.0": [
+        "squeeze",
+        "drawing"
+      ],
+      "callout.1": [
+        "cup-rule",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "finer",
+        "coarser"
+      ],
+      "narration": [
+        "finer",
+        "coarser",
+        "grind-rule",
+        "clog"
+      ],
+      "callout.0": [
+        "finer",
+        "drawing"
+      ],
+      "callout.1": [
+        "cup-rule",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "cup-rule"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "fell"
+      ],
+      "callout.0": [
+        "target",
+        "drawing"
+      ],
+      "callout.1": [
+        "peak",
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "five-bar",
+      "claim": "target",
+      "step": 6,
+      "variant": "reference",
+      "params": {
+        "pressureBar": 5,
+        "grindPct": 100
+      },
+      "accepted": true,
+      "basis": "2.06 - 0.12 x 0.5 / 1.1 = 2.0055 g/s. Times 20 s is 40.11 g.",
+      "checks": [
+        {
+          "field": "pressureBar",
+          "eq": 5
+        },
+        {
+          "field": "cupGrams",
+          "min": 40.04,
+          "max": 40.18
+        }
+      ]
+    },
+    {
+      "id": "four-bar",
+      "claim": "target",
+      "step": 6,
+      "variant": "reference",
+      "params": {
+        "pressureBar": 4,
+        "grindPct": 100
+      },
+      "accepted": false,
+      "basis": "1.64 + 0.42 x 0.3 / 0.8 = 1.7975 g/s. Times 20 s is 35.95 g.",
+      "checks": [
+        {
+          "field": "pressureBar",
+          "eq": 4
+        },
+        {
+          "field": "cupGrams",
+          "min": 35.88,
+          "max": 36.02
+        }
+      ]
+    },
+    {
+      "id": "six-bar",
+      "claim": "target",
+      "step": 6,
+      "variant": "reference",
+      "params": {
+        "pressureBar": 6,
+        "grindPct": 100
+      },
+      "accepted": false,
+      "basis": "1.94 - 0.02 x 0.4 / 1.15 = 1.9330 g/s. Times 20 s is 38.66 g.",
+      "checks": [
+        {
+          "field": "pressureBar",
+          "eq": 6
+        },
+        {
+          "field": "cupGrams",
+          "min": 38.59,
+          "max": 38.73
+        }
+      ]
+    },
+    {
+      "id": "twelve-bar",
+      "claim": "target",
+      "step": 6,
+      "variant": "reference",
+      "params": {
+        "pressureBar": 12,
+        "grindPct": 100
+      },
+      "accepted": false,
+      "basis": "1.78 - 0.19 x 1.6 / 2 = 1.628 g/s. Times 20 s is 32.56 g.",
+      "checks": [
+        {
+          "field": "pressureBar",
+          "eq": 12
+        },
+        {
+          "field": "cupGrams",
+          "min": 32.49,
+          "max": 32.63
+        }
+      ]
+    },
+    {
+      "id": "coarse-five",
+      "claim": "target",
+      "step": 6,
+      "variant": "reference",
+      "params": {
+        "pressureBar": 5,
+        "grindPct": 120
+      },
+      "accepted": false,
+      "basis": "Setting 2.04 gives 31.04 - 11.3 x 0.34 = 27.198 s. 40.11 x 31.04 / 27.198 = 45.78 g, but the grind moved.",
+      "checks": [
+        {
+          "field": "pressureBar",
+          "eq": 5
+        },
+        {
+          "field": "cupGrams",
+          "min": 45.71,
+          "max": 45.85
+        }
+      ]
+    }
+  ]
+}
