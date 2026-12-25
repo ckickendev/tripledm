@@ -1,0 +1,11 @@
+# Copy this file to .dev.vars. It is only for your own computer.
+# DEV_LOGIN allows sign-in with any name, on localhost only.
+DEV_LOGIN=true
+ADMIN_IDS=dev:admin
+
+# Optional, to test real GitHub sign-in:
+# GITHUB_CLIENT_ID=
+# GITHUB_CLIENT_SECRET=
+
+# For the AI builder. Any 32 or more random characters. Put the same value in runner/.env.
+# RUNNER_TOKEN=

@@ -1,0 +1,33 @@
+{
+  "title": "Moving bicycle",
+  "question": "If you lock the handlebars, can the spinning wheels alone keep a moving bicycle up?",
+  "correct": "no",
+  "tryIt": "Choose Locked steering and try any speed. Then choose Free steering and compare 12, 18 and 30 km/h.",
+  "answerTitle": "The bike must be free to steer",
+  "answer": [
+    "With locked steering, a moving bike falls exactly like a bike that stands still. The spin of the wheels cannot hold it up by itself.",
+    "With free steering, the front wheel can turn into the fall by itself. That moves the wheels back under the weight. This bike saves itself from 16 to 21 km/h.",
+    "Wheel spin still helps the front wheel turn. So does trail, the small gap where the tire touches the road behind the steering line. But researchers built a special bike without the spin effect or trail, and it still balanced."
+  ],
+  "aiMistakes": [
+    "The first scene cut off the rider's head and hid the front wheel behind the graph.",
+    "The push arrow stayed on the screen long after the push. It now shows only during the push.",
+    "Some labels pointed at empty space beside the bike. They were moved to the right parts.",
+    "One sentence said that locked wheels cannot turn, but they still spin. It now says that the front wheel cannot turn left or right."
+  ],
+  "limits": [
+    "This is one bicycle from a study, with a stiff rider who never moves. Your bike will have different speeds.",
+    "A real rider also steers to balance. This model shows only what the bike does by itself.",
+    "The math is for small angles. The run stops at 30 degrees, and the final fall is only a drawing.",
+    "It leaves out soft tires, friction and air. The speed never drops.",
+    "The size of the push was chosen for this lesson."
+  ],
+  "sources": [
+    { "title": "Linearized dynamics equations for the balance and steer of a bicycle: a benchmark and review", "url": "https://eklausmeier.lima-city.de/pdf/meijaard2007.pdf", "note": "Meijaard et al., 2007. The bicycle, the equations and the speed limits. This link is a copy on another website." },
+    { "title": "A bicycle can be self-stable without gyroscopic or caster effects", "url": "https://gwern.net/doc/technology/2011-koojiman.pdf", "note": "Kooijman et al., Science, 2011. Locked steering and the special bike. This link is a copy on another website." }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare its equations with nine published numbers. No second AI and no human expert has reviewed it."
+}

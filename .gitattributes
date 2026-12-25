@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/models/**/model.html -text
+*.jpg binary
+*.woff2 binary

@@ -1,0 +1,55 @@
+{
+  "title": "Espresso machine",
+  "question": "Does more pressure always make espresso flow faster?",
+  "correct": "no",
+  "tryIt": "Move Pressure to 5, then 9, then 12 bar, and watch the cup.",
+  "answerTitle": "In these tests, the flow peaked near 5 bar",
+  "answer": [
+    "After that, more pressure made it slower. One explanation is that coffee is soft. High pressure squeezes the coffee bed, and the gaps between the grains get smaller. So the water has less room to pass.",
+    "The researchers also discuss other causes, like tiny particles moving and blocking the path. Their own squeeze model levels off. It does not reproduce the measured fall."
+  ],
+  "chart": {
+    "intro": "Coffee in the cup after 20 seconds of settled flow, at the reference grind.",
+    "unit": "g",
+    "goal": 40,
+    "goalText": "The line marks 40 g, like the teal ring on the cup in the model.",
+    "rows": [
+      { "label": "2 bar", "value": 12.5 },
+      { "label": "5 bar", "value": 40.1 },
+      { "label": "9 bar", "value": 36.4 },
+      { "label": "12 bar", "value": 32.6 }
+    ]
+  },
+  "sections": [
+    {
+      "title": "What about grind size?",
+      "text": [
+        "This one works the way you might expect. At 9 bar, the finest setting gives 29.9 g and the coarsest gives 46.5 g. The reference grind gives 36.4 g.",
+        "In real life, very fine coffee can also clog, and the water flows unevenly. This model does not show that."
+      ]
+    }
+  ],
+  "aiMistakes": [
+    "The first version said that 12 bar gives more coffee than 6. The AI had followed the theory line in a chart. The real measurements, the dots, go down.",
+    "It also made the grind effect too strong. It trusted a sentence under a chart and did not check the chart itself.",
+    "A separate AI reviewer read the points on the chart and rejected the model. Then it was rebuilt with the real measurements."
+  ],
+  "reviewNote": "This model is still a draft. AI reviewers passed the physics in the second round. Some visual fixes and wording edits came later and have not been reviewed again. No human expert has reviewed it.",
+  "limits": [
+    "The pressure data come from one coffee at one grind, read by eye from a published chart. Other coffees will peak elsewhere.",
+    "Settled flow was measured near 100 seconds, after a normal shot has ended. The cup shows 20 seconds at that flow, not a real shot.",
+    "The grind trend comes from a second study at 6 bar, with a different grinder, dose and machine. Using it at every pressure is an assumption.",
+    "Pressure means pressure at the coffee. Grind size is a percentage of a grinder setting, not a particle size.",
+    "It covers flow only. It says nothing about taste or strength. Fastest does not mean best.",
+    "Shapes, sizes, colours and flow speeds are drawing choices. The grains are drawn far larger than real ones."
+  ],
+  "sources": [
+    { "title": "Under pressure: poroelastic regulation of flow in espresso brewing", "url": "https://arxiv.org/abs/2512.21528v2", "note": "Waszkiewicz et al., arXiv. The pressure data and the water path." },
+    { "title": "Systematically Improving Espresso", "url": "https://doi.org/10.1016/j.matt.2019.12.019", "note": "Cameron et al., Matter, 2020. The grind trend." },
+    { "title": "How Espresso Machines Work: The Engineering Inside", "url": "https://www.asme.org/topics-resources/content/how-espresso-machines-work-the-engineering-inside", "note": "ASME. The pump and the water tank." }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1). Full texts are on the credits page.",
+  "startHash": "step=0&p.pressureBar=5"
+}
