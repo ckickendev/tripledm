@@ -1,0 +1,524 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "wassenbergh",
+      "title": "Van Wassenbergh et al. 2022 · Woodpeckers minimize cranial absorption of shocks, Current Biology 32, 3189-3194",
+      "url": "https://medialibrary.uantwerpen.be/files/13304/173c49f8-4e85-406c-be93-989b0c46012a.pdf",
+      "location": "Results, Figures 2 to 4, Discussion and STAR Methods, Mathematical models of pecking",
+      "sha256": "0e79439531cdae48aa19f68f4bd1aadc3ea3d393ac209574533ad2f3f7a88151",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "farah",
+      "title": "Farah et al. 2018 · Tau accumulations in the brains of woodpeckers, PLoS ONE 13(2): e0191526",
+      "url": "https://doi.org/10.1371/journal.pone.0191526",
+      "location": "Abstract, Results and Discussion",
+      "sha256": "50c005fae7ddd09f054db4a46ab54c4b286bb6e5a9645bc1b085e114c8285f22",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The head is two parts on one straight line with one spring between them. The published model also has a turning neck. This one leaves it out.",
+    "The paper does not print the mass of the beak. The model uses 6 grams, which is an estimate. With 4 to 10 grams the jolts move by up to about 15 percentage points.",
+    "The spring gives all its energy back. The paper also tested a damper and found no benefit for equal holes.",
+    "Speed and wood are those of one black woodpecker study. Other birds and other wood give other numbers.",
+    "The model shows how hard the head stops. It says nothing about pain, headaches or long-term harm."
+  ],
+  "claims": [
+    {
+      "id": "speed",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "The head hits the wood at the mean speed measured for black woodpeckers.",
+      "basis": "The speed is 3.8 m/s. The study filmed two black woodpeckers.",
+      "passages": {
+        "wassenbergh": "overall mean impact velocity measured in our study for D. martius"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "stop",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "text": "A stiff head stops in about 4 thousandths of a second and makes a hole of 10.9 mm.",
+      "basis": "The run gives 4.1 ms. The paper tuned its model to 3.7 ms and to a peak of 1700 m/s2, and this model gives 1859 m/s2.",
+      "when": "preset",
+      "variant": "push",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.9
+        },
+        {
+          "field": "jolt",
+          "eq": 1859
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The beak, the head and the graph follow a calculated hit.",
+      "basis": "Mass 62.9 g from a push of 30 N that gives 477 m/s2. The wood force grows by 13000 N per metre of depth. The spring joins beak and head."
+    },
+    {
+      "id": "idea",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        3
+      ],
+      "text": "Many people thought that the skull is a shock absorber, and it inspired helmets.",
+      "basis": "The paper calls this a common assumption and tests it.",
+      "passages": {
+        "wassenbergh": "The skull of a woodpecker is hypothesized to serve as a shock absorber"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "soft",
+      "kind": "simulated",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "With the softest spring and the same push, the largest jolt falls by 17% and the hole is 16% shallower.",
+      "basis": "The run gives a jolt of 83% and a depth of 84% of the stiff head.",
+      "when": "preset",
+      "variant": "push",
+      "checks": [
+        {
+          "field": "joltPct",
+          "eq": 83
+        },
+        {
+          "field": "depthPct",
+          "eq": 84
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "kind": "sourced",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "In the published model, softer springs lower the jolt on the brain but cost depth.",
+      "basis": "Figure 3B of the paper.",
+      "passages": {
+        "wassenbergh": "brain deceleration would be reduced considerably, though at the expense of penetration depth"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "equal",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "text": "For a hole as deep as before, the softest spring needs 27% more energy, and the jolt is 5% below that of the stiff head.",
+      "basis": "The run gives 127% of the energy and 95% of the jolt. The push grows with the square of the speed. The curve has a second peak near the end.",
+      "when": "preset",
+      "variant": "hole",
+      "checks": [
+        {
+          "field": "energyPct",
+          "eq": 127
+        },
+        {
+          "field": "joltPct",
+          "eq": 95
+        }
+      ]
+    },
+    {
+      "id": "nobenefit",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "The published model finds no benefit for the brain when the holes are equally deep.",
+      "basis": "This model shows a small gain of 5% at the softest setting, the paper shows none.",
+      "passages": {
+        "wassenbergh": "causes a second deceleration peak around the time the head comes to a stop"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "films",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "The team used 109 videos and tracked the beak and the eye.",
+      "basis": "Six woodpeckers of three species. Little or no shock absorption was seen.",
+      "passages": {
+        "wassenbergh": "We used 109 videos to perform frame-by-frame tracking of two landmarks on the beak, one on the eye"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "hammer",
+      "kind": "sourced",
+      "steps": [
+        3,
+        6
+      ],
+      "text": "Woodpecker heads work as stiff hammers during pecking.",
+      "basis": "This is the main result of the paper.",
+      "passages": {
+        "wassenbergh": "the heads of woodpeckers function as stiff hammers during pecking"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "small",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "At the hardest hits, the three species reach only 60%, 39%, and 50% of the brain pressure at the human concussion level.",
+      "basis": "This is a computer estimate of pressure. It is not a measurement inside a living bird. The paper explains it with the size and shape of the braincase.",
+      "passages": {
+        "wassenbergh": "respectively, experience only 60%, 39%, and 50% of this pressure"
+      },
+      "sources": [
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "tau",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Silver marks were found in 8 out of the 10 woodpeckers studied.",
+      "basis": "In people such tau deposits are seen in ageing and in brain disease.",
+      "passages": {
+        "farah": "Positive silver accumulations were identified in 8 out of the 10 woodpeckers studied"
+      },
+      "sources": [
+        "farah"
+      ]
+    },
+    {
+      "id": "open",
+      "kind": "disputed",
+      "steps": [
+        5
+      ],
+      "text": "Whether pecking harms the brain is not settled.",
+      "basis": "One team calculates that the brain is safe from concussion. The other found tau and could not say if it is harmful or if pecking causes it. This model takes no side.",
+      "passages": {
+        "farah": "It is not known from our study whether the tau accumulations are pathological",
+        "wassenbergh": "woodpeckers’ brains are still safe below the threshold of concussions known for primate brains"
+      },
+      "sources": [
+        "farah",
+        "wassenbergh"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The toy head, the spring, the rail, the window to the brain and the slow motion are drawing choices.",
+      "basis": "Movements in the tree are drawn at the same scale as the ruler. The gap for the spring is much larger than anything in a real skull."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The hole must be at least 10.8 mm deep with the same push.",
+      "basis": "The limit was chosen for this lesson. Only the two stiffest settings reach it.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "depthMm",
+          "min": 10.8,
+          "max": 11
+        },
+        {
+          "field": "sameHole",
+          "eq": 0
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run",
+        "drawing"
+      ],
+      "narration": [
+        "speed",
+        "stop",
+        "idea",
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "soft",
+        "cost"
+      ],
+      "narration": [
+        "soft",
+        "cost",
+        "idea"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "equal",
+        "nobenefit"
+      ],
+      "narration": [
+        "equal",
+        "nobenefit"
+      ]
+    },
+    {
+      "title": [
+        "films",
+        "hammer"
+      ],
+      "narration": [
+        "films",
+        "hammer",
+        "idea"
+      ]
+    },
+    {
+      "title": [
+        "small"
+      ],
+      "narration": [
+        "small"
+      ]
+    },
+    {
+      "title": [
+        "open"
+      ],
+      "narration": [
+        "tau",
+        "open"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "target",
+        "soft",
+        "cost",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "hammer"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "run-50",
+      "claim": "run",
+      "step": 1,
+      "variant": "push",
+      "params": {
+        "stiff": 50
+      },
+      "basis": "Independent run with another method in the tests",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.4
+        },
+        {
+          "field": "joltPct",
+          "eq": 89
+        }
+      ]
+    },
+    {
+      "id": "stiff-200",
+      "claim": "target",
+      "step": 6,
+      "variant": "push",
+      "params": {
+        "stiff": 200
+      },
+      "accepted": true,
+      "basis": "Peak squeeze is only 0.7 mm, so little energy is lost",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.8
+        },
+        {
+          "field": "sameHole",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "stiff-100",
+      "claim": "target",
+      "step": 6,
+      "variant": "push",
+      "params": {
+        "stiff": 100
+      },
+      "accepted": false,
+      "basis": "The spring keeps enough energy to miss the limit",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.7
+        },
+        {
+          "field": "sameHole",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "hole-15",
+      "claim": "target",
+      "step": 6,
+      "variant": "hole",
+      "params": {
+        "stiff": 15
+      },
+      "accepted": false,
+      "basis": "The hole is deep, but only because the swing is harder",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.9
+        },
+        {
+          "field": "sameHole",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "stop-stiff",
+      "claim": "stop",
+      "step": 0,
+      "variant": "push",
+      "params": {
+        "stiff": 1000
+      },
+      "basis": "Energy check: 62.9 g at 3.8 m/s plus the push over 10.9 mm equals half of 13000 times the depth squared",
+      "checks": [
+        {
+          "field": "depthMm",
+          "eq": 10.9
+        },
+        {
+          "field": "jolt",
+          "eq": 1859
+        }
+      ]
+    },
+    {
+      "id": "soft-15",
+      "claim": "soft",
+      "step": 1,
+      "variant": "push",
+      "params": {
+        "stiff": 15
+      },
+      "basis": "Independent run with another method in the tests",
+      "checks": [
+        {
+          "field": "joltPct",
+          "eq": 83
+        },
+        {
+          "field": "depthPct",
+          "eq": 84
+        }
+      ]
+    },
+    {
+      "id": "equal-15",
+      "claim": "equal",
+      "step": 2,
+      "variant": "hole",
+      "params": {
+        "stiff": 15
+      },
+      "basis": "4.28 squared over 3.8 squared is 1.27",
+      "checks": [
+        {
+          "field": "energyPct",
+          "eq": 127
+        },
+        {
+          "field": "joltPct",
+          "eq": 95
+        }
+      ]
+    }
+  ]
+}

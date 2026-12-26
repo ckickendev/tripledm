@@ -1,0 +1,33 @@
+{
+  "title": "The wingnut that flips by itself in space",
+  "question": "In space, can a spinning wingnut turn over again and again with nothing touching it?",
+  "correct": "yes",
+  "tryIt": "Watch the orange arrow with Around the hole. Then choose Along the wings and Like a propeller, and compare.",
+  "answerTitle": "Its middle axis is shaky",
+  "answer": [
+    "A wingnut has three main axes. It is easiest to spin along the wings and hardest to spin like a propeller. The hole is the axis in the middle. Around a middle axis, even a tiny wobble grows until the nut turns over. Then it starts again.",
+    "Around the other two axes, a small wobble stays small. The same nut never turns over.",
+    "No rule is broken. The total spin keeps its direction and its size all the time. Only the body of the nut turns over inside that spin.",
+    "The cosmonaut Vladimir Dzhanibekov saw this with a nut in space in 1985. You can try it on Earth with a tennis racket."
+  ],
+  "aiMistakes": [
+    "One test against a published solution failed at first. The AI had read a short symbol in the paper as a plain difference. It also hides a division. The model was right, and the test was corrected.",
+    "The first text said that the nut turns over in less than a second. The model needs about one second, so the text was changed.",
+    "On a phone, one label covered the tip of the blue arrow. It was moved."
+  ],
+  "limits": [
+    "The shape and size of this wingnut are made up. A real one flips at other times.",
+    "The nut is perfectly stiff. A real object that bends or holds liquid slowly loses spin energy, and that changes the motion.",
+    "The starting wobble and speed were chosen for this lesson. We do not know the numbers for the nut seen in space.",
+    "With a perfect start and no wobble at all, the equations say it would never flip. A real start is never perfect.",
+    "Here the nut turns in one place. A real one would also float away."
+  ],
+  "sources": [
+    { "title": "An asymmetrical body: example of analytical solution for the rotation matrix in elementary functions and Dzhanibekov effect", "url": "https://arxiv.org/abs/2401.11518", "note": "Deriglazov, 2024. The story from 1985, and an exact solution used to test the model." },
+    { "title": "The tennis racket effect in a three-dimensional rigid body", "url": "https://arxiv.org/abs/1606.08237", "note": "Van Damme, Mardesic and Sugny, 2016. The equations, the stable and unstable axes, and racket numbers used to test the model." }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare its motion with two published examples and an exact formula. No second AI and no human expert has reviewed it."
+}

@@ -1,0 +1,40 @@
+{
+  "title": "The new road that makes everyone late",
+  "question": "Can opening a free new road make every driver's trip longer?",
+  "correct": "yes",
+  "tryIt": "Keep 600 cars. Switch between New road closed and New road open, and compare the minutes. Then try 200 cars and 900 cars.",
+  "answerTitle": "Yes, if every driver picks the quickest way",
+  "answer": [
+    "With 600 cars and no new road, every trip in this toy town takes 83 minutes. When the new road opens, the first driver to use it needs only 70 minutes.",
+    "So more and more drivers use it. But the new road leads them all onto the two narrow roads, and these get jammed. In the end every trip takes 92 minutes, on every way.",
+    "Nobody can fix this alone, because the old ways are now just as slow. And it does not happen with every new road. Here it needs 300 to 800 cars. With 200 cars or fewer, the new road really helps."
+  ],
+  "aiMistakes": [
+    "Labels for home and work covered the time signs on a phone. They are now written on the ground, but the first try put them under the road and behind the towers. Pictures of the page showed both problems.",
+    "Two time signs hid part of the roads and their cars. They were moved to free places.",
+    "The step about the first driver said 70 minutes while the board showed 92. The text now says that the town already shows the later traffic."
+  ],
+  "limits": [
+    "This is a small made-up town from a math paper, not a real city. The paper has no units. Minutes and hundreds of cars were chosen for this model.",
+    "The number of cars does not change when the road opens. In real life a new road can also bring more traffic.",
+    "Every driver knows all travel times and picks the quickest way. Real drivers do not always do that.",
+    "The model shows the traffic after it has settled, not the days before.",
+    "Some cities reported better traffic after they closed a road. Such cases can have other causes, so this page does not use them as proof."
+  ],
+  "sources": [
+    {
+      "title": "On a Paradox of Traffic Planning",
+      "url": "https://homepage.ruhr-uni-bochum.de/dietrich.braess/Paradox-BNW.pdf",
+      "note": "Dietrich Braess, 1968, in the English translation of 2005. The town, the travel times and the results 52, 70, 83 and 92."
+    },
+    {
+      "title": "The Braess Paradox",
+      "url": "https://supernet.isenberg.umass.edu/articles/braess-encyc.pdf",
+      "note": "Nagurney and Nagurney, 2020. The same example step by step, and the traffic range from 2.58 to 8.89 where the paradox occurs."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the results printed in both papers. No second AI and no human expert has reviewed it."
+}

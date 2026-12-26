@@ -1,0 +1,386 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "essen",
+      "title": "Essén and Nordmark 2018 · A simple model for the falling cat problem, Eur. J. Phys. 39 035004",
+      "url": "https://iopscience.iop.org/article/10.1088/1361-6404/aaac06",
+      "location": "Sections 1 to 3, Eqs. 1 to 20, Figs. 1 to 4",
+      "sha256": "57f4eec59a3ff16a313c147b991f3217a3b0b6c585e2e491046505fdc5c270f7",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "arabyan",
+      "title": "Arabyan and Tsai 1998 · A distributed control model for the air-righting reflex of a cat, Biol. Cybern. 79",
+      "url": "https://courses.physics.ucsd.edu/2006/Winter/physics110b/Cat_Rotation_Arabyan.pdf",
+      "location": "Section 1, page 393 and the top of page 394",
+      "sha256": "0d372b5a0bbe688beccf944aadfe1e23d8061d6e0e4905629a4cfd90ba93add9",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "This is a toy with two halves on one straight axis. A real cat has a head, a tail, a soft spine and legs that move one by one.",
+    "Pulling the legs in counts only the legs. A real body has width too, so a real half never gets as easy to turn as 90 percent suggests.",
+    "Scientists do not agree on which trick matters most. This model leaves out bending at the waist and rolling.",
+    "The drop of 1.5 m, the timing of the moves and the 30 degree limit for Feet down were chosen for this lesson. Air is left out.",
+    "The model shows how the turn is possible. It does not show how a cat controls it, or that every fall is safe."
+  ],
+  "claims": [
+    {
+      "id": "real",
+      "kind": "sourced",
+      "steps": [
+        0,
+        5,
+        6
+      ],
+      "text": "An animal can right itself in free fall without any outside push that turns it.",
+      "basis": "This is called the air-righting reflex. The paper describes it for cats.",
+      "passages": {
+        "arabyan": "The ability of an animal to right itself from an inverted position in free fall"
+      },
+      "sources": [
+        "arabyan"
+      ]
+    },
+    {
+      "id": "zero",
+      "kind": "sourced",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "With no outside turning force, the total spin stays zero, yet the body can still end up turned.",
+      "basis": "The spin of each half is its leg distance squared times its turning speed. The two add up to zero in Eq. 11.",
+      "passages": {
+        "essen": "calculate the rotation that can be achieved by purely internal torques and forces, keeping the total angular momentum zero"
+      },
+      "sources": [
+        "essen"
+      ]
+    },
+    {
+      "id": "legs",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        5
+      ],
+      "text": "The cat pulls its legs in and out while it twists the front against the back.",
+      "basis": "This is the legs in, legs out trick, one of the two in the literature.",
+      "passages": {
+        "essen": "achieves the turn by means of pulling legs in and out while twisting the front and hind relative to each other"
+      },
+      "sources": [
+        "essen"
+      ]
+    },
+    {
+      "id": "need",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "text": "The body turns only while the waist twists and the front and back legs are at different distances.",
+      "basis": "Eq. 14 gives no mean turning speed when the distances are equal or the twist does not change.",
+      "passages": {
+        "essen": "There will thus only be a mean angular velocity if both"
+      },
+      "sources": [
+        "essen"
+      ]
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The angles of both halves come from the zero total spin rule and the chosen twist.",
+      "basis": "With 80 percent folding the leg distance is 0.2. The turn is 180 x (1 - 0.04) / (1 + 0.04), which is 166 degrees. Tests rebuild the four weights of the paper and find zero total spin at 59 moments of the fall."
+    },
+    {
+      "id": "zerorun",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "The total spin shown is zero in every setting.",
+      "basis": "The two parts are added at 201 moments of the fall and the largest sum is shown.",
+      "checks": [
+        {
+          "field": "totalSpin",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The authors think real cats probably mix legs in, legs out with tuck and turn.",
+      "basis": "Tuck and turn means tilted, rolling halves.",
+      "passages": {
+        "essen": "probably optimise a combination of the"
+      },
+      "sources": [
+        "essen"
+      ]
+    },
+    {
+      "id": "schools",
+      "kind": "disputed",
+      "steps": [
+        5
+      ],
+      "text": "There are two explanations of the main trick.",
+      "basis": "One paper reports two schools of thought and models legs in, legs out. The other reports twisting and bending of two parts of the body. This model uses legs in, legs out, because it is the simpler one to see and test.",
+      "passages": {
+        "essen": "There are in fact two schools of thought in the literature",
+        "arabyan": "twisting and bending essentially two segments of the torso"
+      },
+      "sources": [
+        "essen",
+        "arabyan"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The toy cat, its colors, its size, the cushion and the slow motion are drawing choices.",
+      "basis": "The view falls with the cat, so the ruler and the ground move up. The drawn feet move less than the leg distance in the calculation."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "Feet down means that the body turned at least 150 degrees.",
+      "basis": "The limit was chosen for this lesson. With a full twist it needs legs pulled in by at least 70 percent, and the legs must take turns.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "feet"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "zero",
+        "drawing"
+      ],
+      "narration": [
+        "run",
+        "zero",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "legs"
+      ],
+      "narration": [
+        "legs",
+        "run",
+        "need"
+      ],
+      "callout.0": [
+        "legs"
+      ]
+    },
+    {
+      "title": [
+        "legs"
+      ],
+      "narration": [
+        "legs",
+        "run",
+        "need"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "zero",
+        "zerorun"
+      ],
+      "narration": [
+        "zero",
+        "zerorun",
+        "run"
+      ],
+      "callout.0": [
+        "run",
+        "zero"
+      ]
+    },
+    {
+      "title": [
+        "need"
+      ],
+      "narration": [
+        "need",
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "real",
+        "schools"
+      ],
+      "narration": [
+        "schools",
+        "mix",
+        "legs"
+      ],
+      "callout.0": [
+        "schools"
+      ]
+    },
+    {
+      "title": [
+        "real",
+        "target"
+      ],
+      "narration": [
+        "run",
+        "need"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "need"
+      ],
+      "callout.0": [
+        "need"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "tuck-70",
+      "claim": "target",
+      "step": 6,
+      "variant": "turns",
+      "params": {
+        "tuckPct": 70,
+        "twistDeg": 180
+      },
+      "accepted": true,
+      "basis": "Leg distance 0.3. 180 x 0.91 / 1.09 = 150.3",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "feet"
+        },
+        {
+          "field": "turnDeg",
+          "eq": 150
+        }
+      ]
+    },
+    {
+      "id": "tuck-60",
+      "claim": "target",
+      "step": 6,
+      "variant": "turns",
+      "params": {
+        "tuckPct": 60,
+        "twistDeg": 180
+      },
+      "accepted": false,
+      "basis": "Leg distance 0.4. 180 x 0.84 / 1.16 = 130.3",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "side"
+        },
+        {
+          "field": "turnDeg",
+          "eq": 130
+        }
+      ]
+    },
+    {
+      "id": "together-90",
+      "claim": "run",
+      "step": 6,
+      "variant": "together",
+      "params": {
+        "tuckPct": 90,
+        "twistDeg": 180
+      },
+      "accepted": false,
+      "basis": "Equal leg distances give no net turn",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "back"
+        },
+        {
+          "field": "turnDeg",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "zero-80",
+      "claim": "zerorun",
+      "step": 3,
+      "variant": "turns",
+      "params": {
+        "tuckPct": 80,
+        "twistDeg": 180
+      },
+      "basis": "0.04 x 173.08 = 1 x 6.92, so the two parts cancel",
+      "checks": [
+        {
+          "field": "totalSpin",
+          "eq": 0
+        },
+        {
+          "field": "turnDeg",
+          "eq": 166
+        }
+      ]
+    }
+  ]
+}

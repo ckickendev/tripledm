@@ -1,0 +1,362 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "nut",
+      "title": "Deriglazov 2024 · An asymmetrical body: example of analytical solution for the rotation matrix in elementary functions and Dzhanibekov effect",
+      "url": "https://arxiv.org/abs/2401.11518",
+      "location": "Introduction, Eqs. 12, 13 and 32, section IV",
+      "sha256": "2145907d4827977051aa665fafdb9cc888fb4af0562a3a3007c175589c890c94",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "racket",
+      "title": "Van Damme, Mardesic and Sugny 2016 · The tennis racket effect in a three-dimensional rigid body",
+      "url": "https://arxiv.org/abs/1606.08237",
+      "location": "Section 2, Eq. 4, table 1",
+      "sha256": "015f7acb85197beb968036bd11bbb2b8c4a876ec2f50e57bcc6d860a45445437",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The shape and size of this wingnut are made up. A real wingnut flips at other times.",
+    "The nut is perfectly stiff and has no air around it. A real part that bends or carries liquid slowly loses spin energy and behaves differently.",
+    "The starting wobble and speed were chosen for this lesson. We do not know the numbers for the nut seen in space.",
+    "The nut turns in one place. A real one would also float away."
+  ],
+  "claims": [
+    {
+      "id": "seen",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "Cosmonaut Vladimir Dzhanibekov saw the effect in space in 1985.",
+      "basis": "The introduction of the paper says so. The effect has his name.",
+      "sources": [
+        "nut"
+      ],
+      "passages": {
+        "nut": "This paradoxical behavior was first observed by V. A. Dzhanibekov in 1985"
+      }
+    },
+    {
+      "id": "repeat",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        6
+      ],
+      "text": "The nut looks steady, then turns over suddenly, again and again.",
+      "basis": "The paper describes sudden jumps at regular times.",
+      "sources": [
+        "nut"
+      ],
+      "passages": {
+        "nut": "at regular time intervals such a body makes a sudden jump"
+      }
+    },
+    {
+      "id": "middle",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4,
+        6
+      ],
+      "text": "Spinning around the middle axis is unstable. Spinning around the other two is stable.",
+      "basis": "The paper states this for a racket and for any stiff body with three different axes.",
+      "sources": [
+        "racket"
+      ],
+      "passages": {
+        "racket": "if the racket rotates around the e1- or e3- axis then the rotation is stable, while the motion is unstable around the e2- axis"
+      }
+    },
+    {
+      "id": "fixed",
+      "kind": "sourced",
+      "steps": [
+        2,
+        6
+      ],
+      "text": "The total spin (angular momentum) cannot change, because nothing twists the nut from outside.",
+      "basis": "The model checks this at the end of every tested run.",
+      "sources": [
+        "racket"
+      ],
+      "passages": {
+        "racket": "angular momentum M of the rigid body is conserved since no external moment"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The motion of the nut comes from Euler's equations for a free stiff body.",
+      "basis": "With a wobble of 1 degree and one turn per second, the nut turns over about every 3 seconds (2.8 s). Going from 30 to 150 degrees takes about one second. A test compares the time between flips with the exact formula."
+    },
+    {
+      "id": "axes",
+      "kind": "derived",
+      "steps": [
+        3,
+        4
+      ],
+      "text": "For this nut the hole is the middle axis, the wings are the easiest and the propeller way is the hardest.",
+      "basis": "The three moments of inertia are worked out from the drawn outline. Their ratio is about 0.26 to 1 to 1.07."
+    },
+    {
+      "id": "wait",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "A starting wobble of 0.1 degrees instead of 1 degree makes it 10 times smaller. The time between flips grows from about 3 seconds to about 4.5.",
+      "basis": "The run gives 2.8 s and 4.5 s at one turn per second."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The bolt, the wall plate, the arrows and the painted ring are drawing choices.",
+      "basis": "The orange arrow shows the axis that the nut was first spun about. The blue arrow shows the direction of the total spin."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The nut never flips when it is spun along the wings or like a propeller. Around the hole it always flips.",
+      "basis": "All settings of the two sliders were run for 20 seconds.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "flips",
+          "eq": 0
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drawing"
+      ],
+      "narration": [
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "repeat",
+        "run"
+      ],
+      "narration": [
+        "repeat",
+        "seen",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "fixed"
+      ],
+      "narration": [
+        "fixed",
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "fixed"
+      ]
+    },
+    {
+      "title": [
+        "middle"
+      ],
+      "narration": [
+        "axes",
+        "middle"
+      ],
+      "callout.0": [
+        "axes"
+      ]
+    },
+    {
+      "title": [
+        "middle",
+        "run"
+      ],
+      "narration": [
+        "middle",
+        "axes",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "wait"
+      ],
+      "narration": [
+        "wait"
+      ],
+      "callout.0": [
+        "wait"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "middle"
+      ],
+      "callout.0": [
+        "fixed"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "one-degree",
+      "claim": "run",
+      "step": 1,
+      "variant": "thread",
+      "params": {
+        "tiltDeg": 1,
+        "turns": 1
+      },
+      "basis": "The exact elliptic integral for this shape gives 2.8 s between flips, so 7 flips fit into 20 s when the first comes after 1.4 s.",
+      "checks": [
+        {
+          "field": "everySec",
+          "min": 2.7,
+          "max": 2.9
+        },
+        {
+          "field": "flips",
+          "eq": 7
+        }
+      ]
+    },
+    {
+      "id": "steady",
+      "claim": "wait",
+      "step": 5,
+      "variant": "thread",
+      "params": {
+        "tiltDeg": 0.1,
+        "turns": 1
+      },
+      "basis": "Each time the wobble gets 10 times smaller, the wait grows by 2 x ln(10) / growth rate. The rate is 0.412 x 2 pi, or 2.59 per second, so that adds about 1.8 s to 2.8 s.",
+      "checks": [
+        {
+          "field": "everySec",
+          "min": 4.3,
+          "max": 4.7
+        }
+      ]
+    },
+    {
+      "id": "propeller",
+      "claim": "target",
+      "step": 6,
+      "variant": "flat",
+      "params": {
+        "tiltDeg": 5,
+        "turns": 3
+      },
+      "accepted": true,
+      "basis": "The largest moment of inertia gives a stable spin.",
+      "checks": [
+        {
+          "field": "flips",
+          "eq": 0
+        },
+        {
+          "field": "mostDeg",
+          "max": 7
+        }
+      ]
+    },
+    {
+      "id": "wings",
+      "claim": "target",
+      "step": 6,
+      "variant": "wings",
+      "params": {
+        "tiltDeg": 5,
+        "turns": 3
+      },
+      "accepted": true,
+      "basis": "The smallest moment of inertia gives a stable spin.",
+      "checks": [
+        {
+          "field": "flips",
+          "eq": 0
+        },
+        {
+          "field": "mostDeg",
+          "max": 7
+        }
+      ]
+    },
+    {
+      "id": "hole",
+      "claim": "target",
+      "step": 6,
+      "variant": "thread",
+      "params": {
+        "tiltDeg": 0.1,
+        "turns": 0.5
+      },
+      "accepted": false,
+      "basis": "Even the steadiest and slowest start flips: half the speed doubles 4.5 s to about 9 s.",
+      "checks": [
+        {
+          "field": "flips",
+          "min": 1,
+          "max": 3
+        }
+      ]
+    }
+  ]
+}

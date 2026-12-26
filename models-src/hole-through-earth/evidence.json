@@ -1,0 +1,344 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "klotz",
+      "title": "Klotz 2013 · The Gravity Tunnel in a Non-Uniform Earth",
+      "url": "https://arxiv.org/abs/1308.1342",
+      "location": "Abstract, sections A and B, figures 1, 2 and 4",
+      "sha256": "21b15f419e317dcc2e12fe2fc09b533dee3508b5e2a974b93386b83b89051f41",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "prem",
+      "title": "Dziewonski and Anderson 1981 · Preliminary reference Earth model, Physics of the Earth and Planetary Interiors 25",
+      "url": "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf",
+      "location": "Table I, density column, and the list of starting values",
+      "sha256": "5c36762edc836679863b816031bba74fffbe1c468cd0b26a55030b5cca8a549c",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "Nobody can dig this tunnel. The center is far too hot and the pressure is far too high.",
+    "The tunnel has no air and no friction. With air, the traveler would slow down and never reach the other side.",
+    "The model leaves out the spin of the Earth and its slightly flat shape. The paper says that these change the time by only seconds.",
+    "20000 km on the slider stands for the exact other side of the Earth, which is 20015 km away.",
+    "The layers are drawn to scale. The tunnel and the traveler are far too big, and the colors are chosen."
+  ],
+  "claims": [
+    {
+      "id": "trip",
+      "kind": "sourced",
+      "steps": [
+        1,
+        4
+      ],
+      "text": "The fall through the real Earth takes 38 rather than 42 minutes.",
+      "basis": "The trip takes 38 minutes on the real Earth and 42 minutes in the old answer. The paper gives 38 min 11 s with the measured density and 42 min 12 s with the same density everywhere. That is 4 minutes longer.",
+      "sources": [
+        "klotz"
+      ],
+      "passages": {
+        "klotz": "is found to be 38 rather than 42 minutes"
+      }
+    },
+    {
+      "id": "layers",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "The density inside the Earth comes from earthquake data and other measurements.",
+      "basis": "Table I of the PREM paper gives a formula for each layer. The model adds them up to the mass of the Earth.",
+      "sources": [
+        "prem"
+      ],
+      "passages": {
+        "prem": "values and density in the Earth’s interior"
+      }
+    },
+    {
+      "id": "strong",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "The pull grows to about 1.09 g at the edge of the core.",
+      "basis": "That is 9 percent more than on the surface. Only the mass below you pulls. The dense core makes up for the rock you leave above.",
+      "sources": [
+        "klotz"
+      ],
+      "passages": {
+        "klotz": "ing a maximum of about 1.09 g"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The place, speed and time of the traveler are calculated.",
+      "basis": "The model starts from rest and uses the pull at each depth. Top speed is 9.9 km per second, so almost 10 kilometers per second. The dots mark steps of 2 minutes."
+    },
+    {
+      "id": "chord",
+      "kind": "simulated",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "Shorter tunnels take longer on the real Earth, from 38 up to about 42 minutes.",
+      "basis": "A tunnel between places 8000 kilometers apart takes 40 min 59 s, about 41 minutes. Figure 4 of the paper shows the same trend."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The slice, the tunnel width, the traveler and the colors are drawing choices.",
+      "basis": "Coastlines are from Natural Earth. Layer borders are to scale."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "On the real Earth, tunnels of up to 7500 km over the ground take more than 41 minutes. The shortest one here takes 42 minutes, so none takes an hour.",
+      "basis": "All slider positions were run. 41 minutes is 2460 seconds.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "real",
+          "eq": 1
+        },
+        {
+          "field": "tripSec",
+          "min": 2461
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drawing"
+      ],
+      "narration": [
+        "drawing",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "trip"
+      ],
+      "narration": [
+        "trip",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "strong"
+      ],
+      "narration": [
+        "strong",
+        "layers"
+      ],
+      "callout.0": [
+        "layers"
+      ],
+      "callout.1": [
+        "layers"
+      ]
+    },
+    {
+      "title": [
+        "trip"
+      ],
+      "narration": [
+        "trip",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "chord"
+      ],
+      "narration": [
+        "chord"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "chord"
+      ],
+      "narration": [
+        "target",
+        "chord"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "real-through",
+      "claim": "run",
+      "step": 1,
+      "variant": "real",
+      "params": {
+        "groundKm": 20000
+      },
+      "basis": "Klotz: 38 min 11 s, or 2291 s.",
+      "checks": [
+        {
+          "field": "tripSec",
+          "min": 2288,
+          "max": 2294
+        }
+      ]
+    },
+    {
+      "id": "uniform-through",
+      "claim": "run",
+      "step": 4,
+      "variant": "uniform",
+      "params": {
+        "groundKm": 20000
+      },
+      "basis": "Pi times the square root of 6371000 / 9.82 is 2530 s.",
+      "checks": [
+        {
+          "field": "tripSec",
+          "min": 2527,
+          "max": 2533
+        }
+      ]
+    },
+    {
+      "id": "shortcut",
+      "claim": "chord",
+      "step": 5,
+      "variant": "real",
+      "params": {
+        "groundKm": 8000
+      },
+      "basis": "Klotz equation 7 for a constant pull of 9.82 gives 2530 x (1 - 0.0246 + 0.0010), or 2470 s. The real Earth is close to that.",
+      "checks": [
+        {
+          "field": "tripSec",
+          "min": 2445,
+          "max": 2475
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "claim": "target",
+      "step": 6,
+      "variant": "real",
+      "params": {
+        "groundKm": 5000
+      },
+      "accepted": true,
+      "basis": "Equation 7 gives 2530 x (1 - 0.0096), or 2506 s, above 2460.",
+      "checks": [
+        {
+          "field": "real",
+          "eq": 1
+        },
+        {
+          "field": "tripSec",
+          "min": 2490,
+          "max": 2515
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "claim": "target",
+      "step": 6,
+      "variant": "real",
+      "params": {
+        "groundKm": 12000
+      },
+      "accepted": false,
+      "basis": "Equation 7 gives 2530 x (1 - 0.0554 + 0.0049), or 2402 s, below 2460.",
+      "checks": [
+        {
+          "field": "tripSec",
+          "min": 2370,
+          "max": 2420
+        }
+      ]
+    },
+    {
+      "id": "wrong-earth",
+      "claim": "target",
+      "step": 6,
+      "variant": "uniform",
+      "params": {
+        "groundKm": 5000
+      },
+      "accepted": false,
+      "basis": "This is not the real Earth.",
+      "checks": [
+        {
+          "field": "real",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

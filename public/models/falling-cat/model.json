@@ -1,0 +1,40 @@
+{
+  "title": "How a falling cat cheats physics",
+  "question": "Dropped upside down with no spin, can a cat turn itself over in mid-air with nothing to push on?",
+  "correct": "yes",
+  "tryIt": "Choose Legs take turns and watch one fall. Then choose Legs move together. Also move the Legs pulled in slider to 0% and to 80%.",
+  "answerTitle": "It changes its shape, not its spin",
+  "answer": [
+    "The cat folds its front legs and stretches its back legs. Then it twists its waist. The front half is now easy to turn, so it goes far. The back half goes only a little the other way.",
+    "Then the legs swap jobs and the waist untwists. Now the back half goes far. With legs pulled in by 80% and a full twist, the toy cat turns 166 degrees.",
+    "The spins of the two halves always add up to zero. So the cat breaks no law. If all the legs move together, the turn is lost and the cat lands on its back."
+  ],
+  "aiMistakes": [
+    "A label for the front legs first pointed at empty space beside the turning cat. Pictures of the page showed this, and the label was moved to the body.",
+    "When the cat failed to turn, the blue line ran off the bottom of the graph and over the words below it. The graph now has room for it.",
+    "On a phone the cat was first drawn too small, and one label covered its body. The picture is now larger and the label sits above."
+  ],
+  "limits": [
+    "This is a toy with two halves on one straight line. A real cat has a head, a tail, a soft spine and legs that move one by one.",
+    "Scientists describe two tricks. The other one is to bend at the waist and roll both halves. This model leaves it out. Real cats probably mix the two.",
+    "The model counts only how far out the legs are. A real body has width too, so a real cat gets less help from folding its legs.",
+    "To get this far with one twist, the waist must twist about 180 degrees. The authors of the paper doubt that a cat can twist more than that.",
+    "The drop height, the timing and the 30 degree limit for Feet down were chosen for this model. Air is left out."
+  ],
+  "sources": [
+    {
+      "title": "A simple model for the falling cat problem",
+      "url": "https://iopscience.iop.org/article/10.1088/1361-6404/aaac06",
+      "note": "Essén and Nordmark, European Journal of Physics, 2018. The two halves, the zero spin rule and the leg trick. Free to read."
+    },
+    {
+      "title": "A distributed control model for the air-righting reflex of a cat",
+      "url": "https://courses.physics.ucsd.edu/2006/Winter/physics110b/Cat_Rotation_Arabyan.pdf",
+      "note": "Arabyan and Tsai, Biological Cybernetics, 1998. What real cats do in a fall. This link is a copy on a university website."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests rebuild the four weights of the paper and find zero total spin during the whole fall. No second AI and no human expert has reviewed it."
+}

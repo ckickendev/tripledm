@@ -1,0 +1,40 @@
+{
+  "title": "How a woodpecker takes the hit",
+  "question": "Does a woodpecker's skull work like a shock-absorbing helmet?",
+  "correct": "no",
+  "tryIt": "Stay on Same push and move the Head stiffness slider from 1000 down to 15. Watch the hole and the jolt. Then choose Same hole.",
+  "answerTitle": "It is a hammer, not a helmet",
+  "answer": [
+    "Put a soft spring behind the beak and the largest jolt on the brain falls by 17%. But the hole gets 16% shallower. The spring takes energy that should go into the wood.",
+    "The bird needs a hole. To get the same hole with the soft spring, it must put in 27% more energy. Then the largest jolt is almost as big as before, only 5% smaller.",
+    "Scientists also studied 109 slow-motion films of real pecks. The eye, next to the brain, slowed down about as hard as the beak. They found little or no cushion. They think the brain copes because it is small."
+  ],
+  "aiMistakes": [
+    "In the first version the tree covered the words under the graph. A picture of the page showed it, and the tree was made shorter.",
+    "Some labels covered the arrow behind the head or the beak. They were moved or removed.",
+    "A first note said that another beak mass could change the jolt by 25%. The test runs showed about 15 percentage points, so the note was corrected."
+  ],
+  "limits": [
+    "The head is two parts on one straight line with one spring. A real head and neck also turn and bend.",
+    "The paper does not give the mass of the beak. This model uses 6 grams, which is an estimate. With 4 to 10 grams the jolts move by up to about 15 percentage points, but a springy head always makes a shallower hole.",
+    "The published model found no gain at all for the brain when the holes are equal. This simpler model shows a small gain of up to 7%.",
+    "The speed and the wood come from one study of black woodpeckers. Other birds and trees give other numbers.",
+    "The model does not show that pecking is harmless. Another study found marks in 8 of 10 woodpecker brains that can be a sign of harm in people. It could not say if pecking caused them, or if they hurt the birds."
+  ],
+  "sources": [
+    {
+      "title": "Woodpeckers minimize cranial absorption of shocks",
+      "url": "https://medialibrary.uantwerpen.be/files/13304/173c49f8-4e85-406c-be93-989b0c46012a.pdf",
+      "note": "Van Wassenbergh and others, Current Biology, 2022. The films, the pecking model and the brain pressure. This link is a copy on a university website."
+    },
+    {
+      "title": "Tau accumulations in the brains of woodpeckers",
+      "url": "https://doi.org/10.1371/journal.pone.0191526",
+      "note": "Farah, Siwek and Cummings, PLoS ONE, 2018. Marks found in woodpecker brains, and why the cause is not known. Free to read."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the speed, stopping time and jolt in the paper, and with a second way to calculate the hit. No second AI and no human expert has reviewed it."
+}

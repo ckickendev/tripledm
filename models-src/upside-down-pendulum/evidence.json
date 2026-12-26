@@ -1,0 +1,531 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "butikov",
+      "title": "Butikov · Kapitza's Pendulum: A Physically Transparent Simple Treatment",
+      "url": "https://butikov.itmo.ru/InvPendulumCNS.pdf",
+      "location": "Sections 1 to 9, Eqs. 3 to 21",
+      "sha256": "aaa647ff938d2d7d2e6e2e88089a17eea4b80384ca64fc7ebbed8aa2486cac2c",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "krondorfer",
+      "title": "Krondorfer et al. 2025 · Kapitza's Pendulum as a Classical Prelude to Floquet-Magnus Theory, arXiv:2507.02736",
+      "url": "https://arxiv.org/abs/2507.02736",
+      "location": "Section II, Section V and Eq. 39",
+      "sha256": "8a85f1151ee11dad8e609b073b97ad4ed91ff3d9aabf4e6a479751434feaa5ff",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "shew",
+      "title": "Shew 1997 · Inverted Equilibrium of a Vertically Driven Physical Pendulum, College of Wooster",
+      "url": "https://physics.wooster.edu/wp-content/uploads/2021/08/Junior-IS-Thesis-Web_1997_Shew.pdf",
+      "location": "Abstract, Setup, Data and Analysis, Figures 12 and 13",
+      "sha256": "f1ab70492708c8a516574922ef3dd0df9db8913c3d70bd72ad34ccf65ba7aa04",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The rod is stiff and has no weight. All the weight is in the ball. A real rod changes the speed that is needed.",
+    "A small drag was added so that the sway fades. Its size was chosen for this lesson. The tests of the published limit use no drag.",
+    "The base moves exactly up and down. A real machine also shakes a little to the side.",
+    "The simple rule works best for small, fast shakes. Slow, large shakes need more speed than the rule says.",
+    "Much larger shakes make the pendulum rock or spin again. The sliders do not reach that far.",
+    "Each run covers 2 seconds. Runs of 8 seconds gave the same answer at the settings tested."
+  ],
+  "claims": [
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The lean at every moment comes from the full equation of motion.",
+      "basis": "The run is solved in steps of 0.1 thousandths of a second. The rod is 10 cm long and starts with a lean of 10 or 45 degrees. The base moves 5 mm to 30 mm up and as far down. The start pose is a drawing of the first moment."
+    },
+    {
+      "id": "rest",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "text": "Without shaking the pendulum lies flat after less than half a second.",
+      "basis": "The run gives 0.3 seconds from a lean of 10 degrees.",
+      "when": "preset",
+      "variant": "small",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "stand",
+      "kind": "simulated",
+      "steps": [
+        1,
+        2
+      ],
+      "text": "With a shake of 10 mm at 30 shakes a second it stays up.",
+      "basis": "The base reaches 1.88 m/s and 1.41 m/s are needed for a lean of 10 degrees.",
+      "when": "preset",
+      "variant": "small",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 1.88
+        }
+      ]
+    },
+    {
+      "id": "known",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        5
+      ],
+      "text": "Fast vertical shaking of the pivot can make the upside-down position stable.",
+      "basis": "The effect was predicted in 1908 by Stephenson and studied by Kapitza in 1951.",
+      "passages": {
+        "butikov": "the inverted pendulum shows no tendency to turn down",
+        "krondorfer": "can be permanently kept in an upright position"
+      },
+      "sources": [
+        "butikov",
+        "krondorfer"
+      ]
+    },
+    {
+      "id": "why",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "The jerks average to zero, but their turning effect does not, because the lean changes in step with the shake.",
+      "basis": "In the equation, the fast part of the lean is largest when the base is at its highest point.",
+      "passages": {
+        "krondorfer": "averages to zero, but its torque does not, since the force and lever arm oscillate in phase"
+      },
+      "sources": [
+        "krondorfer"
+      ]
+    },
+    {
+      "id": "rule",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4,
+        6
+      ],
+      "text": "The top speed of the base must be greater than the speed of a fall from the height of the pendulum length.",
+      "basis": "For 10 cm this is the square root of 2 x 9.81 x 0.1, which is 1.4 m/s.",
+      "passages": {
+        "butikov": "attained by a body during a free fall from the height that equals the pendulum length"
+      },
+      "sources": [
+        "butikov"
+      ]
+    },
+    {
+      "id": "slow",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "With 10 mm at 16 shakes a second it falls.",
+      "basis": "The base reaches only 1.01 m/s.",
+      "when": "preset",
+      "variant": "small",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 1.01
+        }
+      ]
+    },
+    {
+      "id": "lean",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "The faster the base, the larger the lean from which the pendulum comes back.",
+      "basis": "Eq. 12 gives the largest lean. For 45 degrees the speed is 1.4 divided by the square root of 0.707, which is 1.67 m/s.",
+      "passages": {
+        "butikov": "the maximal admissible angular excursion from the inverted vertical position"
+      },
+      "sources": [
+        "butikov"
+      ]
+    },
+    {
+      "id": "leanrun",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "From 45 degrees it comes back at 30 shakes a second.",
+      "basis": "The base reaches 1.88 m/s and 1.67 m/s are needed.",
+      "when": "preset",
+      "variant": "big",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "needSpeed",
+          "eq": 1.67
+        }
+      ]
+    },
+    {
+      "id": "exp",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "A student experiment lowered the shake until the pendulum fell, and the predicted limit lay inside the error bars for nearly every point.",
+      "basis": "The report is dated 1997. The points lie slightly to one side of the line, and the author names flaws of the build as a possible cause.",
+      "passages": {
+        "shew": "equilibrium falls within the uncertainty bars for nearly every point of both sets of data"
+      },
+      "sources": [
+        "shew"
+      ]
+    },
+    {
+      "id": "build",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The pendulum was a nylon screw with a steel nut on the shaft of a small motor.",
+      "basis": "College of Wooster, 1997.",
+      "passages": {
+        "shew": "The arm of the pendulum consists of a nylon screw with a steel nut and washer at"
+      },
+      "sources": [
+        "shew"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The machine, its colors and the slow motion are drawing choices.",
+      "basis": "Time runs 8 times slower. The shake and the rod are drawn at the same scale."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "A shake of 5 mm must keep the pendulum up.",
+      "basis": "It needs 46 shakes a second or more on this slider. The rule gives about 45.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "sizeMm",
+          "eq": 5
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "rest",
+        "run"
+      ],
+      "narration": [
+        "rest",
+        "run",
+        "drawing",
+        "known"
+      ]
+    },
+    {
+      "title": [
+        "stand",
+        "known"
+      ],
+      "narration": [
+        "stand",
+        "run",
+        "known"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "why"
+      ],
+      "narration": [
+        "why",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "rule"
+      ],
+      "narration": [
+        "slow",
+        "rule"
+      ]
+    },
+    {
+      "title": [
+        "lean",
+        "leanrun"
+      ],
+      "narration": [
+        "leanrun",
+        "lean",
+        "run",
+        "rule"
+      ]
+    },
+    {
+      "title": [
+        "exp",
+        "known"
+      ],
+      "narration": [
+        "exp",
+        "build"
+      ]
+    },
+    {
+      "title": [
+        "run",
+        "target"
+      ],
+      "narration": [
+        "target",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "rule"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "rest-0",
+      "claim": "rest",
+      "step": 0,
+      "variant": "small",
+      "params": {
+        "hz": 0,
+        "sizeMm": 10
+      },
+      "basis": "A free fall from a lean of 10 degrees",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "fast-30",
+      "claim": "stand",
+      "step": 1,
+      "variant": "small",
+      "params": {
+        "hz": 30,
+        "sizeMm": 10
+      },
+      "basis": "2 x pi x 30 x 0.01 = 1.88, above 1.41",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 1.88
+        }
+      ]
+    },
+    {
+      "id": "slow-16",
+      "claim": "slow",
+      "step": 3,
+      "variant": "small",
+      "params": {
+        "hz": 16,
+        "sizeMm": 10
+      },
+      "basis": "2 x pi x 16 x 0.01 = 1.01, below 1.41",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 1.01
+        }
+      ]
+    },
+    {
+      "id": "big-30",
+      "claim": "leanrun",
+      "step": 4,
+      "variant": "big",
+      "params": {
+        "hz": 30,
+        "sizeMm": 10
+      },
+      "basis": "1.88 is above 1.67",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "needSpeed",
+          "eq": 1.67
+        }
+      ]
+    },
+    {
+      "id": "big-24",
+      "claim": "run",
+      "step": 4,
+      "variant": "big",
+      "params": {
+        "hz": 24,
+        "sizeMm": 10
+      },
+      "basis": "2 x pi x 24 x 0.01 = 1.51, below 1.67",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "baseSpeed",
+          "eq": 1.51
+        }
+      ]
+    },
+    {
+      "id": "tiny-46",
+      "claim": "target",
+      "step": 6,
+      "variant": "small",
+      "params": {
+        "hz": 46,
+        "sizeMm": 5
+      },
+      "accepted": true,
+      "basis": "2 x pi x 46 x 0.005 = 1.45, above 1.41",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "sizeMm",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "tiny-44",
+      "claim": "target",
+      "step": 6,
+      "variant": "small",
+      "params": {
+        "hz": 44,
+        "sizeMm": 5
+      },
+      "accepted": false,
+      "basis": "2 x pi x 44 x 0.005 = 1.38, below 1.41",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "falls"
+        },
+        {
+          "field": "sizeMm",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "other-size",
+      "claim": "target",
+      "step": 6,
+      "variant": "small",
+      "params": {
+        "hz": 30,
+        "sizeMm": 10
+      },
+      "accepted": false,
+      "basis": "It stays up, but the shake size was changed",
+      "checks": [
+        {
+          "field": "outcome",
+          "eq": "stands"
+        },
+        {
+          "field": "sizeMm",
+          "eq": 10
+        }
+      ]
+    }
+  ]
+}

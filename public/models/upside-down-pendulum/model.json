@@ -1,0 +1,45 @@
+{
+  "title": "The pendulum that stands on its head",
+  "question": "Can shaking the base straight up and down keep a pendulum balanced upside down, with no steering?",
+  "correct": "yes",
+  "tryIt": "Set Shakes per second to 0 and watch it fall. Then raise the slider step by step. With a Shake size of 10 mm, find the rate where it starts to stay up.",
+  "answerTitle": "Shake it fast enough, and it stands",
+  "answer": [
+    "The motor only turns. It cannot see the pendulum. But at the top of each shake the jerk pulls the rod upright, and at the bottom it pushes the rod over. The rod leans a tiny bit more at the top, so the pull wins.",
+    "The shaking must be fast. The top speed of the base must be more than 1.4 m/s for this rod of 10 cm. That is the speed of a thing that has dropped 10 cm.",
+    "With a shake of 10 mm up and down, 22 shakes a second are too few and 24 are enough. With stronger shaking the pendulum even gets up from a lean of 45 degrees."
+  ],
+  "aiMistakes": [
+    "In the first version the pendulum fell to the right, in front of the graph. On a small phone the ball covered part of it. It now falls to the left.",
+    "One label was fixed to the motor wheel, so it went round and round with it. The page check found this, and the label now sits on the base.",
+    "The first picture for the model list was too small and showed almost no graph line. It was taken again."
+  ],
+  "limits": [
+    "The rod is stiff and has no weight. All the weight is in the ball. A real rod needs a slightly different speed.",
+    "A small drag makes the sway fade. Its size was chosen for this model. The tests of the published limit use no drag.",
+    "The simple speed rule is made for small, fast shakes. Slow, large shakes need more speed. Very large shakes can make the pendulum rock or spin, and the sliders do not go that far.",
+    "Each run covers 2 seconds and is shown 8 times slower. A test with 8 seconds gave the same result at every setting it tried.",
+    "The real experiment used a smaller pendulum with another shape. It supports the rule, not this exact machine."
+  ],
+  "sources": [
+    {
+      "title": "Kapitza's Pendulum: A Physically Transparent Simple Treatment",
+      "url": "https://butikov.itmo.ru/InvPendulumCNS.pdf",
+      "note": "Eugene Butikov, St. Petersburg State University. The speed rule, the largest lean and the examples used in the tests."
+    },
+    {
+      "title": "Kapitza's Pendulum as a Classical Prelude to Floquet-Magnus Theory",
+      "url": "https://arxiv.org/abs/2507.02736",
+      "note": "Krondorfer and others, 2025. The equation of motion, the stability condition and why the pull wins. Free to read."
+    },
+    {
+      "title": "Inverted Equilibrium of a Vertically Driven Physical Pendulum",
+      "url": "https://physics.wooster.edu/wp-content/uploads/2021/08/Junior-IS-Thesis-Web_1997_Shew.pdf",
+      "note": "Woody Shew, College of Wooster, 1997. A student project with a real shaken pendulum. It measured the lowest shaking that keeps it up."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the published speed rule, with two worked examples and with the range of the real experiment. No second AI and no human expert has reviewed it."
+}

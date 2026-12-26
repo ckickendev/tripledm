@@ -1,0 +1,45 @@
+{
+  "title": "100 prisoners, 100 boxes, one trick",
+  "question": "100 prisoners may each open 50 of 100 boxes to find their own number. Can any plan give all of them more than a 1 in 4 chance?",
+  "correct": "yes",
+  "tryIt": "Watch one game with Follow the slips. Move the Shuffle slider to see lucky and unlucky games. Then choose Open at random and compare the chance.",
+  "answerTitle": "Follow the numbers, and they win 31% of the time",
+  "answer": [
+    "Each prisoner starts at the box with their own number. The slip inside names the next box to open. This way always leads back to the start, so it makes a loop.",
+    "All prisoners in one loop need the same number of tries. If no loop has more than 50 boxes, everybody wins. This happens in 31.2% of all shuffles.",
+    "With random opening, about half of the prisoners still find their number. But all 100 must do it at the same time, and that almost never happens. The plan does not make one prisoner luckier. It makes them win or lose together."
+  ],
+  "aiMistakes": [
+    "The first version counted wins in only 1,000 shuffles and got 275. The exact answer is about 312. A larger test showed that this was bad luck and not an error. The model now counts 10,000 shuffles and gets 3,099.",
+    "One test expected 3,101 wins, because the AI added ten numbers wrongly. The program was right.",
+    "Two labels covered the numbers on the boxes, and the label for the prisoners pointed at the middle of the wall on a phone. Pictures of the page showed this. The labels were removed or moved.",
+    "While the last 98 prisoners went by, the board said that they opened 0 boxes. A picture showed it, and the board now gives the real number."
+  ],
+  "limits": [
+    "The slips must be in random order. Somebody who knows the plan could make one long loop on purpose.",
+    "The slider has 100 fixed shuffles, and 26 of them are lucky. The count of wins uses 10,000 fixed shuffles. The chance itself is exact.",
+    "The prisoners make no mistakes and cannot pass on any message.",
+    "The show starts with a prisoner who fails, if there is one. The order does not change the result."
+  ],
+  "sources": [
+    {
+      "title": "The Locker Puzzle",
+      "url": "https://www.cl.cam.ac.uk/~gw104/Locker_Puzzle.pdf",
+      "note": "Curtin and Warshauer, The Mathematical Intelligencer, 2006. The plan, its chance of 0.311828 and the proof that no plan is better. This link is a copy on a university website."
+    },
+    {
+      "title": "The Cell Probe Complexity of Succinct Data Structures",
+      "url": "https://www.brics.dk/RS/03/44/BRICS-RS-03-44.pdf",
+      "note": "Gál and Miltersen, 2003. The paper the puzzle comes from. It credits the plan to Sven Skyum."
+    },
+    {
+      "title": "100 prisoners problem",
+      "url": "https://en.wikipedia.org/wiki/100_prisoners_problem",
+      "note": "Wikipedia. Used to find the two papers and to compare the exact chance."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare the chance with numbers printed in the 2006 paper and count every order of 7 numbers. No second AI and no human expert has reviewed it."
+}

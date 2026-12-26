@@ -1,0 +1,30 @@
+{
+  "title": "The traffic jam that comes from nowhere",
+  "question": "Can a traffic jam form on a ring road with no crash, no lights and no narrow part?",
+  "correct": "yes",
+  "tryIt": "Watch 30 cars go round and look for orange cars. Then move Cars on the ring and find how many cars can drive without a jam.",
+  "answerTitle": "Too many cars are enough",
+  "answer": [
+    "Yes. When the cars are close together, one small mistake is enough. A driver comes a little too close and brakes. The driver behind reacts a bit late and must brake harder. The dip in speed grows from car to car until somebody stands still.",
+    "Researchers in Japan tested this with real cars on a ring in 2008. Nobody told the drivers to stop, but a jam appeared. It rolled backward at roughly 20 kilometers per hour while the cars drove forward.",
+    "In the model, 27 cars still flow and 28 cars make a jam. In a second real test the change came between 25 and 28 cars."
+  ],
+  "limits": [
+    "All drivers in the model are the same. Real drivers differ, and the real tests were not always so clear. One run with 40 cars stayed free.",
+    "The jam in the model rolls back at about 16 kilometers per hour. In the real tests it was roughly 20.",
+    "The case with quicker drivers is a what-if. Nobody tested it on a road here."
+  ],
+  "sources": [
+    { "title": "Sugiyama and others, 2008: Traffic jams without bottlenecks", "url": "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001", "note": "The first test with 22 cars on a ring of 230 meters. It shows the jam and how fast it moves back." },
+    { "title": "Tadaki and others, 2013: Phase transition in traffic jam experiment on a circuit", "url": "https://doi.org/10.1088/1367-2630/15/10/103034", "note": "The second test with 10 to 40 cars. It finds the change between 25 and 28 cars." },
+    { "title": "Nakayama and others, 2016: Quantitative explanation of circuit experiments and real traffic", "url": "https://doi.org/10.1088/1367-2630/18/4/043040", "note": "The rule for the drivers and all its numbers come from this paper." }
+  ],
+  "aiMistakes": [
+    "The AI first also wanted to show the smaller ring from 2008. With the published numbers for that ring, the model cars rolled backward at 3 meters per second inside the jam. That is not real, so the AI removed that ring.",
+    "The first board drew six minutes of driving at once. The lines ran together into one blue block. Now it shows two minutes at a time."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the published rule and with the two real ring tests. No second AI and no human expert has reviewed it."
+}

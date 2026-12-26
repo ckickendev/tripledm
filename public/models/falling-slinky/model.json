@@ -1,0 +1,33 @@
+{
+  "title": "The Slinky that forgets to fall",
+  "question": "When you let go of a hanging Slinky, does its bottom start to fall right away?",
+  "correct": "no",
+  "tryIt": "Watch the lowest turn and the red ball in slow motion. Then move Stiffness from 70% to 300% and see if the wait ever goes away.",
+  "answerTitle": "The bottom waits for the news",
+  "answer": [
+    "The bottom hangs in the air for almost 0.3 seconds. A ball let go at the same moment falls about 40 cm in that time.",
+    "Each turn is held up by the turn above it. When you let go, only the top turn feels the change. The change then moves down the coil like a wave. Until it arrives, the lowest turn is still held up as before.",
+    "The Slinky does not break the rules of gravity. Its top falls faster than a ball at first. Its balance point, the average place of all its weight, falls exactly like a ball.",
+    "A stiffer Slinky waits a shorter time, but it still waits."
+  ],
+  "aiMistakes": [
+    "The first formula for the wait was wrong. A small 3, meaning a third power, was lost when the paper was turned into plain text. The formula gave 0.30 seconds, but the paper's own table says 0.27. That is how the mistake was found.",
+    "In the first pictures the coil looked almost black, because its surface was built inside out.",
+    "The arm that holds the ball passed just under the coil. It looked as if the arm was holding the Slinky up. The ball now has its own post.",
+    "On a phone, one label covered part of the graph. It was moved."
+  ],
+  "limits": [
+    "The model is a straight row of turns joined by springs. It leaves out swinging, twisting and air.",
+    "In a real Slinky, each turn needs a moment to tilt flat. So a real top starts a little more slowly than here.",
+    "Both Slinkies come from one study. The Stiffness slider changes them only in the calculation. Nobody measured those other springs.",
+    "The bottom counts as falling once it is 5 mm lower. With this rule, the wait is a little longer than the published 0.27 seconds.",
+    "The coil is drawn almost four times wider than a real one, so that you can see the turns. The heights are to scale."
+  ],
+  "sources": [
+    { "title": "Modeling a falling slinky", "url": "https://arxiv.org/abs/1208.4629", "note": "Cross and Wheatland, American Journal of Physics, 2012. The two Slinkies, the equations and the measured falls." }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare its calculation with numbers printed in the paper. No second AI and no human expert has reviewed it."
+}

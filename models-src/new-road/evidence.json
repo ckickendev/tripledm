@@ -1,0 +1,373 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "braess",
+      "title": "Braess 1968, translated by Braess, Nagurney and Wakolbinger 2005 · On a Paradox of Traffic Planning, Transportation Science 39, 446-450",
+      "url": "https://homepage.ruhr-uni-bochum.de/dietrich.braess/Paradox-BNW.pdf",
+      "location": "Sections 3 and 4, Eq. 3.6 and case b",
+      "sha256": "49a12bf84aec9ec9532453fb6d98cb5ea38fb4f118597c14afa371ca26b344f5",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "encyc",
+      "title": "Nagurney and Nagurney 2020 · The Braess Paradox, chapter for the International Encyclopedia of Transportation",
+      "url": "https://supernet.isenberg.umass.edu/articles/braess-encyc.pdf",
+      "location": "Pages 3 to 7 and 9",
+      "sha256": "f69e8d40ca3bb55820c5284bb9d020764d2256583615495cea0ea9644e99315d",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "This is a small made-up town from a math paper, not a real city. The paper has no units. Minutes and hundreds of cars were chosen for this lesson.",
+    "The number of cars stays the same. In a real town a new road can also bring more traffic, or change when people drive.",
+    "Every driver knows the time on each way and picks the quickest. Real drivers do not always know or care.",
+    "The model shows settled traffic. It does not show how many days the drivers need to find it.",
+    "Reports about real cities have other possible causes, so the lesson does not use them as proof."
+  ],
+  "claims": [
+    {
+      "id": "net",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2
+      ],
+      "text": "The network has four places, two roads with time 10 times the traffic, two with 50 plus the traffic, and a new road with 10 plus the traffic.",
+      "basis": "One unit of traffic is drawn as 100 cars. So a narrow road adds 10 minutes for every 100 cars, and a wide road takes 50 minutes plus 1 more for every 100 cars.",
+      "passages": {
+        "encyc": "ca(fa) = 10fa, cb(fb) = fb + 50, cc(fc) = fc + 50, cd(fd) = 10fd."
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "before",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2,
+        3
+      ],
+      "text": "Without the new road the traffic splits evenly and each trip costs 83.",
+      "basis": "6 units of traffic are 600 cars. 3 units, or 300 cars, take each way: 10 x 3 + 50 + 3 = 83 minutes, or 83 min.",
+      "passages": {
+        "encyc": "with incurred user path costs of: Cp1 = Cp2 = 83"
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "first",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "A driver who tries the new road first needs 70, not 83.",
+      "basis": "10 x 3 + 10 + 10 x 3 = 70 minutes instead of 83.",
+      "passages": {
+        "braess": "= 70 < 83 ="
+      },
+      "sources": [
+        "braess"
+      ]
+    },
+    {
+      "id": "after",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4
+      ],
+      "text": "With the new road all three ways are used, and each trip costs 92.",
+      "basis": "2 units, or 200 cars, take each way, so each narrow road has 4 units, or 400 cars. 10 x 4 + 50 + 2 = 92 minutes. That is 9 minutes more than 83, for all 600 cars.",
+      "passages": {
+        "encyc": "with the incurred equilibrium path travel costs: Cp1 = Cp2 = Cp3 = 92!"
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "worse",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4
+      ],
+      "text": "The new road makes every driver worse off.",
+      "basis": "This is the Braess paradox.",
+      "passages": {
+        "encyc": "the addition of a new link makes every user worse-oﬀ"
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "settled",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3,
+        4
+      ],
+      "text": "Traffic settles when no driver gains by changing the way.",
+      "basis": "All used ways then take the same time.",
+      "passages": {
+        "encyc": "an equilibrium being achieved when no user has any incentive to alter his travel path"
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "range",
+      "kind": "sourced",
+      "steps": [
+        5,
+        6
+      ],
+      "text": "The paradox occurs only when the traffic is between 2.58 and 8.89 units.",
+      "basis": "One unit is 100 cars. The town has 600 cars at first. In this lesson the slider moves in steps of 100 cars. So 300 to 800 cars are inside, and 200 and 900 are outside. With little traffic only the new way is used, and with much traffic nobody uses it.",
+      "passages": {
+        "encyc": "if 2.58 < dw < 8.89"
+      },
+      "sources": [
+        "encyc"
+      ]
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Cars, minutes and the effect of the new road come from the equal time rule.",
+      "basis": "Tests let small groups of cars switch to the quickest way again and again. They reach the same numbers for 100 to 1,200 cars."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The town, the river, the colors and the shape of the roads are drawing choices.",
+      "basis": "The toy cars move at the speed that fits the minutes on each road. There are fewer toy cars than real ones."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The new road shortens the trip with 100 or 200 cars.",
+      "basis": "With 200 cars the trip falls from 61 to 52 minutes. The slider starts at 500 cars, where the trip is 12.1 minutes longer.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "open",
+          "eq": 1
+        },
+        {
+          "field": "effect",
+          "eq": "shorter"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "net"
+      ],
+      "narration": [
+        "before",
+        "net",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "net"
+      ],
+      "narration": [
+        "net"
+      ]
+    },
+    {
+      "title": [
+        "first"
+      ],
+      "narration": [
+        "first",
+        "net",
+        "settled"
+      ]
+    },
+    {
+      "title": [
+        "after"
+      ],
+      "narration": [
+        "after",
+        "before",
+        "settled",
+        "worse"
+      ]
+    },
+    {
+      "title": [
+        "settled"
+      ],
+      "narration": [
+        "settled",
+        "after",
+        "worse"
+      ]
+    },
+    {
+      "title": [
+        "range"
+      ],
+      "narration": [
+        "range",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "range"
+      ],
+      "narration": [
+        "target",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "range"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "paper-open",
+      "claim": "run",
+      "step": 3,
+      "variant": "open",
+      "params": {
+        "cars": 600
+      },
+      "basis": "Published case b: 2, 2 and 2 units, time 92, against 83 without the road",
+      "checks": [
+        {
+          "field": "tripMin",
+          "eq": 92
+        },
+        {
+          "field": "beforeMin",
+          "eq": 83
+        },
+        {
+          "field": "shortCars",
+          "eq": 200
+        }
+      ]
+    },
+    {
+      "id": "few",
+      "claim": "target",
+      "step": 6,
+      "variant": "open",
+      "params": {
+        "cars": 200
+      },
+      "accepted": true,
+      "basis": "Published case a: 2 units on the new way take 10 x 2 + 10 + 2 + 10 x 2 = 52. Without it 10 + 50 + 1 = 61.",
+      "checks": [
+        {
+          "field": "open",
+          "eq": 1
+        },
+        {
+          "field": "effect",
+          "eq": "shorter"
+        },
+        {
+          "field": "tripMin",
+          "eq": 52
+        }
+      ]
+    },
+    {
+      "id": "middle",
+      "claim": "target",
+      "step": 6,
+      "variant": "open",
+      "params": {
+        "cars": 300
+      },
+      "accepted": false,
+      "basis": "3 units on the new way take 30 + 13 + 30 = 73. Without it 15 + 50 + 1.5 = 66.5.",
+      "checks": [
+        {
+          "field": "open",
+          "eq": 1
+        },
+        {
+          "field": "effect",
+          "eq": "longer"
+        },
+        {
+          "field": "tripMin",
+          "eq": 73
+        }
+      ]
+    },
+    {
+      "id": "many",
+      "claim": "target",
+      "step": 6,
+      "variant": "open",
+      "params": {
+        "cars": 900
+      },
+      "accepted": false,
+      "basis": "9 units are above 8.89, so the new road is empty. 45 + 50 + 4.5 = 99.5 in both cases.",
+      "checks": [
+        {
+          "field": "open",
+          "eq": 1
+        },
+        {
+          "field": "effect",
+          "eq": "same"
+        },
+        {
+          "field": "shortCars",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

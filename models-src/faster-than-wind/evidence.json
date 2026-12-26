@@ -1,0 +1,400 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "report",
+      "title": "Cavallaro 2010 · Report for the Submission of Data Supporting World Record Runs in the Dead Downwind Vehicle Category",
+      "url": "https://v1.nalsa.org/BlackBirdDDWSR/NALSA%20Submision%20report.pdf",
+      "location": "Vehicle description, analysis of the 10 second run, appendix 1",
+      "sha256": "873ead077ba2c10f1db437a3e9d90d4fd02f5b2232cb5ebb09a5a5005b9d344b",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "nalsa",
+      "title": "North American Land Sailing Association · Direct Upwind and Downwind Record Attempts",
+      "url": "https://v1.nalsa.org/DownWind.html",
+      "location": "Current records, July 2, 2010",
+      "sha256": "eaee66a719eed237f290867d10402d65199eac79fd16ced9bc2ea407e6d51e70",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "drela",
+      "title": "Drela 2009 · Dead-Downwind Faster Than The Wind (DDWFTTW) Analysis",
+      "url": "https://www.blueplanettimes.com/wp-content/uploads/2010/08/Drela-DDWFTTW-Analysis.pdf",
+      "location": "Equations 1 to 15 and the part about wheeled vehicles",
+      "sha256": "818c22ad9b8f790c4cfe51d97e4d5960bd07e2e057a8272d072705d33212ba99",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "svozil",
+      "title": "Svozil 2026 · Traction Constraints and the Physics of Faster-Than-the-Wind Travel",
+      "url": "https://arxiv.org/abs/2507.22081",
+      "location": "Abstract and section II",
+      "sha256": "06d43722d8a3399509be1c8594688a8dec8acc4192f4414c83d73c89e52ea2c2",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The propeller setting and the losses of the real Blackbird are not in these sources. The first setting uses careful guesses from Drela. The model then reaches 2.1 times the wind, less than the real cart.",
+    "In the model the propeller works like a screw with a fixed setting. The real pilot could change the setting while driving.",
+    "The cart needs a push at the start. From a standstill, this setting does not start by itself. In the record run, helpers pushed the cart too.",
+    "The wind in the model never changes, and the wheels never slip.",
+    "The weight and the drag come from a worked example in the record report. The size of the propeller is the real one.",
+    "The propeller and the sail are drawn with the same scale. Cart shape, colors, arrows and the turning speed are drawing choices. Time on the board runs 6 times faster than real life."
+  ],
+  "claims": [
+    {
+      "id": "record",
+      "kind": "sourced",
+      "steps": [
+        1,
+        6
+      ],
+      "text": "The real cart averaged a 2.77 multiple of true wind speed.",
+      "basis": "This is the mean of 10 seconds. It was on 2 July 2010 on a dry lake in California. The cart was Blackbird. NALSA lists the record as nearly 2.8.",
+      "sources": [
+        "report",
+        "nalsa"
+      ],
+      "passages": {
+        "report": "the DW cart averaged a 2.77 multiple of true wind speed",
+        "nalsa": "record for ratio of"
+      }
+    },
+    {
+      "id": "start",
+      "kind": "sourced",
+      "steps": [
+        0
+      ],
+      "text": "Helpers pushed the cart and let go at a ground speed of 11 mph.",
+      "basis": "That is 18 kilometers per hour. The wind in the model is 10 mph, or 16 kilometers per hour, as in the record run.",
+      "sources": [
+        "report"
+      ],
+      "passages": {
+        "report": "released at 588977.0 at a ground speed of 11 mph"
+      }
+    },
+    {
+      "id": "nomotor",
+      "kind": "sourced",
+      "steps": [
+        0,
+        3
+      ],
+      "text": "The wheels turn the propeller through a chain. There is no motor and no battery.",
+      "basis": "The page of NALSA says that there is no motor, battery or flywheel used for storage.",
+      "sources": [
+        "report",
+        "nalsa"
+      ],
+      "passages": {
+        "report": "The propeller is connected to the rear axle",
+        "nalsa": "In neither case is there any motor, battery or flywheel used for storage"
+      }
+    },
+    {
+      "id": "lever",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Shaft power is force times speed divided by the efficiency. The propeller meets the air at the cart speed minus the wind speed.",
+      "basis": "The same power at a slower speed gives a bigger force. At the end the road passes at 34 kilometers per hour and the air at 18.",
+      "sources": [
+        "drela",
+        "svozil"
+      ],
+      "passages": {
+        "drela": "From the deﬁnition of turbine and propeller eﬃciencies",
+        "svozil": "trading force against speed in the usual way"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The speed and all forces are calculated step by step.",
+      "basis": "Start at 18 kilometers per hour. The cart ends at 34 kilometers per hour, or 2.1 times the wind of 16 kilometers per hour. It then feels 18 kilometers per hour from ahead."
+    },
+    {
+      "id": "sail",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "A cart with a sail always stays slower than the wind in the end.",
+      "basis": "The sail has the same area as the propeller circle. The push becomes zero at the wind speed. The cart ends at 9 kilometers per hour."
+    },
+    {
+      "id": "greedy",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "With 75 cm of air for each meter of road the cart stops.",
+      "basis": "75 centimeters with 80 percent of the power getting through: the wheels brake with 0.75 / 0.8, or 94 percent, of the push. The rest is too small for the rolling resistance."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The shape of the cart, the colors, the flag and the arrows are drawing choices.",
+      "basis": "The arrows move at the speed of the wind against the cart, but slower than in real life."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "With 85 or 90 percent of the power getting through and the right propeller setting, the cart passes 2.5 times the speed of the wind.",
+      "basis": "All slider positions were run. The real cart reached 2.77 times the speed of the wind.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "prop",
+          "eq": 1
+        },
+        {
+          "field": "ratio",
+          "min": 2.5
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "nomotor"
+      ],
+      "narration": [
+        "nomotor",
+        "start",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "record"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "nomotor"
+      ],
+      "narration": [
+        "nomotor",
+        "lever",
+        "run"
+      ],
+      "callout.0": [
+        "nomotor"
+      ]
+    },
+    {
+      "title": [
+        "sail"
+      ],
+      "narration": [
+        "sail"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "greedy"
+      ],
+      "narration": [
+        "greedy"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "record"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "default",
+      "claim": "run",
+      "step": 1,
+      "variant": "prop",
+      "params": {
+        "gearCm": 65,
+        "effPct": 80
+      },
+      "basis": "At 2.1 W the disk speed is 0.65 x 9.57 = 6.22 m/s and the added speed 2 x (6.22 - 5.10) = 2.24 m/s. Push 1.2 x 22.3 x 0.95 x 6.22 x 2.24 = 355 N, times (1 - 0.8125) = 67 N, equal to 58 N rolling and 9 N drag.",
+      "checks": [
+        {
+          "field": "ratio",
+          "min": 2,
+          "max": 2.2
+        },
+        {
+          "field": "faster",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "sail-end",
+      "claim": "sail",
+      "step": 4,
+      "variant": "sail",
+      "params": {
+        "gearCm": 65,
+        "effPct": 80
+      },
+      "basis": "The push must equal 58 N: 0.6 x 27.3 x d^2 = 58, so d = 1.88 m/s and v = 2.6 m/s, or 9 km/h.",
+      "checks": [
+        {
+          "field": "endKmh",
+          "eq": 9
+        },
+        {
+          "field": "faster",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "greedy-stop",
+      "claim": "greedy",
+      "step": 5,
+      "variant": "prop",
+      "params": {
+        "gearCm": 75,
+        "effPct": 80
+      },
+      "basis": "Only 6 percent of the push is left, below the 58 N of rolling resistance at every speed under 11 mph.",
+      "checks": [
+        {
+          "field": "endKmh",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "claim": "target",
+      "step": 6,
+      "variant": "prop",
+      "params": {
+        "gearCm": 70,
+        "effPct": 90
+      },
+      "accepted": true,
+      "basis": "At 2.7 W: disk speed 8.46, added speed 2 x (8.46 - 7.61) = 1.70, push 366 N, times (1 - 0.778) = 81 N, equal to 58 N and about 19 N drag.",
+      "checks": [
+        {
+          "field": "prop",
+          "eq": 1
+        },
+        {
+          "field": "ratio",
+          "min": 2.6,
+          "max": 2.8
+        }
+      ]
+    },
+    {
+      "id": "not-yet",
+      "claim": "target",
+      "step": 6,
+      "variant": "prop",
+      "params": {
+        "gearCm": 65,
+        "effPct": 80
+      },
+      "accepted": false,
+      "basis": "The first setting gives 2.1.",
+      "checks": [
+        {
+          "field": "ratio",
+          "max": 2.3
+        }
+      ]
+    },
+    {
+      "id": "sail-try",
+      "claim": "target",
+      "step": 6,
+      "variant": "sail",
+      "params": {
+        "gearCm": 70,
+        "effPct": 90
+      },
+      "accepted": false,
+      "basis": "A sail cannot pass the wind.",
+      "checks": [
+        {
+          "field": "prop",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

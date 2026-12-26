@@ -1,0 +1,417 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "locker",
+      "title": "Curtin and Warshauer 2006 · The Locker Puzzle, The Mathematical Intelligencer 28, 28-31",
+      "url": "https://www.cl.cam.ac.uk/~gw104/Locker_Puzzle.pdf",
+      "location": "Pages 28 to 31, all sections",
+      "sha256": "b3ba2444072c357ae7703e9234c531caeb50760ed1b720104ddcd382ed744628",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "gal",
+      "title": "Gál and Miltersen 2003 · The Cell Probe Complexity of Succinct Data Structures, BRICS RS-03-44",
+      "url": "https://www.brics.dk/RS/03/44/BRICS-RS-03-44.pdf",
+      "location": "Pages 13 and 14, the modified game and Skyum's remark",
+      "sha256": "cf12259f28a045ba318b6011f124926d51dfaf8bdd4cb545ab9fa1a15a4ed1e1",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The slips must be in random order. Someone who knows the plan could make one long loop on purpose. Then the plan always fails, unless the prisoners rename the boxes at random.",
+    "The model uses 100 fixed shuffles for the slider and 10,000 fixed shuffles for the count of wins. They come from a computer random number maker.",
+    "The prisoners make no mistakes and pass no messages.",
+    "The show starts with a prisoner who fails, if there is one. The order does not change the result."
+  ],
+  "claims": [
+    {
+      "id": "rules",
+      "kind": "sourced",
+      "steps": [
+        0,
+        4
+      ],
+      "text": "The team wins only if every member finds their own number, and each may open 50 of 100 lockers.",
+      "basis": "The paper uses lockers and numbers. Here they are boxes and slips.",
+      "passages": {
+        "locker": "100 with one number per locker. The members of Team B are admitted to the locker room one at a time. Each team member is allowed to open and examine the contents of exactly 50 lockers. Team B wins if every team member discovers the locker containing his own number."
+      },
+      "sources": [
+        "locker"
+      ]
+    },
+    {
+      "id": "plan",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "text": "Start at your own number, then open the locker whose number you just found.",
+      "basis": "The paper calls it pointer-following.",
+      "passages": {
+        "locker": "Then if he finds number k at any stage"
+      },
+      "sources": [
+        "locker"
+      ]
+    },
+    {
+      "id": "loop",
+      "kind": "derived",
+      "steps": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "text": "The way always closes into a loop, and a prisoner needs as many tries as the loop has boxes.",
+      "basis": "Each number is in exactly one box, so no box can be reached from two boxes. The way can only close at its first box. All who start in one loop open the same boxes."
+    },
+    {
+      "id": "oddsrc",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The paper prints the same chance of success for 100 players.",
+      "basis": "The printed value is .311828.",
+      "passages": {
+        "locker": "works with probability 1 - (1/51 -I1/52 -H • • • + 1/100) - .311828."
+      },
+      "sources": [
+        "locker"
+      ]
+    },
+    {
+      "id": "odds",
+      "kind": "derived",
+      "steps": [
+        5
+      ],
+      "text": "The plan wins with chance 0.311828 for 100 players, or 31.2 percent.",
+      "basis": "1 minus (1/51 + 1/52 + ... + 1/100). The scan of the paper has small text errors, so the model computes the sum again. It gives 0.311828.",
+      "checks": [
+        {
+          "field": "chancePct",
+          "min": 31.1,
+          "max": 31.3
+        }
+      ],
+      "when": "preset",
+      "variant": "follow"
+    },
+    {
+      "id": "tests",
+      "kind": "simulated",
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Each shuffle is played by the rules, and the wins are counted in 10,000 shuffles.",
+      "basis": "The follow plan wins 3,099 of 10,000 shuffles. The longest loop is 72 in shuffle 1, 59 in shuffle 6 and 41 in shuffle 29. The limit is 50 and all 100 must succeed. The exact chance predicts 3,118 with a normal spread of about 46. Tests also count all 5,040 orders of 7 numbers."
+    },
+    {
+      "id": "coins",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "Each prisoner alone succeeds half of the time. Acting alone, they must be lucky 100 times in a row.",
+      "basis": "0.5 to the power 100 is about 8 in 10 to the power 31.",
+      "passages": {
+        "locker": "they must get lucky 100 times in a row"
+      },
+      "sources": [
+        "locker"
+      ]
+    },
+    {
+      "id": "best",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "No other plan does better.",
+      "basis": "The authors compare the game with a second game in which the plan does not matter. Its chance of winning is the same as with the follow plan.",
+      "passages": {
+        "locker": "we will show that tlie strategy is in fact optimal"
+      },
+      "sources": [
+        "locker"
+      ]
+    },
+    {
+      "id": "origin",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The question comes from a computer science paper. Its authors credit the plan to Sven Skyum.",
+      "basis": "The paper gives a chance of about 0.3 and leaves the plan as an exercise.",
+      "passages": {
+        "gal": "We leave ﬁnding Skyum’s protocol as an exercise to the reader."
+      },
+      "sources": [
+        "gal"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The wooden prisoners, the colors and the speed of the show are drawing choices.",
+      "basis": "The boxes close again after each prisoner. The colors help you see the loops. The prisoners do not see them."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "With 50 tries and the follow plan, all go free when the longest loop has 50 boxes or fewer.",
+      "basis": "Of the 100 shuffles on the slider, 26 are lucky, for example shuffles 2, 3 and 17.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "follow",
+          "eq": 1
+        },
+        {
+          "field": "limit",
+          "eq": 50
+        },
+        {
+          "field": "longestLoop",
+          "min": 1,
+          "max": 50
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "rules"
+      ],
+      "narration": [
+        "rules"
+      ],
+      "callout.0": [
+        "rules",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "plan"
+      ],
+      "narration": [
+        "plan",
+        "loop"
+      ]
+    },
+    {
+      "title": [
+        "loop"
+      ],
+      "narration": [
+        "loop",
+        "tests"
+      ]
+    },
+    {
+      "title": [
+        "loop"
+      ],
+      "narration": [
+        "loop",
+        "tests"
+      ]
+    },
+    {
+      "title": [
+        "coins"
+      ],
+      "narration": [
+        "coins",
+        "tests",
+        "rules"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "odds"
+      ],
+      "narration": [
+        "odds",
+        "oddsrc",
+        "tests",
+        "best",
+        "origin"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "loop",
+        "target",
+        "tests"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "loop"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "shuffle-2",
+      "claim": "target",
+      "step": 6,
+      "variant": "follow",
+      "params": {
+        "shuffleNo": 2,
+        "limit": 50
+      },
+      "accepted": true,
+      "basis": "Loops of 47, 37, 10, 4, 1 and 1 were listed by a separate script. 47 fits in 50.",
+      "checks": [
+        {
+          "field": "longestLoop",
+          "eq": 47
+        },
+        {
+          "field": "follow",
+          "eq": 1
+        },
+        {
+          "field": "limit",
+          "eq": 50
+        },
+        {
+          "field": "foundCount",
+          "eq": 100
+        }
+      ]
+    },
+    {
+      "id": "shuffle-1",
+      "claim": "target",
+      "step": 6,
+      "variant": "follow",
+      "params": {
+        "shuffleNo": 1,
+        "limit": 50
+      },
+      "accepted": false,
+      "basis": "Loops of 72 and 28. 72 does not fit in 50, so only 28 succeed.",
+      "checks": [
+        {
+          "field": "longestLoop",
+          "eq": 72
+        },
+        {
+          "field": "follow",
+          "eq": 1
+        },
+        {
+          "field": "limit",
+          "eq": 50
+        },
+        {
+          "field": "foundCount",
+          "eq": 28
+        }
+      ]
+    },
+    {
+      "id": "too-few",
+      "claim": "target",
+      "step": 6,
+      "variant": "follow",
+      "params": {
+        "shuffleNo": 2,
+        "limit": 40
+      },
+      "accepted": false,
+      "basis": "47 does not fit in 40. 100 - 47 = 53 succeed.",
+      "checks": [
+        {
+          "field": "longestLoop",
+          "eq": 47
+        },
+        {
+          "field": "follow",
+          "eq": 1
+        },
+        {
+          "field": "limit",
+          "eq": 40
+        },
+        {
+          "field": "foundCount",
+          "eq": 53
+        }
+      ]
+    },
+    {
+      "id": "exact",
+      "claim": "odds",
+      "step": 5,
+      "variant": "follow",
+      "params": {
+        "shuffleNo": 29,
+        "limit": 50
+      },
+      "basis": "1 - (1/51 + ... + 1/100) = 0.311828",
+      "checks": [
+        {
+          "field": "chancePct",
+          "eq": 31.2
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "claim": "tests",
+      "step": 5,
+      "variant": "follow",
+      "params": {
+        "shuffleNo": 29,
+        "limit": 50
+      },
+      "basis": "0.311828 x 10,000 = 3,118, and four times the spread of 46 is 184",
+      "checks": [
+        {
+          "field": "wins",
+          "min": 2934,
+          "max": 3302
+        }
+      ]
+    }
+  ]
+}

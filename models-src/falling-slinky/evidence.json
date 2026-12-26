@@ -1,0 +1,380 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "cross",
+      "title": "Cross and Wheatland 2012 · Modeling a falling slinky, American Journal of Physics 80",
+      "url": "https://arxiv.org/abs/1208.4629",
+      "location": "Abstract, sections I, III and IV, Eqs. 10, 11, 18 and 20, tables I to III",
+      "sha256": "a63207d98136a3714e3e8d85156ba17bae8984b945eeeb4826f9640219b945ad",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The model is a straight row of turns joined by springs. It leaves out swinging, twisting and air.",
+    "Turns that meet stay together. In a real Slinky each turn needs a moment to tilt flat, so its top starts a little more slowly.",
+    "The two Slinkies come from one study. The stiffness slider changes them in the calculation only. Nobody measured those other springs.",
+    "The bottom counts as falling once it is 5 mm lower. With this rule the wait is up to 0.02 s longer than the published 0.27 s.",
+    "The coil is drawn almost four times wider than a real one. The stand, the clamp and the ball are drawing choices."
+  ],
+  "claims": [
+    {
+      "id": "wait",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2,
+        6
+      ],
+      "text": "The bottom of a hanging Slinky does not begin to fall until the top part reaches it.",
+      "basis": "The authors filmed two Slinkies and saw this. The run here shows the same without being told to.",
+      "sources": [
+        "cross"
+      ],
+      "passages": {
+        "cross": "the bottom of the slinky does not start to move downwards until the collapsing top section collides with the bottom"
+      }
+    },
+    {
+      "id": "news",
+      "kind": "sourced",
+      "steps": [
+        2,
+        4
+      ],
+      "text": "A wave has to travel down the coil before the bottom can feel the release.",
+      "basis": "The pull in the coil collapses from the top down, turn by turn.",
+      "sources": [
+        "cross"
+      ],
+      "passages": {
+        "cross": "time is required for a wave front to propagate down the slinky communicating the release of the top"
+      }
+    },
+    {
+      "id": "about03",
+      "kind": "sourced",
+      "steps": [
+        1,
+        5
+      ],
+      "text": "The collapse takes about 0.3 s for real Slinkies.",
+      "basis": "The abstract says so. Table II gives 0.27 s for both Slinkies.",
+      "sources": [
+        "cross"
+      ],
+      "passages": {
+        "cross": "The total collapse time tc (typically ∼ 0.3 s for real slinkies)"
+      }
+    },
+    {
+      "id": "camera",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The falls were filmed at 300 pictures per second.",
+      "basis": "Section IV A names the camera.",
+      "sources": [
+        "cross"
+      ],
+      "passages": {
+        "cross": "Casio EX-F1 camera at 300 frames/s"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The heights of all turns, the ball and the balance point are calculated.",
+      "basis": "Each turn feels gravity, its two neighbours and contact. The metal Slinky waits 0.29 s and the plastic one 0.28 s. Both start at a top speed of about 5 meters per second (5.2 and 4.6 m/s by Eq. 20) and land after about half a second (0.49 and 0.52 s)."
+    },
+    {
+      "id": "soft",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "At 70 percent stiffness the bottom waits about 0.35 s.",
+      "basis": "The run gives 0.36 s for the metal Slinky and 0.34 s for the plastic one."
+    },
+    {
+      "id": "balance",
+      "kind": "derived",
+      "steps": [
+        3
+      ],
+      "text": "The balance point falls like a ball.",
+      "basis": "Only gravity acts from outside after the release. Newton's second law then gives the average height a drop of half of 9.81 times the time squared. A test checks this at every stored moment."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The stand, the ball, its flap and the coil width are drawing choices.",
+      "basis": "The ball is let go at the same moment as the coil, and from the height of the lowest turn. Heights are to scale with the ruler."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "A stiffer Slinky can bring the wait down to 0.2 s or less, but never to zero.",
+      "basis": "The metal one gets there at 170 percent stiffness, the plastic one at 200 percent. At 300 percent they still wait 0.12 s and 0.16 s.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "waitSec",
+          "max": 0.2
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "wait",
+        "run",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ],
+      "callout.1": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "wait",
+        "run"
+      ],
+      "narration": [
+        "about03",
+        "wait",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "news"
+      ],
+      "narration": [
+        "news",
+        "wait",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ],
+      "callout.1": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "balance"
+      ],
+      "callout.0": [
+        "balance"
+      ]
+    },
+    {
+      "title": [
+        "soft"
+      ],
+      "narration": [
+        "soft",
+        "news"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "camera",
+        "about03"
+      ],
+      "narration": [
+        "run",
+        "camera"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "wait"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "metal-real",
+      "claim": "run",
+      "step": 1,
+      "variant": "metal",
+      "params": {
+        "stiffPct": 100,
+        "slowBy": 20
+      },
+      "basis": "Eq. 18: square root of 0.2155 x 0.89 cubed / (3 x 0.69) is 0.271 s, plus up to 0.02 s for the 5 mm rule. A ball falls 4.905 x 0.28 squared = 0.38 m in that time.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.265,
+          "max": 0.295
+        },
+        {
+          "field": "ballCm",
+          "min": 34,
+          "max": 43
+        },
+        {
+          "field": "lengthCm",
+          "min": 123,
+          "max": 129
+        }
+      ]
+    },
+    {
+      "id": "metal-soft",
+      "claim": "soft",
+      "step": 4,
+      "variant": "metal",
+      "params": {
+        "stiffPct": 70,
+        "slowBy": 20
+      },
+      "basis": "Eq. 18 with k = 0.483 and stretched share 0.923 gives 0.342 s, plus up to 0.02 s.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.335,
+          "max": 0.37
+        }
+      ]
+    },
+    {
+      "id": "metal-200",
+      "claim": "target",
+      "step": 6,
+      "variant": "metal",
+      "params": {
+        "stiffPct": 200,
+        "slowBy": 20
+      },
+      "accepted": true,
+      "basis": "Eq. 18 with k = 1.38 and stretched share 0.78 gives 0.157 s, plus up to 0.02 s, below 0.2.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.15,
+          "max": 0.185
+        }
+      ]
+    },
+    {
+      "id": "metal-140",
+      "claim": "target",
+      "step": 6,
+      "variant": "metal",
+      "params": {
+        "stiffPct": 140,
+        "slowBy": 20
+      },
+      "accepted": false,
+      "basis": "Eq. 18 with k = 0.966 and stretched share 0.846 gives 0.212 s, above 0.2.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.205,
+          "max": 0.24
+        }
+      ]
+    },
+    {
+      "id": "plastic-250",
+      "claim": "target",
+      "step": 6,
+      "variant": "plastic",
+      "params": {
+        "stiffPct": 250,
+        "slowBy": 20
+      },
+      "accepted": true,
+      "basis": "Eq. 18 with k = 0.55 gives 0.172 s, plus up to 0.02 s, below 0.2.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.165,
+          "max": 0.195
+        }
+      ]
+    },
+    {
+      "id": "plastic-160",
+      "claim": "target",
+      "step": 6,
+      "variant": "plastic",
+      "params": {
+        "stiffPct": 160,
+        "slowBy": 20
+      },
+      "accepted": false,
+      "basis": "Eq. 18 with k = 0.352 gives 0.215 s, above 0.2.",
+      "checks": [
+        {
+          "field": "waitSec",
+          "min": 0.21,
+          "max": 0.24
+        }
+      ]
+    }
+  ]
+}

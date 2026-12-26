@@ -1,0 +1,31 @@
+{
+  "title": "The wind car that outruns the wind",
+  "question": "Is the wind's own speed the top speed of a wind-powered car that drives straight downwind?",
+  "correct": "no",
+  "tryIt": "Start the propeller cart and compare its line with the dashed line of the wind. Then switch to Sail cart and see the difference.",
+  "answerTitle": "It can go more than twice as fast",
+  "answer": [
+    "No. A cart with a big propeller can pass the wind and keep speeding up. In 2010 the real cart Blackbird averaged 2.77 times the speed of the wind for 10 seconds. It drove straight downwind, with no motor and no battery.",
+    "The trick is that the wheels turn the propeller, not the wind. The road passes the wheels quickly, but the air passes the propeller slowly, because the wind blows the same way. For the same power, a slower speed gives a bigger force. So the propeller pushes harder than the wheels brake.",
+    "The energy still comes from the wind. The propeller slows the wind down. A cart with a plain sail cannot do this and stays slower than the wind."
+  ],
+  "limits": [
+    "The first setting uses careful guesses for the losses and reaches 2.1 times the wind. The real cart did better. Its exact settings are not in our sources.",
+    "The cart needs a push at the start, as in the real record run. This propeller setting does not start by itself from a standstill.",
+    "The propeller in the model has a fixed setting and works like a screw. The real pilot could change it while driving."
+  ],
+  "sources": [
+    { "title": "Rick Cavallaro, 2010: Report on the record runs of Blackbird", "url": "https://v1.nalsa.org/BlackBirdDDWSR/NALSA%20Submision%20report.pdf", "note": "The report of the team. It gives the run, the propeller size and a worked example with weight and drag." },
+    { "title": "North American Land Sailing Association: Downwind record", "url": "https://v1.nalsa.org/DownWind.html", "note": "The official record page. It lists 27.7 miles per hour in a wind of 10 miles per hour." },
+    { "title": "Mark Drela, 2009: Dead-Downwind Faster Than The Wind Analysis", "url": "https://www.blueplanettimes.com/wp-content/uploads/2010/08/Drela-DDWFTTW-Analysis.pdf", "note": "The formulas for the forces and the losses come from this paper." },
+    { "title": "Karl Svozil, 2026: Traction Constraints and the Physics of Faster-Than-the-Wind Travel", "url": "https://arxiv.org/abs/2507.22081", "note": "A newer explanation of why wheels on the ground make this possible." }
+  ],
+  "aiMistakes": [
+    "The AI thought that the cart would pass the wind from any slow start. A test showed that it stops when it starts at half the speed of the wind with this setting. Now the page says that it needs a push.",
+    "The first text said that a wrong propeller setting makes the wheels brake harder than the propeller pushes. The numbers of the model showed 94 percent of the push. The rolling resistance does the rest. The text was corrected."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the published formulas, with the worked example in the record report and with the measured record. No second AI and no human expert has reviewed it."
+}

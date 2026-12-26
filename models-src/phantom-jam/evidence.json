@@ -1,0 +1,424 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "sugiyama",
+      "title": "Sugiyama et al. 2008 · Traffic jams without bottlenecks, New Journal of Physics 10 033001",
+      "url": "https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001",
+      "location": "Abstract, sections 3 and 4",
+      "sha256": "bd7a64c5f712268deedc3be208c53fb4e3d8ce4debf92ac796d702f0a161122f",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "tadaki",
+      "title": "Tadaki et al. 2013 · Phase transition in traffic jam experiment on a circuit, New Journal of Physics 15 103034",
+      "url": "https://doi.org/10.1088/1367-2630/15/10/103034",
+      "location": "Sections 3 and 4",
+      "sha256": "8a22b61fdb416e7d507a1ac6326289dd9864a2ae4b56e9f92891de93fe3baaa6",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "nakayama",
+      "title": "Nakayama et al. 2016 · Quantitative explanation of circuit experiments and real traffic using the optimal velocity model, New Journal of Physics 18 043040",
+      "url": "https://doi.org/10.1088/1367-2630/18/4/043040",
+      "location": "Equations 1, 2, 5 and 7, tables 1, 2 and 4",
+      "sha256": "473eae12d67496a176678edadd199df98a95f9de296b2dd5ad6df11af64fb0fb",
+      "accessed": "2026-12-25",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "All drivers in the model are the same and never make a new mistake. Real drivers differ from each other.",
+    "The numbers were fitted to one test with 30 cars. The model uses them for every number of cars.",
+    "The real tests were not always so clear. One run with 28 cars and one run with 40 cars stayed free, and one run with 25 cars had a weak jam.",
+    "In the model the jam rolls back at about 16 km/h. In the real tests it was roughly 20 km/h.",
+    "Stopped cars in the model creep back a few centimeters. Real cars would stand still.",
+    "The ring and the car length are to scale. The car width, the colors and the pins are drawing choices. The film runs 6 times faster than real life."
+  ],
+  "claims": [
+    {
+      "id": "nobottleneck",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Cars on a ring can make a jam with no bottleneck.",
+      "basis": "In the test of 2008 the cars were only told to follow the car in front safely. Some cars had to stop completely.",
+      "sources": [
+        "sugiyama"
+      ],
+      "passages": {
+        "sugiyama": "show the emergence of a jam with no bottleneck"
+      }
+    },
+    {
+      "id": "test30",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "In the test with a mean gap of 10.7 m, stop-and-go traffic appeared.",
+      "basis": "This is session 2030 with 30 cars. The numbers in the model come from this session.",
+      "sources": [
+        "nakayama"
+      ],
+      "passages": {
+        "nakayama": "The mean headways in sessions 2030 and 2934 were 10.7 m and 9.4 m"
+      }
+    },
+    {
+      "id": "back",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "The real jam moved backward at roughly 20 km per hour.",
+      "basis": "Cars leave at the front and new cars join at the back. The model gives about 16 kilometers per hour.",
+      "sources": [
+        "sugiyama"
+      ],
+      "passages": {
+        "sugiyama": "backward with a velocity of roughly 20 km"
+      }
+    },
+    {
+      "id": "critical",
+      "kind": "sourced",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "The change came between 25 and 28 cars.",
+      "basis": "In the test of 2013 there were 25 cars in one free session. At 28 cars and more the flow broke down.",
+      "sources": [
+        "tadaki"
+      ],
+      "passages": {
+        "tadaki": "(N = 25) and 0.09 m−1 (N = 28)"
+      }
+    },
+    {
+      "id": "late",
+      "kind": "simulated",
+      "steps": [
+        3,
+        5
+      ],
+      "text": "The driver changes speed with a delay, so the dip in speed grows from car to car when cars are close.",
+      "basis": "The model compares three cars, each 5 cars farther back. A test in the code checks that the dip grows with 30 cars and shrinks with 25 cars."
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Every car follows the published rule and is calculated step by step for 6 minutes.",
+      "basis": "30 cars start at 28 kilometers per hour. One car starts half a meter out of its place and the first car stops after 64 s, about 1 minute. With 34 cars the jam moves back at 16 kilometers per hour. Take 5 cars away and there are 25 cars. Then a start error of one meter fades away."
+    },
+    {
+      "id": "whatif",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "Drivers who react 2.5 times faster keep 30 cars flowing.",
+      "basis": "This is a what-if. The number 4.5 replaces the 1.8 from the paper. It was not tested on a road."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The pins, colors, arrows and the shape of the cars are drawing choices.",
+      "basis": "The pins mark one car each. The yellow pin marks the car that starts out of place, by 50 cm or by 1 m. The ring is to scale."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "With drivers as in the test, 27 cars are the most that flow without a jam.",
+      "basis": "All numbers of cars were run. With 28 cars the jam builds up. In the real test the change came between 25 and 28 cars.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "tested",
+          "eq": 1
+        },
+        {
+          "field": "cars",
+          "eq": 27
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "nobottleneck"
+      ],
+      "narration": [
+        "nobottleneck",
+        "run"
+      ],
+      "callout.0": [
+        "drawing",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "nobottleneck"
+      ],
+      "narration": [
+        "run",
+        "test30"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "back"
+      ],
+      "narration": [
+        "back",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "late"
+      ],
+      "narration": [
+        "late"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "critical"
+      ],
+      "callout.0": [
+        "drawing",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "whatif"
+      ],
+      "narration": [
+        "whatif",
+        "late"
+      ],
+      "callout.0": [
+        "drawing",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "critical"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "thirty",
+      "claim": "run",
+      "step": 1,
+      "variant": "tested",
+      "params": {
+        "cars": 30,
+        "nudgeCm": 50
+      },
+      "basis": "Slope at 10.7 m: 2.035 / cosh(0.37 x 1.58)^2 = 1.47, above 0.9, so a jam is expected.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 1
+        },
+        {
+          "field": "slowKmh",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "twentyfive",
+      "claim": "run",
+      "step": 4,
+      "variant": "tested",
+      "params": {
+        "cars": 25,
+        "nudgeCm": 100
+      },
+      "basis": "Slope at 12.8 m: 2.035 / cosh(0.37 x 3.72)^2 = 0.46, below 0.9, so no jam is expected.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "quick",
+      "claim": "whatif",
+      "step": 5,
+      "variant": "quick",
+      "params": {
+        "cars": 30,
+        "nudgeCm": 50
+      },
+      "basis": "The largest slope is 5.5 x 0.37 = 2.035, below 4.5 / 2 = 2.25.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "dip-tested",
+      "claim": "late",
+      "step": 3,
+      "variant": "tested",
+      "params": {
+        "cars": 30,
+        "nudgeCm": 100
+      },
+      "basis": "Slope 1.47 is above 0.9, so the dip must grow until cars stop.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 1
+        },
+        {
+          "field": "slowKmh",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "dip-quick",
+      "claim": "late",
+      "step": 5,
+      "variant": "quick",
+      "params": {
+        "cars": 30,
+        "nudgeCm": 100
+      },
+      "basis": "Slope 1.47 is below 2.25, so the dip must shrink.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "claim": "target",
+      "step": 6,
+      "variant": "tested",
+      "params": {
+        "cars": 27,
+        "nudgeCm": 50
+      },
+      "accepted": true,
+      "basis": "Slope at 11.87 m: 2.035 / cosh(0.37 x 2.77)^2 = 0.83, below 0.9.",
+      "checks": [
+        {
+          "field": "tested",
+          "eq": 1
+        },
+        {
+          "field": "cars",
+          "eq": 27
+        },
+        {
+          "field": "jam",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "one-more",
+      "claim": "target",
+      "step": 6,
+      "variant": "tested",
+      "params": {
+        "cars": 28,
+        "nudgeCm": 50
+      },
+      "accepted": false,
+      "basis": "Slope at 11.44 m: 2.035 / cosh(0.37 x 2.34)^2 = 1.03, above 0.9.",
+      "checks": [
+        {
+          "field": "jam",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "wrong-drivers",
+      "claim": "target",
+      "step": 6,
+      "variant": "quick",
+      "params": {
+        "cars": 27,
+        "nudgeCm": 50
+      },
+      "accepted": false,
+      "basis": "These are not the drivers from the test.",
+      "checks": [
+        {
+          "field": "tested",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

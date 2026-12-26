@@ -1,0 +1,38 @@
+const ALL = ["road", "cart", "rotor", "sail", "chain", "flag", "wind", "board"];
+const PROP = ALL.filter((id) => id !== "sail"), SAIL = ALL.filter((id) => id !== "rotor" && id !== "chain");
+const SET = { gearCm: 65, effPct: 80 };
+export const STEPS = [
+  { tab: "Overview", title: "A cart with only the wind",
+    narration: "This cart has a big propeller, but no motor and no battery. The wind blows from behind at 16 kilometers per hour. Helpers push the cart to 18 kilometers per hour and let go. Will it fall back to the speed of the wind? Make a guess, then watch.",
+    focus: null, reveal: PROP, sim: SET,
+    callouts: [{ target: "rotor", label: "Propeller", place: "right" }] },
+  { tab: "The run", title: "It passes the wind and keeps going",
+    narration: "The cart does not slow down. It speeds up to 34 kilometers per hour. That is 2.1 times as fast as the wind. The real cart Blackbird did even better in 2010, with 2.77 times.",
+    focus: null, variant: "prop", reveal: PROP, sim: SET,
+    callouts: [{ target: "rotor", label: "Propeller", place: "right" }] },
+  { tab: "The flag", title: "The wind now comes from ahead",
+    narration: "The blue arrows float with the wind. The cart overtakes them. Look at the orange flag. It points backward, because the air now hits the cart from the front, at 18 kilometers per hour.",
+    focus: null, variant: "prop", reveal: PROP, sim: SET,
+    callouts: [{ target: "flag", label: "Flag", place: "right" }] },
+  { tab: "The trick", title: "The wheels turn the propeller",
+    narration: "The wind does not turn the propeller. A chain from the wheels does. The road passes the wheels at 34 kilometers per hour, but the air meets the propeller at only 18. For the same power, a slower speed gives a bigger force. So the propeller pushes harder than the wheels brake.",
+    focus: null, variant: "prop", reveal: [...PROP, "forces"], sim: SET,
+    callouts: [{ target: "chain", label: "Chain", place: "right" }] },
+  { tab: "A sail", title: "A sail cannot do this",
+    narration: "This cart has a sail as big as the propeller circle. A sail only works while the wind pushes from behind. The cart falls back to 9 kilometers per hour, slower than the wind.",
+    focus: null, variant: "sail", reveal: SAIL, sim: SET,
+    callouts: [{ target: "sail", label: "Sail", place: "right" }] },
+  { tab: "Too much", title: "Too greedy, and it stops",
+    narration: "Now the propeller tries to move 75 centimeters through the air for each meter of road. That needs too much power from the wheels. They brake almost as hard as the propeller pushes. The rolling resistance does the rest, and the cart stops.",
+    focus: null, variant: "prop", reveal: PROP, sim: { gearCm: 75, effPct: 80 },
+    callouts: [{ target: "rotor", label: "Propeller", place: "right" }] },
+  { tab: "Try it", title: "Get close to the record",
+    narration: "Use the propeller cart. Change the two sliders and try to reach 2.5 times the speed of the wind. Less power lost helps, but the propeller setting must fit too.",
+    focus: null, variant: "prop", reveal: PROP, sim: SET,
+    callouts: [{ target: "rotor", label: "Propeller", place: "right" }],
+    tryOut: {
+      prompt: "Propeller cart: reach 2.5 times the speed of the wind.",
+      checkSrc: "(sim) => sim.prop === 1 && sim.ratio >= 2.5",
+      successText: "Well done. The real cart reached 2.77 times the speed of the wind.",
+    } },
+].map((s, step) => ({ step, tryOut: null, camera: { preset: "hero", zoom: 0.9 }, ...s }));

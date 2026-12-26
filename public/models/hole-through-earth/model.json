@@ -1,0 +1,33 @@
+{
+  "title": "Jump into a hole through the Earth",
+  "question": "If you fall through a hole to the other side of the Earth, does the trip take more than an hour?",
+  "correct": "no",
+  "tryIt": "Watch one trip on Real Earth and read the time. Then move Distance over the ground and see if any tunnel takes an hour.",
+  "answerTitle": "You come out after 38 minutes",
+  "answer": [
+    "Gravity speeds you up all the way to the center, to almost 10 kilometers per second. After the center it slows you down. You stop exactly at the other side, 38 minutes after the jump.",
+    "Many books say 42 minutes. That is right for a ball with the same density everywhere. The real Earth has a very dense core, so the pull stays strong for about half of the way down. That saves 4 minutes.",
+    "A shorter straight tunnel is not faster. It is less steep, so you speed up more slowly. On the real Earth, the shortest tunnel in this model takes 42 minutes."
+  ],
+  "aiMistakes": [
+    "The first version of the step about gravity showed the wrong graph. The AI saw this in a screenshot and fixed it.",
+    "In the first pictures, the globe covered the part of the graph with the one-hour line. The board was moved.",
+    "The AI first knew the density numbers only from memory. It did not use them until it had checked them in the original paper from 1981."
+  ],
+  "limits": [
+    "Nobody can dig this tunnel. The center is far too hot, and the pressure is far too high.",
+    "The tunnel has no air and no friction. With air, you would slow down and never reach the other side.",
+    "The model leaves out the spin of the Earth and its slightly flat shape. The paper says that these change the time by only seconds.",
+    "The last slider position, 20000 km, stands for the exact other side of the Earth.",
+    "The layers are drawn to scale. The tunnel and the traveler are far too big, and the colors are chosen."
+  ],
+  "sources": [
+    { "title": "The Gravity Tunnel in a Non-Uniform Earth", "url": "https://arxiv.org/abs/1308.1342", "note": "Klotz, 2013. The trip times used to test the model, and the strength of gravity inside the Earth." },
+    { "title": "Preliminary reference Earth model", "url": "https://lweb.cfa.harvard.edu/~lzeng/papers/PREM.pdf", "note": "Dziewonski and Anderson, 1981. The density of each layer. This link is a copy on another website." },
+    { "title": "Natural Earth, 1:110m land", "url": "https://github.com/nvkelso/natural-earth-vector", "note": "The coastlines on the globe, rounded to whole degrees." }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1), and coastlines from Natural Earth (public domain).",
+  "reviewNote": "This model is an AI draft. Tests compare its times with the numbers in the paper. No second AI and no human expert has reviewed it."
+}
