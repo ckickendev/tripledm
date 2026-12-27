@@ -2,6 +2,8 @@
 
 The editable source of the models in `public/models/`. Do not edit `model.html` there by hand.
 
+To make a new model, follow [SKILL.md](SKILL.md). `tool.mjs` checks a model, takes its pictures and publishes it.
+
 You need the [Visualize skill](https://github.com/Aaryan1524/Visualize) with its packages installed. The build looks in `~/.claude/skills/visualize`. Set `VISUALIZE_DIR` if yours is somewhere else.
 
 ```sh
