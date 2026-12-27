@@ -1,0 +1,364 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "kudrolli",
+      "title": "Kudrolli 2004 · Size separation in vibrated granular matter",
+      "url": "https://arxiv.org/abs/cond-mat/0402205",
+      "location": "Abstract, sections 1, 4.2 and 4.3.1",
+      "sha256": "4c0d22d11c56e6338379d7248effa9ec86a4009cb4710dc1cb5f1e207e4bd1cc",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "nahmad",
+      "title": "Nahmad-Molinari and others 2003 · Inertia in the Brazil Nut Problem",
+      "url": "https://arxiv.org/abs/cond-mat/0205446",
+      "location": "First experiment and figure 2",
+      "sha256": "378c112fc3d49b64ddb2df8ef5107a70e851638f30cc11d1ba3255a620dc3f7d",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "hong",
+      "title": "Hong, Quinn and Luding 2000 · Reverse Brazil Nut Problem",
+      "url": "https://arxiv.org/abs/cond-mat/0010459",
+      "location": "Abstract and introduction",
+      "sha256": "594b0a41d4cbe338ae110d6bbb1c2421380ea06d6ca6bd72244ef13a0fdcaabc",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The model follows one idea only: small pieces fill the gaps. It has no speed, no weight and no friction. In real boxes flows of the pieces, their weight and even the air also matter.",
+    "So the model cannot show a heavy piece that sinks. Real tests and other computer models found such cases.",
+    "The numbers of shakes are not a prediction for a real box. They depend on our choices: how high each shake lifts, how long the pieces may fall, and how deep the box is.",
+    "The box is flat, with one layer of round pieces. The random numbers are always the same, so every visitor sees the same run. Other random rows gave 44 to 78 shakes for a piece 3 times wider.",
+    "Four shakes per second is a drawing choice."
+  ],
+  "claims": [
+    {
+      "id": "rise",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "In a shaken box of mixed pieces the largest ones usually rise to the top.",
+      "basis": "The review gives a box of cereal as an example.",
+      "sources": [
+        "kudrolli"
+      ],
+      "passages": {
+        "kudrolli": "Shake a box of cereal and one invariably sees the largest pieces rise to the top."
+      }
+    },
+    {
+      "id": "gap",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "text": "A gap under the big piece is more likely to be filled by a small piece, so the big piece cannot fall back.",
+      "basis": "This is the idea of the computer model of Rosato and others from 1987, as the review describes it.",
+      "sources": [
+        "kudrolli"
+      ],
+      "passages": {
+        "kudrolli": "it, the space was more likely to be ﬁlled by a small particle."
+      }
+    },
+    {
+      "id": "steel",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "A steel ball climbed through a shaken column of cabbage seeds.",
+      "basis": "Densities 7.8 and 1.1, so the ball was about 7 times denser. It was 6.32 millimeters wide and the seeds 2 millimeters.",
+      "sources": [
+        "nahmad"
+      ],
+      "passages": {
+        "nahmad": "Once the bead has climbed the entire column,"
+      }
+    },
+    {
+      "id": "sink",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "Large pieces may also sink to the bottom when the conditions are different.",
+      "basis": "Weight, friction, air, the shape of the box and the kind of shaking can all matter.",
+      "sources": [
+        "kudrolli",
+        "hong"
+      ],
+      "passages": {
+        "kudrolli": "in a vibrated granular system invariably rise to the top. However, they may also",
+        "hong": "crossover from BNP to the reverse Brazil nut problem (RBNP) based"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The run is calculated with small random moves, down or sideways, and no piece goes through another one.",
+      "basis": "A piece 3 times wider is on top after 49 shakes, and it also reached the top in 20 other random runs. A piece 1.5 times wider does not reach the top in 80 shakes. A piece of the same size ends 6 % of the way up."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The look of the pieces, the colors and the speed of the shaking are drawing choices.",
+      "basis": "Blue marks the small pieces below the big one."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "Pieces 3 or 4 times wider than the others reach the top within 80 shakes.",
+      "basis": "All slider positions were run.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "below",
+          "eq": 1
+        },
+        {
+          "field": "reached",
+          "eq": 1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drawing"
+      ],
+      "narration": [
+        "rise",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "rise",
+        "run"
+      ],
+      "narration": [
+        "rise",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "gap"
+      ],
+      "narration": [
+        "gap",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "gap"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "gap"
+      ],
+      "narration": [
+        "gap",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "steel"
+      ],
+      "narration": [
+        "steel",
+        "sink"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "gap"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "wide",
+      "claim": "run",
+      "step": 1,
+      "variant": "bottom",
+      "params": {
+        "size": 3
+      },
+      "basis": "20 other random rows gave 44 to 78 shakes.",
+      "checks": [
+        {
+          "field": "reached",
+          "eq": 1
+        },
+        {
+          "field": "shakes",
+          "min": 44,
+          "max": 78
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "claim": "run",
+      "step": 3,
+      "variant": "bottom",
+      "params": {
+        "size": 1
+      },
+      "basis": "20 other random rows ended between 0 and 21 %.",
+      "checks": [
+        {
+          "field": "reached",
+          "eq": 0
+        },
+        {
+          "field": "end",
+          "max": 21
+        }
+      ]
+    },
+    {
+      "id": "stays",
+      "claim": "run",
+      "step": 4,
+      "variant": "top",
+      "params": {
+        "size": 3
+      },
+      "basis": "It never left the top in 20 other rows.",
+      "checks": [
+        {
+          "field": "end",
+          "min": 90
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "claim": "target",
+      "step": 6,
+      "variant": "bottom",
+      "params": {
+        "size": 3
+      },
+      "accepted": true,
+      "basis": "It reached the top in 20 of 20 other rows.",
+      "checks": [
+        {
+          "field": "below",
+          "eq": 1
+        },
+        {
+          "field": "reached",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "claim": "target",
+      "step": 6,
+      "variant": "bottom",
+      "params": {
+        "size": 1.5
+      },
+      "accepted": false,
+      "basis": "It reached the top in 0 of 20 other rows.",
+      "checks": [
+        {
+          "field": "reached",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "cheat",
+      "claim": "target",
+      "step": 6,
+      "variant": "top",
+      "params": {
+        "size": 3
+      },
+      "accepted": false,
+      "basis": "It starts on top, so it does not climb.",
+      "checks": [
+        {
+          "field": "below",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

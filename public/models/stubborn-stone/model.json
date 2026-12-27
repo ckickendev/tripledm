@@ -1,0 +1,43 @@
+{
+  "title": "The stone that refuses to spin one way",
+  "question": "Can a spinning stone stop and turn back the other way when nobody touches it?",
+  "correct": "yes",
+  "tryIt": "Spin the stone to the left and wait a few seconds. Then spin it to the right and compare.",
+  "answerTitle": "It rocks, stops and turns back",
+  "answer": [
+    "Yes. Such a stone is called a rattleback. Spun one way, it starts to rock, stops and then turns the other way. In the model this takes 3.6 seconds.",
+    "The secret is a tiny twist. The weight of the stone does not lie exactly along the shape of its belly. In this model the angle is only 1.72 degrees. This links the spinning and the rocking, so one can turn into the other.",
+    "Spun the other way, it needs about seven times longer. A real stone has usually been stopped by friction before that. So it seems to like only one direction."
+  ],
+  "limits": [
+    "The model has no friction, so its stone never gets tired. A real stone slows down and stops.",
+    "The size is our choice. A bigger stone needs longer to turn back.",
+    "The start is 30 turns per minute. Much faster spins can behave in other ways.",
+    "The angle of the orange bar is drawn 8 times larger, so that you can see it."
+  ],
+  "sources": [
+    {
+      "title": "Kondo and Nakanishi, 2017: Rattleback dynamics and its reversal time of rotation",
+      "url": "https://arxiv.org/abs/1704.06717",
+      "note": "The equations, the numbers of the stone and the times for turning back. It also explains the older formula of Garcia and Hubbard."
+    },
+    {
+      "title": "Lasse Franti, 2012: On the rotational dynamics of the Rattleback",
+      "url": "https://arxiv.org/abs/1202.6506",
+      "note": "A step by step explanation, and what friction changes."
+    },
+    {
+      "title": "Hiroshi Takano, 2012: Spin reversal of a rattleback with viscous friction",
+      "url": "https://arxiv.org/abs/1112.4913",
+      "note": "It explains the toy that is called the stubborn tortoise and the role of the crooked weight."
+    }
+  ],
+  "aiMistakes": [
+    "The orange bar for the weight was first turned to the wrong side of the stone. This would show a stone that likes the other direction. The AI found it when it compared the picture with the equations.",
+    "On a wide screen the buttons first covered the time on the board. The AI moved the board down."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the turning times and the rocking speeds in the paper, and check that no energy is lost or made. No second AI and no human expert has reviewed it."
+}

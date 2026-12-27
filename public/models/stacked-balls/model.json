@@ -1,0 +1,37 @@
+{
+  "title": "The little ball that beats its own drop",
+  "question": "If you drop a small ball on top of a big one, can the small ball bounce higher than where it was dropped?",
+  "correct": "yes",
+  "tryIt": "Watch both balls fall together and read the ruler. Then choose Small ball alone and compare.",
+  "answerTitle": "It can go about three times as high",
+  "answer": [
+    "Yes. The big ball hits the floor first and comes back up. The small ball is still falling, so they meet head on. The big ball gives part of its energy to the small one, and the small ball shoots up.",
+    "In a student test with a drop of 1 meter, a tennis ball on a basketball reached 3 meters. The model gives 3.2 meters with our first setting.",
+    "Books often say 9 times the height. That is only the ideal limit, with balls that lose nothing and a big ball that is endlessly heavier."
+  ],
+  "limits": [
+    "The model treats the two hits as one after the other. Real balls can touch the floor and each other at the same time. A very light ball, like a table tennis ball, can then behave differently.",
+    "The bounciness of 75 percent is our choice. Real balls differ.",
+    "The balls stay exactly above each other here. In real life the small ball often flies to the side."
+  ],
+  "sources": [
+    {
+      "title": "Sean Bartz, 2022: Delayed Rebounds in the Two-Ball Bounce Problem",
+      "url": "https://arxiv.org/abs/2007.15005",
+      "note": "It gives the formulas of the model and says when this simple rule works and when it fails."
+    },
+    {
+      "title": "Howard Community College: Rebound Height and Energy Changes in a System of Collisions",
+      "url": "https://pressbooks.howardcc.edu/jrip3/?p=144",
+      "note": "A student test with a tennis ball on a basketball. It reached 3 meters from a drop of 1 meter."
+    }
+  ],
+  "aiMistakes": [
+    "In the first picture, the colored lines at the ruler ran through the numbers, so 1 m looked crossed out. The lines were moved.",
+    "The mark for the real test was hidden behind the orange point of the model. The AI made the mark bigger."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the published formulas, with a second calculation that uses springs, and with one measured drop. No second AI and no human expert has reviewed it."
+}

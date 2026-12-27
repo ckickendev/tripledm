@@ -1,0 +1,357 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "warner",
+      "title": "Biggins and Warner 2013 · Understanding the Chain Fountain",
+      "url": "https://arxiv.org/abs/1310.4056",
+      "location": "Figure 2 and equations 1 to 10",
+      "sha256": "72cc6c61590f1ef0c7fa0d3e05d2e89506d741e7300b7c38c9b6a1b5cffbfcae",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "biggins",
+      "title": "Biggins 2014 · Growth and Shape of a Chain Fountain",
+      "url": "https://arxiv.org/abs/1401.5810",
+      "location": "Equations 8 to 12, figures 3, 6 and 7",
+      "sha256": "560036f9a33ded5f2d81cd13216d4060490e8b39c4c70cc38739b6f28824621e",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "yokoyama",
+      "title": "Yokoyama 2018 · Reexamining the Chain Fountain",
+      "url": "https://arxiv.org/abs/1810.13008",
+      "location": "Abstract and section 2.3",
+      "sha256": "c5e41ceb9700d4f7e6f20c13865892f1dacd265b8983efe761efad2e5610ca3e",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The cause is disputed. The model uses the push from the jar as in the papers of Biggins and Warner. Yokoyama built a fountain without such upward kicks and says that the push may be only one factor.",
+    "The two force numbers of the model were fitted to the authors' ball chain. So the agreement with their measured heights is not an independent proof. Another chain gives another height.",
+    "The jar is tilted by 5 degrees in the model. Real fountains shake and wander. This one is smooth.",
+    "Heights are to scale. The beads, the jar and the width of the arch are drawn too big, and the film runs in slow motion.",
+    "The squares on the board were read from the published drawing, so they can be off by about 2 percent."
+  ],
+  "claims": [
+    {
+      "id": "ratio",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "text": "The measured fountain rises by about 0.14 of the drop.",
+      "basis": "0.14 is 14 percent. The chain was 50 meters long.",
+      "sources": [
+        "warner"
+      ],
+      "passages": {
+        "warner": "ﬁt has h2 = 0.14h1"
+      }
+    },
+    {
+      "id": "push",
+      "kind": "sourced",
+      "steps": [
+        4,
+        5
+      ],
+      "text": "The leading idea is that the pile in the jar pushes the chain up as it leaves.",
+      "basis": "A link that is pulled up at one end tips and presses on the pile with the other end.",
+      "sources": [
+        "warner"
+      ],
+      "passages": {
+        "warner": "but also by being pushed upwards by an anomalous reaction force from the pile of stationary chain."
+      }
+    },
+    {
+      "id": "dispute",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "A later paper says that a push from below is not always necessary.",
+      "basis": "The author made a chain fountain from a thin metal crown that cannot kick the chain upward.",
+      "sources": [
+        "yokoyama"
+      ],
+      "passages": {
+        "yokoyama": "upward kicks on the chain from the table as the chain is uplifted can at best be one of the possible factors in"
+      }
+    },
+    {
+      "id": "loose",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "A chain of heavy beads on long threads made no fountain in the experiment.",
+      "basis": "The drop there was 1.8 meters. The model leaves out the push for this chain.",
+      "sources": [
+        "biggins"
+      ],
+      "passages": {
+        "biggins": "chain does not produce a fountain while the freely-joined-"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Height, speed and growth come from the equations of the 2014 paper.",
+      "basis": "Jar at 3 meters: 43 centimeters and 6 meters per second. Jar at 1 meter: 14 centimeters. Jar at 4 meters: 57 centimeters."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The jar, the beads, the width of the arch and the slow motion are drawing choices.",
+      "basis": "Only the heights are to scale."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The ball chain rises half a meter when the jar is at least 3.5 meters above the floor.",
+      "basis": "All slider positions were run. Half a meter is 50 centimeters, 50 cm.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "push",
+          "eq": 1
+        },
+        {
+          "field": "riseCm",
+          "min": 50
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drawing"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "ratio"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "ratio"
+      ],
+      "narration": [
+        "ratio",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "push",
+        "dispute"
+      ],
+      "narration": [
+        "push",
+        "dispute"
+      ],
+      "callout.0": [
+        "push"
+      ]
+    },
+    {
+      "title": [
+        "loose"
+      ],
+      "narration": [
+        "loose",
+        "push"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "run"
+      ],
+      "callout.0": [
+        "run"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "three",
+      "claim": "run",
+      "step": 1,
+      "variant": "ball",
+      "params": {
+        "drop": 3
+      },
+      "basis": "0.12 / 0.77 x 3 m x (1 - sin 5 degrees) = 0.427 m; speed = sqrt(9.81 x 3 / 0.77) = 6.18 m/s.",
+      "checks": [
+        {
+          "field": "riseCm",
+          "eq": 43
+        },
+        {
+          "field": "speed",
+          "min": 6.1,
+          "max": 6.3
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "claim": "run",
+      "step": 2,
+      "variant": "ball",
+      "params": {
+        "drop": 1
+      },
+      "basis": "Measured ratio 0.14.",
+      "checks": [
+        {
+          "field": "riseCm",
+          "eq": 14
+        }
+      ]
+    },
+    {
+      "id": "thread",
+      "claim": "run",
+      "step": 5,
+      "variant": "loose",
+      "params": {
+        "drop": 3
+      },
+      "basis": "Figure 7: no fountain.",
+      "checks": [
+        {
+          "field": "riseCm",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "half",
+      "claim": "target",
+      "step": 6,
+      "variant": "ball",
+      "params": {
+        "drop": 3.5
+      },
+      "accepted": true,
+      "basis": "0.142 x 3.5 = 0.498 m, shown as 50 cm.",
+      "checks": [
+        {
+          "field": "push",
+          "eq": 1
+        },
+        {
+          "field": "riseCm",
+          "min": 50,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "claim": "target",
+      "step": 6,
+      "variant": "ball",
+      "params": {
+        "drop": 3
+      },
+      "accepted": false,
+      "basis": "0.142 x 3 = 0.43 m.",
+      "checks": [
+        {
+          "field": "riseCm",
+          "eq": 43
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "claim": "target",
+      "step": 6,
+      "variant": "loose",
+      "params": {
+        "drop": 4
+      },
+      "accepted": false,
+      "basis": "No fountain at any height.",
+      "checks": [
+        {
+          "field": "riseCm",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "The metronomes that agree by themselves",
+  "question": "Five metronomes click at almost the same speed but start out of step. Can they fall into step if nobody touches them?",
+  "correct": "yes",
+  "tryIt": "Choose Base can move and wait. The five colored points come together. Then choose Base is fixed and compare.",
+  "answerTitle": "Yes, if the base can move",
+  "answer": [
+    "Each swing pushes the base a tiny bit to the other side. The moving base then pulls on all five pendulums. With a base on two cans, they are in step after 34 seconds here and stay in step.",
+    "The movement is tiny, only 1.2 mm to each side. But it happens at every swing. If the base is fixed, nothing links the metronomes, and they never find a common step.",
+    "James Pantaleone tested this with real metronomes on a board and two soda cans. Two of them needed tens of seconds. He also saw seven of them agree."
+  ],
+  "aiMistakes": [
+    "At first the model counted five seconds together as in step. Weakly linked metronomes met by chance and passed. Now they must stay together for 15 seconds.",
+    "The text first gave 1.2 mm of base movement for a step where the base moves 1.8 mm. The text was corrected.",
+    "On a phone the metronomes were first drawn too small. They were made larger."
+  ],
+  "limits": [
+    "The numbers come from tests with two metronomes. The five here follow the same equations, but this exact set was not tested in real life.",
+    "They must have almost the same speed. If one is much faster, they do not agree.",
+    "With a lot of friction under the base, metronomes can also settle into opposite swings. This model leaves friction of the base out.",
+    "The spring drive is a simple formula. Real metronomes get small kicks from a toothed wheel.",
+    "The picture runs twice as fast as real life. The base movement is drawn eight times too large."
+  ],
+  "sources": [
+    {
+      "title": "Synchronization of metronomes",
+      "url": "https://www.uaa.alaska.edu/academics/college-of-arts-and-sciences/departments/physics-and-astronomy/_documents/metro.pdf",
+      "note": "James Pantaleone, American Journal of Physics, 2002. The test with soda cans, the equations and all the settings used here."
+    },
+    {
+      "title": "Synchronization of clocks and metronomes",
+      "url": "https://arxiv.org/abs/2008.02947",
+      "note": "Goldsztein, Nadeau and Strogatz, 2020. Why some clocks swing together and others swing opposite. Free to read."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare two metronomes with the time, the small lag and the speed limit in the 2002 paper. No second AI and no human expert has reviewed it."
+}

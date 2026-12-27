@@ -1,0 +1,313 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "bartz",
+      "title": "Bartz 2022 · Delayed Rebounds in the Two-Ball Bounce Problem",
+      "url": "https://arxiv.org/abs/2007.15005",
+      "location": "Sections I, II and IV, equations 1 to 21",
+      "sha256": "3e392dcec10b6b8bf43d06db60bbf9a505633a177e1444031a90bb06b2108960",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "howard",
+      "title": "Howard Community College · Up and Away! Rebound Height and Energy Changes in a System of Collisions, Journal of Research in Progress 3",
+      "url": "https://pressbooks.howardcc.edu/jrip3/?p=144",
+      "location": "Experimental results, figures 2 to 4",
+      "sha256": "59588cadeaf83b17732550497ca640b6c0946ea4da5a30b9e8dadbb381847a09",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The model treats the two hits as one after the other. Real balls often touch the floor and each other at the same time. The paper finds that the simple rule still works in many cases, but not when the balls start very close together.",
+    "A very light ball, like a table tennis ball, can bounce low at first and higher the second time. This model does not show that.",
+    "Both hits have the same bounciness. The first setting of 75 percent is our choice. It gives 3.2 meters, close to the one test with 3 meters.",
+    "There is no air and no spin, and the balls stay exactly above each other. In real life the small ball often flies off to the side.",
+    "Heights are to scale with the ruler. The balls are drawn too big, and the ruler starts at the top of the big ball."
+  ],
+  "claims": [
+    {
+      "id": "nine",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The simple textbook rule gives three times the speed and nine times the initial drop height.",
+      "basis": "This is 9 times the height and needs perfect bounces and an endlessly heavy big ball.",
+      "sources": [
+        "bartz"
+      ],
+      "passages": {
+        "bartz": "bouncing to nine times the initial drop height"
+      }
+    },
+    {
+      "id": "measured",
+      "kind": "sourced",
+      "steps": [
+        2,
+        6
+      ],
+      "text": "In a real test the tennis ball only reaches 3 meters.",
+      "basis": "The drop was 1 meter. The basketball was about 10 times heavier than the tennis ball. This was one student test.",
+      "sources": [
+        "howard"
+      ],
+      "passages": {
+        "howard": "the tennis ball only reaches 3 meters"
+      }
+    },
+    {
+      "id": "why",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "The big ball already moves up when it meets the falling small ball, and it gives energy to the small ball.",
+      "basis": "The floor turns the big ball around first.",
+      "sources": [
+        "howard"
+      ],
+      "passages": {
+        "howard": "ball 2 transfers energy to ball 1, changing the direction and magnitude of the velocity of ball 1"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "All heights come from the two-hit formulas of the paper.",
+      "basis": "Drop from 1 meter, big ball 10 times heavier, bounciness 75 percent: the small ball reaches 3.2 meters and the big ball 22 centimeters. Alone, the small ball reaches 56 centimeters. With equal weights it reaches 28 centimeters. With 100 times the weight and perfect bounces it reaches 8.8 meters."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The size and look of the balls and the slow motion are drawing choices.",
+      "basis": "Only the heights are to scale."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The small ball passes 5 meters only with very bouncy balls and a much heavier big ball.",
+      "basis": "All slider positions were run. 5 meters are 500 cm.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "stacked",
+          "eq": 1
+        },
+        {
+          "field": "topCm",
+          "min": 501
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "measured"
+      ],
+      "narration": [
+        "run",
+        "measured"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "why"
+      ],
+      "narration": [
+        "why",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "nine"
+      ],
+      "narration": [
+        "nine",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "measured"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "real",
+      "claim": "run",
+      "step": 2,
+      "variant": "stack",
+      "params": {
+        "heavy": 10,
+        "bounce": 75
+      },
+      "basis": "Equation 13 without a gap: ((0.5625 + 1.5 - 0.1) / 1.1)^2 = 3.18.",
+      "checks": [
+        {
+          "field": "topCm",
+          "min": 317,
+          "max": 320
+        }
+      ]
+    },
+    {
+      "id": "alone",
+      "claim": "run",
+      "step": 1,
+      "variant": "alone",
+      "params": {
+        "heavy": 10,
+        "bounce": 75
+      },
+      "basis": "0.75 squared is 0.5625.",
+      "checks": [
+        {
+          "field": "topCm",
+          "eq": 56
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "claim": "target",
+      "step": 6,
+      "variant": "stack",
+      "params": {
+        "heavy": 20,
+        "bounce": 90
+      },
+      "accepted": true,
+      "basis": "((0.81 + 1.8 - 0.05) / 1.05)^2 = 5.94.",
+      "checks": [
+        {
+          "field": "stacked",
+          "eq": 1
+        },
+        {
+          "field": "topCm",
+          "min": 590,
+          "max": 598
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "claim": "target",
+      "step": 6,
+      "variant": "stack",
+      "params": {
+        "heavy": 10,
+        "bounce": 85
+      },
+      "accepted": false,
+      "basis": "((0.7225 + 1.7 - 0.1) / 1.1)^2 = 4.46.",
+      "checks": [
+        {
+          "field": "topCm",
+          "max": 450
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "claim": "target",
+      "step": 6,
+      "variant": "alone",
+      "params": {
+        "heavy": 20,
+        "bounce": 100
+      },
+      "accepted": false,
+      "basis": "Alone it cannot pass 1 m.",
+      "checks": [
+        {
+          "field": "topCm",
+          "eq": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "murtagh",
+      "title": "Murtagh 2023 · The SAT Problem That Everybody Got Wrong, Scientific American",
+      "url": "https://www.scientificamerican.com/article/the-sat-problem-that-everybody-got-wrong/",
+      "location": "Whole article",
+      "sha256": "dd806c837459a0f8d473a98ac4dca9ef08644d72682b5c2dbeae953f14c88942",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "mathworld",
+      "title": "Coin Paradox · Wolfram MathWorld",
+      "url": "https://mathworld.wolfram.com/CoinParadox.html",
+      "location": "Main text",
+      "sha256": "ce1d5a0b592bebc44334e2bbdf053d729beee25a15a6e896b0bc0ef98869da98",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "A turn is counted by a viewer who stands still. Counted from the big circle, the answer is three.",
+    "Both circles are perfect and roll without slipping. Real coins can slip a little.",
+    "The exam wording shown here is shortened. The article also gives a slightly changed wording.",
+    "The drawn size changes with the slider, so that the trip always fits on the screen. The ratio of the two circles is correct."
+  ],
+  "claims": [
+    {
+      "id": "exam",
+      "kind": "sourced",
+      "steps": [
+        0,
+        5
+      ],
+      "text": "The SAT asked how often circle A turns when it rolls around circle B with three times its radius.",
+      "basis": "It was the SAT of 1982, a big American exam for college entry. Three times the radius means three times the width.",
+      "passages": {
+        "murtagh": "The radius of circle B is three times the radius of circle A"
+      },
+      "sources": [
+        "murtagh"
+      ]
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The path and the turns come from small rolling steps in which the touching point stands still.",
+      "basis": "With 3 times the width the trip around gives 4 turns: 3 from the length and 1 from going around."
+    },
+    {
+      "id": "four",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        5
+      ],
+      "text": "The small circle turns four times, one more than expected.",
+      "basis": "One gold dot is drawn for each full turn, 4 in all.",
+      "passages": {
+        "murtagh": "makes four rotations on its trip"
+      },
+      "sources": [
+        "murtagh"
+      ]
+    },
+    {
+      "id": "turn",
+      "kind": "sourced",
+      "steps": [
+        1,
+        3
+      ],
+      "text": "The turns are counted by an observer who does not move with the circle.",
+      "basis": "MathWorld counts complete rotations for an observer in the plane.",
+      "passages": {
+        "mathworld": "The direction of this radius itself makes one additional turn"
+      },
+      "sources": [
+        "mathworld"
+      ]
+    },
+    {
+      "id": "line",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "On a straight line of the same length it turns three times.",
+      "basis": "The line is as long as the edge of the big circle, so it holds 3 edges of the small one.",
+      "passages": {
+        "murtagh": "a length that is three times its circumference would rotate three times"
+      },
+      "sources": [
+        "murtagh"
+      ]
+    },
+    {
+      "id": "extra",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4,
+        6
+      ],
+      "text": "Going around an object adds one turn, whatever its size.",
+      "basis": "In the view without rolling, the same spot stays in touch and the run gives 1 turn.",
+      "passages": {
+        "murtagh": "another from revolving around an object, which contributes one rotation regardless of its size"
+      },
+      "sources": [
+        "murtagh"
+      ]
+    },
+    {
+      "id": "coins",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "With two equal coins the moving coin makes exactly two turns.",
+      "basis": "The run gives 2 turns for equal sizes. The article says that many people expect one.",
+      "passages": {
+        "murtagh": "the moving quarter makes exactly two full rotations"
+      },
+      "sources": [
+        "murtagh"
+      ]
+    },
+    {
+      "id": "mistake",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The right answer was missing from the choices, and three of about 300,000 students reported it.",
+      "basis": "The expected answer was 3. The exams were scored again.",
+      "passages": {
+        "mathworld": "which was absent from the five choices",
+        "murtagh": "Three of the 300,000 students who took the test"
+      },
+      "sources": [
+        "mathworld",
+        "murtagh"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The wall, the colors, the arrow and the gold dots are drawing choices.",
+      "basis": "The speed of the trip is not real."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The small circle must turn exactly 6 times on its way around.",
+      "basis": "The big circle must be 5 times as wide: 5 turns from the length and 1 from going around.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 6
+        },
+        {
+          "field": "way",
+          "eq": "around"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "exam"
+      ],
+      "narration": [
+        "exam",
+        "run",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "turn",
+        "drawing"
+      ],
+      "narration": [
+        "turn",
+        "four",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "line"
+      ],
+      "narration": [
+        "line",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "extra"
+      ],
+      "narration": [
+        "extra",
+        "turn",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "coins"
+      ],
+      "narration": [
+        "coins",
+        "extra"
+      ]
+    },
+    {
+      "title": [
+        "mistake"
+      ],
+      "narration": [
+        "mistake",
+        "four"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "extra"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "exam-3",
+      "claim": "run",
+      "step": 0,
+      "variant": "around",
+      "params": {
+        "ratio": 3
+      },
+      "basis": "Published answer: 3 + 1 = 4",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 4
+        },
+        {
+          "field": "rolled",
+          "eq": 3
+        },
+        {
+          "field": "extra",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "line-3",
+      "claim": "run",
+      "step": 2,
+      "variant": "line",
+      "params": {
+        "ratio": 3
+      },
+      "basis": "The line holds 3 edges of the small circle",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 3
+        },
+        {
+          "field": "extra",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "slide-3",
+      "claim": "run",
+      "step": 3,
+      "variant": "slide",
+      "params": {
+        "ratio": 3
+      },
+      "basis": "The same spot points at the center during the whole trip",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 1
+        },
+        {
+          "field": "rolled",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "coins-1",
+      "claim": "run",
+      "step": 4,
+      "variant": "around",
+      "params": {
+        "ratio": 1
+      },
+      "basis": "Published answer for equal coins: 2",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 2
+        }
+      ]
+    },
+    {
+      "id": "six",
+      "claim": "target",
+      "step": 6,
+      "variant": "around",
+      "params": {
+        "ratio": 5
+      },
+      "accepted": true,
+      "basis": "5 + 1 = 6",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 6
+        },
+        {
+          "field": "way",
+          "eq": "around"
+        }
+      ]
+    },
+    {
+      "id": "five",
+      "claim": "target",
+      "step": 6,
+      "variant": "around",
+      "params": {
+        "ratio": 4
+      },
+      "accepted": false,
+      "basis": "4 + 1 = 5",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 5
+        }
+      ]
+    },
+    {
+      "id": "line-5",
+      "claim": "target",
+      "step": 6,
+      "variant": "line",
+      "params": {
+        "ratio": 5
+      },
+      "accepted": false,
+      "basis": "A straight line gives no extra turn",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 5
+        },
+        {
+          "field": "way",
+          "eq": "line"
+        }
+      ]
+    }
+  ]
+}

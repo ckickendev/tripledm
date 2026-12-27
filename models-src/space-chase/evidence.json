@@ -1,0 +1,452 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "carroll",
+      "title": "Carroll 2019 · The Delicate Dance of Orbital Rendezvous, arXiv:1908.02592",
+      "url": "https://arxiv.org/abs/1908.02592",
+      "location": "Sections I and II, Eq. 51",
+      "sha256": "4d710bdc9ef818edf7e599b81cb07eca1cff6ca2d2ba3c6f7e765d3110c7f2e7",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "nasa",
+      "title": "NASA · Gemini IV mission page",
+      "url": "https://www.nasa.gov/missions/gemini/gemini-iv/",
+      "location": "Mission description",
+      "sha256": "2738b7d6ea7089c278f54ad7b1fcaa1aa5bb58cb15bb5f6a5a605c5da4691835",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "This is about one short push in a shared round orbit. A ship with a very strong engine and a lot of fuel could fly toward its target and steer all the way.",
+    "If the target is very close, a push toward it can work, because the ship first gets a little closer.",
+    "Earth is a perfect ball without air. Real ships also feel thin air and the uneven pull of Earth.",
+    "The 2,000 km gap and the 400 km height were chosen for this lesson. They are not the Gemini IV flight.",
+    "Heights above and below the shared orbit are drawn seven times too large. The ships are drawn far too big."
+  ],
+  "claims": [
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Both paths come from the law of gravity, stepped forward in time.",
+      "basis": "The orbit is 400 km high and the friend is 2,000 km ahead along it. Tests check energy, angular momentum and the time of one trip."
+    },
+    {
+      "id": "still",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "text": "Without a push both ships need 92.6 minutes for one trip, and the gap stays at 2,000 km.",
+      "basis": "Kepler's third law gives the same time, 92.6 min.",
+      "when": "preset",
+      "variant": "faster",
+      "checks": [
+        {
+          "field": "gapKm",
+          "eq": 2000
+        },
+        {
+          "field": "lapMin",
+          "eq": 92.6
+        }
+      ]
+    },
+    {
+      "id": "behind",
+      "kind": "simulated",
+      "steps": [
+        1,
+        2
+      ],
+      "text": "After a push of 60 m/s forward the gap grows from 2,000 km to 5,090 km in three trips, and one trip takes 94.8 minutes.",
+      "basis": "94.8 min against 92.6 min for the friend. The far side of the loop is 616 km high.",
+      "when": "preset",
+      "variant": "faster",
+      "checks": [
+        {
+          "field": "gapKm",
+          "eq": 5090
+        },
+        {
+          "field": "lapMin",
+          "eq": 94.8
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        6
+      ],
+      "text": "A ship that speeds up rises to a higher orbit and falls farther behind the target.",
+      "basis": "This is the example of two ships in the same round orbit, with the target ahead.",
+      "passages": {
+        "carroll": "its angular velocity will actually decrease according to Kepler’s third law, and it will fall farther behind the target"
+      },
+      "sources": [
+        "carroll"
+      ]
+    },
+    {
+      "id": "first",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "In the first minutes the ship does get closer, by 25 km at most.",
+      "basis": "The gap is smallest after about 11 minutes, 11 min. The simple formulas of the paper give 10.7 min.",
+      "when": "preset",
+      "variant": "faster",
+      "checks": [
+        {
+          "field": "firstGainKm",
+          "eq": 25
+        }
+      ]
+    },
+    {
+      "id": "brake",
+      "kind": "sourced",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "Slowing down drops the ship into a lower orbit, where it catches up.",
+      "basis": "The paper adds that a timed forward push is then needed to meet the target.",
+      "passages": {
+        "carroll": "From there, its increased angular velocity will allow it to catch up with the target"
+      },
+      "sources": [
+        "carroll"
+      ]
+    },
+    {
+      "id": "catch",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "After braking by 40 m/s one trip takes 91.1 minutes, and the ship passes its friend at 19 km after three trips.",
+      "basis": "91.1 min. The two ships still move against each other when they pass.",
+      "when": "preset",
+      "variant": "slower",
+      "checks": [
+        {
+          "field": "nearKm",
+          "eq": 19
+        },
+        {
+          "field": "lapMin",
+          "eq": 91.1
+        }
+      ]
+    },
+    {
+      "id": "gemini",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "James McDivitt thrusted toward the used rocket stage and it seemed to move away.",
+      "basis": "The flight was Gemini IV in 1965. The paper names the difficult relative motion as a cause of problems. Other causes, such as poor lights on the stage, are also reported.",
+      "passages": {
+        "carroll": "the booster seemed to move away and downward"
+      },
+      "sources": [
+        "carroll"
+      ]
+    },
+    {
+      "id": "fuel",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The try was cancelled after 42% of the fuel was used.",
+      "basis": "More fuel would have put other goals of the flight at risk.",
+      "passages": {
+        "nasa": "was cancelled early in the second revolution after depletion of 42% of the fuel"
+      },
+      "sources": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The ships, the flame, the plain Earth and the speed of the picture are drawing choices.",
+      "basis": "Heights are stretched seven times. One trip takes 5 seconds on screen."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "The ship must pass its friend at 50 km or less within three trips.",
+      "basis": "The limit of 50 km was chosen for this lesson. Only braking by 40 m/s or 60 m/s does it.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "meets",
+          "eq": 1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "still"
+      ]
+    },
+    {
+      "title": [
+        "rule",
+        "behind"
+      ],
+      "narration": [
+        "behind",
+        "rule"
+      ]
+    },
+    {
+      "title": [
+        "rule"
+      ],
+      "narration": [
+        "rule",
+        "behind"
+      ]
+    },
+    {
+      "title": [
+        "first"
+      ],
+      "narration": [
+        "first",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "brake"
+      ],
+      "narration": [
+        "catch",
+        "brake"
+      ]
+    },
+    {
+      "title": [
+        "gemini"
+      ],
+      "narration": [
+        "gemini",
+        "fuel"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "run"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "brake"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "none",
+      "claim": "still",
+      "step": 0,
+      "variant": "faster",
+      "params": {
+        "burn": 0
+      },
+      "basis": "Same orbit, same time",
+      "checks": [
+        {
+          "field": "gapKm",
+          "eq": 2000
+        },
+        {
+          "field": "lapMin",
+          "eq": 92.6
+        }
+      ]
+    },
+    {
+      "id": "up-60",
+      "claim": "behind",
+      "step": 1,
+      "variant": "faster",
+      "params": {
+        "burn": 60
+      },
+      "basis": "The simple formula gives 2000 + 3 x 0.06 x 5553 x 3 = 5000 km, close to the full run",
+      "checks": [
+        {
+          "field": "gapKm",
+          "eq": 5090
+        },
+        {
+          "field": "lapMin",
+          "eq": 94.8
+        }
+      ]
+    },
+    {
+      "id": "first-60",
+      "claim": "first",
+      "step": 3,
+      "variant": "faster",
+      "params": {
+        "burn": 60
+      },
+      "basis": "The simple formula gives 0.478 x 0.06 / 0.00113 = 25 km",
+      "checks": [
+        {
+          "field": "firstGainKm",
+          "eq": 25
+        }
+      ]
+    },
+    {
+      "id": "down-40",
+      "claim": "catch",
+      "step": 4,
+      "variant": "slower",
+      "params": {
+        "burn": 40
+      },
+      "basis": "The simple formula gives 2000 - 3 x 0.04 x 5553 x 3 = 1 km",
+      "checks": [
+        {
+          "field": "nearKm",
+          "eq": 19
+        },
+        {
+          "field": "lapMin",
+          "eq": 91.1
+        }
+      ]
+    },
+    {
+      "id": "small",
+      "claim": "run",
+      "step": 1,
+      "variant": "faster",
+      "params": {
+        "burn": 5
+      },
+      "basis": "The simple formula gives 2000 + 250 = 2250 km",
+      "checks": [
+        {
+          "field": "gapKm",
+          "eq": 2250
+        }
+      ]
+    },
+    {
+      "id": "ok",
+      "claim": "target",
+      "step": 6,
+      "variant": "slower",
+      "params": {
+        "burn": 40
+      },
+      "accepted": true,
+      "basis": "Passes at 19 km",
+      "checks": [
+        {
+          "field": "meets",
+          "eq": 1
+        },
+        {
+          "field": "nearKm",
+          "eq": 19
+        }
+      ]
+    },
+    {
+      "id": "half",
+      "claim": "target",
+      "step": 6,
+      "variant": "slower",
+      "params": {
+        "burn": 30
+      },
+      "accepted": false,
+      "basis": "Still 505 km away at best",
+      "checks": [
+        {
+          "field": "meets",
+          "eq": 0
+        },
+        {
+          "field": "nearKm",
+          "eq": 505
+        }
+      ]
+    },
+    {
+      "id": "wrong-way",
+      "claim": "target",
+      "step": 6,
+      "variant": "faster",
+      "params": {
+        "burn": 40
+      },
+      "accepted": false,
+      "basis": "The gap grows",
+      "checks": [
+        {
+          "field": "meets",
+          "eq": 0
+        },
+        {
+          "field": "gapKm",
+          "eq": 4040
+        }
+      ]
+    }
+  ]
+}

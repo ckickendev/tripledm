@@ -1,0 +1,43 @@
+{
+  "title": "Why the biggest nut often ends up on top",
+  "question": "If you shake a box of small pieces, can a bigger and heavier one climb from the bottom to the top?",
+  "correct": "yes",
+  "tryIt": "Shake the box with a big orange piece at the bottom. Then make it as small as the others and compare.",
+  "answerTitle": "The gaps are too small for the big one",
+  "answer": [
+    "Yes. It often happens when you shake a box of cereal or mixed nuts. In the model, a piece 3 times wider than the others is on top after 49 shakes.",
+    "Each shake opens small gaps. Small pieces slip into the gap below the big one, so it cannot fall all the way back. Step by step it goes up.",
+    "Weight does not have to stop it. In a real test, a steel ball climbed through a shaken tube of much lighter seeds. But it does not happen every time. With other shaking, other weights or another box, big pieces can also sink."
+  ],
+  "limits": [
+    "The model shows only one cause, the filling of gaps. Real boxes also have flows, friction, air and weight.",
+    "The model does not know weight. So it cannot show a heavy piece that sinks.",
+    "The number of shakes is not a prediction for a real box. It depends on our choices.",
+    "The box is flat, with one layer of round pieces. Every visitor sees the same random run."
+  ],
+  "sources": [
+    {
+      "title": "Arshad Kudrolli, 2004: Size separation in vibrated granular matter",
+      "url": "https://arxiv.org/abs/cond-mat/0402205",
+      "note": "A review of tests and models. We rebuilt the 1987 computer model of Rosato and others from its description here. We could not open the 1987 paper itself."
+    },
+    {
+      "title": "Nahmad-Molinari, Canul-Chay and Ruiz-Suárez, 2003: Inertia in the Brazil Nut Problem",
+      "url": "https://arxiv.org/abs/cond-mat/0205446",
+      "note": "The real test with a steel ball in cabbage seeds."
+    },
+    {
+      "title": "Hong, Quinn and Luding, 2000: Reverse Brazil Nut Problem",
+      "url": "https://arxiv.org/abs/cond-mat/0010459",
+      "note": "When big pieces can sink instead."
+    }
+  ],
+  "aiMistakes": [
+    "The first title said that the biggest nut always ends up on top. The sources say that it can also sink, so the title now says often.",
+    "The small pieces below the big one should turn blue in the third step. At first they stayed brown because of an error in the code. The AI saw it in a screenshot."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests check that no pieces overlap and repeat the run with 20 other rows of random numbers. The number of shakes was not compared with a real box. No second AI and no human expert has reviewed it."
+}

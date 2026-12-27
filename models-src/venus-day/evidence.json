@@ -1,0 +1,394 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "facts",
+      "title": "NASA · Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "location": "Orbit and Rotation",
+      "sha256": "d86f69c4c035329d5496aac23ec193bb498939e5950cbd3c7de2e9b1e87f08bf",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "sheet",
+      "title": "NASA · Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "location": "Orbital parameters",
+      "sha256": "558e7f326a89d06c7e617d306a8566e19bf275f99d9d81bd2448609e495fd71e",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "The orbit is a perfect circle here. The real orbit is very close to a circle.",
+    "The spin axis stands straight up. The real one leans by about three degrees.",
+    "Venus has thick clouds. From the ground you could not see a clear sunrise.",
+    "The Sun, Venus and the distance between them are not to scale.",
+    "The other spin times and the forward spin are only a test of the idea. Only backward with 243 days is the real Venus."
+  ],
+  "claims": [
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The next sunrise is found by following the flag and the Sun day by day.",
+      "basis": "Venus goes around the Sun in 225 Earth days. The spin is steady."
+    },
+    {
+      "id": "numbers",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2
+      ],
+      "text": "One spin of Venus takes 243 Earth days, longer than its year of 225 Earth days.",
+      "basis": "The fact sheet gives 5832.6 hours for one spin and 224.701 days for one orbit.",
+      "passages": {
+        "facts": "your “day” would be 243 Earth days long — longer even than a Venus year (one trip around the Sun), which takes only 225 Earth days"
+      },
+      "sources": [
+        "facts"
+      ]
+    },
+    {
+      "id": "sheet",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2
+      ],
+      "text": "In the NASA fact sheet the length of day on Venus, in hours, is 2802.0.",
+      "basis": "That is 117 Earth days. NASA lists it next to the 24 hours of Earth, so it means from noon to noon or from sunrise to sunrise. The other NASA page says sunrise to sunset for the same number, which does not fit.",
+      "passages": {
+        "sheet": "Length of day (hrs) 2802.0"
+      },
+      "sources": [
+        "sheet"
+      ]
+    },
+    {
+      "id": "day",
+      "kind": "simulated",
+      "steps": [
+        1,
+        2,
+        3
+      ],
+      "text": "From one sunrise to the next it takes 117 Earth days on Venus.",
+      "basis": "This is about half of 225 days. A full spin of 243 days is not needed.",
+      "when": "preset",
+      "variant": "backward",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 117
+        },
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "Venus spins backward compared to Earth, so the Sun rises in the west.",
+      "basis": "Seen from above the north, Venus spins clockwise and goes around the Sun counter-clockwise.",
+      "passages": {
+        "facts": "the Sun would rise in the west and set in the east, because Venus spins backward compared to Earth"
+      },
+      "sources": [
+        "facts"
+      ]
+    },
+    {
+      "id": "forward",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "With the same slow spin forward, the next sunrise would come after about 2,980 Earth days.",
+      "basis": "One spin of 243 days and one year of 225 days are almost equal, so the two movements almost cancel.",
+      "when": "preset",
+      "variant": "forward",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 2980
+        },
+        {
+          "field": "dayLonger",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "With one spin backward in 63 Earth days, sunrise comes every 49 Earth days.",
+      "basis": "For a backward spin the rates of spin and orbit add up. So sunrise always returns before one year is over.",
+      "when": "preset",
+      "variant": "backward",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 49
+        },
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The flag, the gray arrow, the colors and the sizes are drawing choices.",
+      "basis": "The orange flag stands on the equator. The gray arrow never turns."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "Sunrise to sunrise must take longer than the year of 225 Earth days.",
+      "basis": "This works with a forward spin of 123 days or more, never with a backward spin.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "dayLonger",
+          "eq": 1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "numbers"
+      ],
+      "narration": [
+        "numbers"
+      ]
+    },
+    {
+      "title": [
+        "day",
+        "sheet"
+      ],
+      "narration": [
+        "day",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "numbers",
+        "day"
+      ],
+      "narration": [
+        "numbers",
+        "day",
+        "sheet",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "back"
+      ],
+      "narration": [
+        "back",
+        "day"
+      ]
+    },
+    {
+      "title": [
+        "forward"
+      ],
+      "narration": [
+        "forward"
+      ]
+    },
+    {
+      "title": [
+        "fast"
+      ],
+      "narration": [
+        "fast"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "real",
+      "claim": "day",
+      "step": 1,
+      "variant": "backward",
+      "params": {
+        "spin": 243
+      },
+      "basis": "NASA fact sheet: 2802.0 h / 24 = 116.75 days",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 117
+        },
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "year",
+      "claim": "run",
+      "step": 0,
+      "variant": "backward",
+      "params": {
+        "spin": 243
+      },
+      "basis": "NASA fact sheet: 224.701 days",
+      "checks": [
+        {
+          "field": "year",
+          "eq": 225
+        },
+        {
+          "field": "spinLonger",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "forward",
+      "claim": "forward",
+      "step": 4,
+      "variant": "forward",
+      "params": {
+        "spin": 243
+      },
+      "basis": "1 / (1 / 224.701 - 1 / 243.025) = 2980 days",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 2980
+        },
+        {
+          "field": "dayLonger",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "fast",
+      "claim": "fast",
+      "step": 5,
+      "variant": "backward",
+      "params": {
+        "spin": 63
+      },
+      "basis": "1 / (1 / 224.701 + 1 / 63) = 49.2 days",
+      "checks": [
+        {
+          "field": "sunrise",
+          "eq": 49
+        },
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "ok",
+      "claim": "target",
+      "step": 6,
+      "variant": "forward",
+      "params": {
+        "spin": 183
+      },
+      "accepted": true,
+      "basis": "1 / (1 / 183 - 1 / 224.701) = 986 days",
+      "checks": [
+        {
+          "field": "dayLonger",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "slow-back",
+      "claim": "target",
+      "step": 6,
+      "variant": "backward",
+      "params": {
+        "spin": 423
+      },
+      "accepted": false,
+      "basis": "A backward spin never works",
+      "checks": [
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "fast-forward",
+      "claim": "target",
+      "step": 6,
+      "variant": "forward",
+      "params": {
+        "spin": 83
+      },
+      "accepted": false,
+      "basis": "1 / (1 / 83 - 1 / 224.701) = 132 days",
+      "checks": [
+        {
+          "field": "dayLonger",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

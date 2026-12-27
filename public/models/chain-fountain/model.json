@@ -1,0 +1,42 @@
+{
+  "title": "The chain that climbs out of its jar",
+  "question": "If a long chain is pulled out of a jar by its own weight, can it rise above the jar all by itself?",
+  "correct": "yes",
+  "tryIt": "Move the slider to lift the jar and watch the arch grow. Then switch to beads on a thread.",
+  "answerTitle": "It makes an arch in the air",
+  "answer": [
+    "Yes. The falling end pulls the chain out faster and faster. Then the chain lifts off the edge of the jar and makes an arch. Measured with a ball chain, the arch is about 14 percent of the drop. With a jar 3 meters up that is about 43 centimeters.",
+    "Why it jumps is still debated. The leading idea is a push from below: each piece of the chain tips as it is pulled up, presses on the pile, and the pile presses back.",
+    "A later paper made such a fountain without this push and says other effects may matter more. This model uses the push idea, because its formulas fit the measured heights."
+  ],
+  "limits": [
+    "The model does not prove the cause. Its two force numbers were fitted to the same kind of chain as the measured points.",
+    "Other chains give other heights, and some give none at all.",
+    "Real fountains shake. This one is smooth. The jar, the beads and the width of the arch are drawn too big.",
+    "The black squares were read from a published drawing."
+  ],
+  "sources": [
+    {
+      "title": "Biggins and Warner, 2013: Understanding the Chain Fountain",
+      "url": "https://arxiv.org/abs/1310.4056",
+      "note": "The measured heights on the board and the idea of the push from the pile."
+    },
+    {
+      "title": "Biggins, 2014: Growth and Shape of a Chain Fountain",
+      "url": "https://arxiv.org/abs/1401.5810",
+      "note": "The equations of the model and the test with beads on a thread, which made no fountain."
+    },
+    {
+      "title": "Yokoyama, 2018: Reexamining the Chain Fountain",
+      "url": "https://arxiv.org/abs/1810.13008",
+      "note": "It disagrees about the cause and shows a fountain without upward kicks."
+    }
+  ],
+  "aiMistakes": [
+    "The first labels covered the jar on a phone screen, so the arch could not be seen. The AI moved them above the chain."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with eight measured heights, with a measurement from a second lab and with the published formulas. No second AI and no human expert has reviewed it."
+}

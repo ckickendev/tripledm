@@ -1,0 +1,363 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "walker",
+      "title": "Jearl Walker · Boiling and the Leidenfrost Effect",
+      "url": "https://physics.csuchico.edu/ayars/427/handouts/Leidenfrost_Walker.pdf",
+      "location": "Pages 1 and 2, figures 3 and 4",
+      "sha256": "8f5ed73d0887770b0a7b63477a7363e4be5027f8c9c4184521f11f834b70d451",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "purdue",
+      "title": "Bernardin and Mudawar 1999 · The Leidenfrost Point: Experimental Study and Assessment of Existing Models",
+      "url": "https://engineering.purdue.edu/mudawar/files/articles-all/1999/1999_10.pdf",
+      "location": "Table 4 and section 4",
+      "sha256": "7f20d0fb5958e193f46cf236107c85ecd057800844bdd8be62496a8518d72ced",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "jfm",
+      "title": "Van Limbeek and others 2017 · Leidenfrost drops cooling surfaces: theory and interferometric measurement",
+      "url": "https://www.cambridge.org/core/product/6F73E245200555CDB43E06B568E590A2",
+      "location": "Section 1",
+      "sha256": "5b536635ece66fda1c8ced58081e6b525dcbe89ac5ad40dc1f97c118a59f1a99",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "celestini",
+      "title": "Celestini, Frisch and Pomeau 2013 · Room temperature water Leidenfrost droplets",
+      "url": "https://arxiv.org/abs/1308.0941",
+      "location": "Equation 1 and figures 3 to 5",
+      "sha256": "97504ab04e6ed1c3f746249c512ba29747db02e15ef8b64d94e0faf854907dcc",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The lifetimes are measured. They are read from one published curve, for one plate and one drop size. The essay does not give the size of the drops.",
+    "The dashed line is calculated with a published rule and fixed to the highest measured point. It is up to 25 percent away from the measured curve.",
+    "The temperature of the jump depends on the metal, how smooth and clean it is, and the drop. Do not use the numbers for your own pan.",
+    "The curve starts at 169 degrees. On cooler plates than that, where the water just lies on the metal, a hotter plate does dry the drop faster.",
+    "The film runs 10 times faster than real life. The drop size, the steam and the gap below the drop are drawn much too big, and the path of the drop is invented."
+  ],
+  "claims": [
+    {
+      "id": "curve",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Drops spread and vaporize fast on a warm plate, and on a hotter plate they bead up and survive for over a minute.",
+      "basis": "The curve of figure 3 was read from the drawing in the file: 10 seconds at 190 degrees, 73 seconds at 220 degrees and 43 seconds at 350 degrees.",
+      "sources": [
+        "jfm",
+        "walker"
+      ],
+      "passages": {
+        "jfm": "Then, increasing the plate temperature further above",
+        "walker": "The graph has a curious peak."
+      }
+    },
+    {
+      "id": "steam",
+      "kind": "sourced",
+      "steps": [
+        3
+      ],
+      "text": "The thin steam layer slows the loss of water very much.",
+      "basis": "The essay gives about 0.2 millimeters at the center and less near the edge. Steam carries heat about ten times worse than water.",
+      "sources": [
+        "walker"
+      ],
+      "passages": {
+        "walker": "at its center, it dramatically slows the vaporization of the"
+      }
+    },
+    {
+      "id": "surface",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The jump comes at a higher temperature on a rough plate than on a polished one.",
+      "basis": "Table 4 of the paper, wiped aluminum: 171 degrees when polished and 250 degrees for a rougher finish.",
+      "sources": [
+        "purdue"
+      ],
+      "passages": {
+        "purdue": "Water (wiped) 171 250 263"
+      }
+    },
+    {
+      "id": "rule",
+      "kind": "sourced",
+      "steps": [
+        4
+      ],
+      "text": "A floating drop loses water faster when the plate is hotter.",
+      "basis": "Equation 1: the loss grows with the temperature above boiling to the power 4/5. This gives the dashed line on the board.",
+      "sources": [
+        "celestini"
+      ],
+      "passages": {
+        "celestini": "perature diﬀerence between the droplet and the hot plate"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The clock of each drop follows the measured curve.",
+      "basis": "220 degrees gives 73 seconds, 190 degrees 10 seconds, 180 degrees 7 seconds and 350 degrees 43 seconds."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The size and path of the drops, the steam and the speed of the film are drawing choices.",
+      "basis": "The film runs 10 times faster than real life."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "A drop lasts 73 seconds only near the peak of the curve.",
+      "basis": "All slider positions were run. 215 and 220 degrees work.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "life",
+          "min": 73
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "curve"
+      ],
+      "narration": [
+        "curve",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "curve"
+      ],
+      "narration": [
+        "curve",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "steam"
+      ],
+      "narration": [
+        "steam"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "curve",
+        "rule"
+      ],
+      "narration": [
+        "curve",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "surface"
+      ],
+      "narration": [
+        "surface"
+      ],
+      "callout.0": [
+        "curve"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target",
+        "curve"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "jump",
+      "claim": "run",
+      "step": 2,
+      "variant": "cool",
+      "params": {
+        "temp": 220
+      },
+      "basis": "Peak of figure 3: 73.1 s at 217 degrees.",
+      "checks": [
+        {
+          "field": "life",
+          "eq": 73
+        },
+        {
+          "field": "rivalLife",
+          "min": 9,
+          "max": 11
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "claim": "run",
+      "step": 1,
+      "variant": "cool",
+      "params": {
+        "temp": 180
+      },
+      "basis": "Low part of figure 3.",
+      "checks": [
+        {
+          "field": "life",
+          "min": 6,
+          "max": 9
+        }
+      ]
+    },
+    {
+      "id": "very",
+      "claim": "run",
+      "step": 4,
+      "variant": "hot",
+      "params": {
+        "temp": 220
+      },
+      "basis": "End of figure 3.",
+      "checks": [
+        {
+          "field": "rivalLife",
+          "min": 42,
+          "max": 45
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "claim": "target",
+      "step": 6,
+      "variant": "cool",
+      "params": {
+        "temp": 215
+      },
+      "accepted": true,
+      "basis": "Peak of figure 3.",
+      "checks": [
+        {
+          "field": "life",
+          "eq": 73
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "claim": "target",
+      "step": 6,
+      "variant": "cool",
+      "params": {
+        "temp": 200
+      },
+      "accepted": false,
+      "basis": "Before the jump.",
+      "checks": [
+        {
+          "field": "life",
+          "max": 20
+        }
+      ]
+    },
+    {
+      "id": "high",
+      "claim": "target",
+      "step": 6,
+      "variant": "cool",
+      "params": {
+        "temp": 300
+      },
+      "accepted": false,
+      "basis": "Falling part of figure 3.",
+      "checks": [
+        {
+          "field": "life",
+          "min": 57,
+          "max": 62
+        }
+      ]
+    }
+  ]
+}

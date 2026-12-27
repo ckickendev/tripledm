@@ -1,0 +1,484 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "pantaleone",
+      "title": "Pantaleone 2002 · Synchronization of metronomes, American Journal of Physics 70, 992",
+      "url": "https://www.uaa.alaska.edu/academics/college-of-arts-and-sciences/departments/physics-and-astronomy/_documents/metro.pdf",
+      "location": "Eq. 6, Sections II and III",
+      "sha256": "47792098c78e5c883dfb2eaf58581fd33c0119078ea6a819ad0b92aaf1de0f31",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "goldsztein",
+      "title": "Goldsztein, Nadeau, Strogatz 2020 · Synchronization of clocks and metronomes, arXiv:2008.02947",
+      "url": "https://arxiv.org/abs/2008.02947",
+      "location": "Abstract and introduction",
+      "sha256": "c8d2dc3d2e54408fc0ce07fade249bcc8fc0fd5114b4d51564d39f8aed73d0c9",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "The equations and numbers come from tests with two metronomes. The paper also saw seven metronomes agree. The five here use the same equations.",
+    "The spring drive is a simple formula. Real metronomes get small kicks from a toothed wheel.",
+    "The base rolls without friction. With a lot of friction, metronomes can also settle into opposite swings. This model does not show that.",
+    "The picture runs twice as fast as real life. The movement of the base is drawn eight times too large.",
+    "The start positions and the small speed differences were chosen for this lesson. Other starts take a different time."
+  ],
+  "claims": [
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "All five swings and the base come from the full equations, stepped forward for 60 seconds.",
+      "basis": "There are five metronomes, 208 clicks a minute. The settings are those of the paper."
+    },
+    {
+      "id": "fixed",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "text": "On a fixed base the five metronomes are not in step after 60 seconds.",
+      "basis": "Without base movement nothing links them. They only drift by their small speed difference.",
+      "when": "preset",
+      "variant": "fixed",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        },
+        {
+          "field": "endGap",
+          "eq": 0.19
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "kind": "simulated",
+      "steps": [
+        1
+      ],
+      "text": "On a base that can roll they are in step after 34 seconds and stay so.",
+      "basis": "In step means that first and last are at most 0.1 s apart, for 15 s or longer.",
+      "when": "preset",
+      "variant": "free",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        },
+        {
+          "field": "togetherAt",
+          "eq": 34
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "text": "Metronomes on a light board on two empty soda cans were seen to fall into step.",
+      "basis": "This took tens of seconds with two metronomes. It was also seen with seven.",
+      "passages": {
+        "pantaleone": "Synchronization was attained on a time scale of order tens of seconds"
+      },
+      "sources": [
+        "pantaleone"
+      ]
+    },
+    {
+      "id": "why",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "The small motion of the base links the pendulums.",
+      "basis": "The base moves against the swing of the pendulums and so pulls on each of them.",
+      "passages": {
+        "pantaleone": "The small motion of the base couples the pendulums causing synchronization"
+      },
+      "sources": [
+        "pantaleone"
+      ]
+    },
+    {
+      "id": "size",
+      "kind": "simulated",
+      "steps": [
+        2
+      ],
+      "text": "When all five swing together the base moves by up to 1.8 mm to each side.",
+      "basis": "This is with 150% base movement. With 100% it is 1.2 mm.",
+      "when": "preset",
+      "variant": "free",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        },
+        {
+          "field": "baseMax",
+          "eq": 1.8
+        }
+      ]
+    },
+    {
+      "id": "stiff",
+      "kind": "simulated",
+      "steps": [
+        3
+      ],
+      "text": "With 30% of the base movement they do not agree within one minute.",
+      "basis": "The pull between them is only 30% as strong.",
+      "when": "preset",
+      "variant": "free",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "differ",
+      "kind": "simulated",
+      "steps": [
+        4
+      ],
+      "text": "With a speed difference of 6% they do not agree.",
+      "basis": "The paper also finds a limit for two metronomes. Above it no common step is possible.",
+      "when": "preset",
+      "variant": "free",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "kind": "sourced",
+      "steps": [
+        4,
+        6
+      ],
+      "text": "If the speeds differ too much, no common step is possible.",
+      "basis": "The paper measured this limit with two metronomes.",
+      "passages": {
+        "pantaleone": "For frequency differences larger than this threshold, phase locking is not possible"
+      },
+      "sources": [
+        "pantaleone"
+      ]
+    },
+    {
+      "id": "huygens",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "In 1665 Huygens saw two pendulum clocks on one board settle into opposite swings.",
+      "basis": "Christiaan Huygens called it marvelous. The paper explains that the friction of the base decides between the same and opposite swings.",
+      "passages": {
+        "goldsztein": "In 1665, Huygens observed that two pendulum clocks hanging from the same board became synchronized in antiphase"
+      },
+      "sources": [
+        "goldsztein"
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The colors, the bodies, the cans and the blocks are drawing choices.",
+      "basis": "The base movement is drawn eight times too large and the picture runs twice as fast."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "All five must be in step for the last 15 seconds of the minute or longer.",
+      "basis": "The limit was chosen so that a chance meeting does not count.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "fixed"
+      ]
+    },
+    {
+      "title": [
+        "seen"
+      ],
+      "narration": [
+        "free",
+        "seen"
+      ]
+    },
+    {
+      "title": [
+        "why"
+      ],
+      "narration": [
+        "why",
+        "size",
+        "run"
+      ]
+    },
+    {
+      "title": [
+        "why"
+      ],
+      "narration": [
+        "stiff",
+        "why"
+      ]
+    },
+    {
+      "title": [
+        "limit"
+      ],
+      "narration": [
+        "differ",
+        "limit"
+      ]
+    },
+    {
+      "title": [
+        "huygens"
+      ],
+      "narration": [
+        "huygens"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "limit"
+      ],
+      "prompt": [
+        "target",
+        "run"
+      ],
+      "success": [
+        "target",
+        "limit"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "fixed",
+      "claim": "fixed",
+      "step": 0,
+      "variant": "fixed",
+      "params": {
+        "loose": 100,
+        "differ": 0.5
+      },
+      "basis": "No link, so each keeps its own pace: 0.5% of 104 swings is half a swing, 0.29 s, of drift",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        },
+        {
+          "field": "endGap",
+          "eq": 0.19
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "claim": "free",
+      "step": 1,
+      "variant": "free",
+      "params": {
+        "loose": 100,
+        "differ": 0.5
+      },
+      "basis": "The paper reports tens of seconds for two metronomes",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        },
+        {
+          "field": "togetherAt",
+          "min": 10,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "id": "loose",
+      "claim": "size",
+      "step": 2,
+      "variant": "free",
+      "params": {
+        "loose": 150,
+        "differ": 0.5
+      },
+      "basis": "Paper: 0.88 mm x 2 x 1.5 x sin(45 degrees) = 1.87 mm",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        },
+        {
+          "field": "baseMax",
+          "eq": 1.8
+        }
+      ]
+    },
+    {
+      "id": "stiff",
+      "claim": "stiff",
+      "step": 3,
+      "variant": "free",
+      "params": {
+        "loose": 30,
+        "differ": 0.5
+      },
+      "basis": "A weak link needs more time",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "differ",
+      "claim": "differ",
+      "step": 4,
+      "variant": "free",
+      "params": {
+        "loose": 100,
+        "differ": 6
+      },
+      "basis": "The limit in the paper for two metronomes is about 3.8 percent",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "same",
+      "claim": "run",
+      "step": 5,
+      "variant": "free",
+      "params": {
+        "loose": 100,
+        "differ": 0
+      },
+      "basis": "Equal metronomes agree",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "ok",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "loose": 100,
+        "differ": 1
+      },
+      "accepted": true,
+      "basis": "Loose base, almost equal speeds",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 1
+        }
+      ]
+    },
+    {
+      "id": "one-only",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "loose": 30,
+        "differ": 0.5
+      },
+      "accepted": false,
+      "basis": "The base moves too little",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "other-only",
+      "claim": "target",
+      "step": 6,
+      "variant": "free",
+      "params": {
+        "loose": 100,
+        "differ": 5
+      },
+      "accepted": false,
+      "basis": "The speeds differ too much",
+      "checks": [
+        {
+          "field": "together",
+          "eq": 0
+        }
+      ]
+    }
+  ]
+}

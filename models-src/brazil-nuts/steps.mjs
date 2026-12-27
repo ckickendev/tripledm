@@ -1,0 +1,30 @@
+const ALL = ["box", "big", "tag", "board"];
+const big = [{ target: "tag", label: "Big piece", place: "top" }];
+export const STEPS = [
+  { tab: "Overview", title: "One big piece at the bottom",
+    narration: "This flat box holds many small round pieces and a big one, 3 times wider. The big one lies at the bottom. Now we shake the box up and down. Will the big piece stay down? Make a guess, then watch.",
+    variant: "bottom", sim: { size: 3 }, callouts: big },
+  { tab: "It climbs", title: "The big one climbs to the top",
+    narration: "It goes up a little with almost every shake. In this run it is on top after 49 shakes. We also tried 20 other random runs. It reached the top in all of them.",
+    variant: "bottom", sim: { size: 3 }, callouts: big },
+  { tab: "Why", title: "Small pieces fill the gap below",
+    narration: "Each shake lifts everything a little. A gap opens under the big piece. Small pieces, shown in blue, slip into the gap first. So the big piece cannot fall all the way back.",
+    variant: "bottom", sim: { size: 4 }, callouts: big },
+  { tab: "Same size", title: "Without extra size it does not climb",
+    narration: "Now the orange piece is as small as the others. It has no advantage. It only wanders a little and stays near the bottom.",
+    variant: "bottom", sim: { size: 1 }, callouts: [{ target: "tag", label: "Same size", place: "top" }] },
+  { tab: "From the top", title: "Up is easy, down is hard",
+    narration: "Start the big piece at the top. Only small gaps open below it, and it does not fit into them. So it stays on top.",
+    variant: "top", sim: { size: 3 }, callouts: big },
+  { tab: "Real tests", title: "Even a steel ball can climb",
+    narration: "In a real test, a steel ball climbed through a shaken tube of cabbage seeds. It was about 7 times denser than the seeds. But it is not always so. With other shaking or other weights, big pieces can also sink.",
+    variant: "bottom", sim: { size: 3 }, callouts: big },
+  { tab: "Try it", title: "Get it to the top",
+    narration: "This piece is 1.5 times wider than the others. It does not reach the top in 80 shakes. Which size does?",
+    variant: "bottom", sim: { size: 1.5 }, callouts: big,
+    tryOut: {
+      prompt: "Start at the bottom: make the piece reach the top within 80 shakes.",
+      checkSrc: "(sim) => sim.below === 1 && sim.reached === 1",
+      successText: "Wide pieces fit into fewer gaps. So they almost never move down, only up.",
+    } },
+].map((s, step) => ({ step, focus: null, reveal: ALL, tryOut: null, camera: { preset: "hero", zoom: 0.96 }, ...s }));

@@ -1,0 +1,39 @@
+{
+  "title": "Speed up in space and you fall behind",
+  "question": "Your friend is ahead of you in the same round orbit. Will one short push that makes you faster get you there sooner?",
+  "correct": "no",
+  "tryIt": "Choose Speed up and watch the gap for three trips around Earth. Then choose Slow down with 40 m/s.",
+  "answerTitle": "You must slow down to catch up",
+  "answer": [
+    "Push forward by 60 m/s and your ship swings higher above Earth. The loop is bigger, and one trip takes 94.8 minutes. Your friend still needs 92.6 minutes. After three trips the gap has grown from 2,000 km to 5,090 km.",
+    "Brake by 40 m/s instead. Your ship drops lower, and one trip takes only 91.1 minutes. After three trips you pass your friend at 19 km. A second push is then needed to stay together.",
+    "In 1965 astronaut James McDivitt pushed his Gemini IV ship toward a used rocket stage, and the stage seemed to move away. The try was stopped after 42% of the fuel was used."
+  ],
+  "aiMistakes": [
+    "On a phone the big orange loop first ran over the sign below it. The loop and the sign were moved apart, and heights are now drawn seven times too large, not ten.",
+    "The words Same place were first drawn on the orange line when the ship was braking. They now sit below the line."
+  ],
+  "limits": [
+    "This is about one short push in a shared round orbit. A ship with a very strong engine and a lot of fuel could fly to its friend and steer all the way.",
+    "It is also about a friend who is far away. In the first 11 minutes the push does bring you 25 km closer, so a very close friend can be reached that way.",
+    "Earth is a perfect ball without air here. The 400 km height and the 2,000 km gap were chosen for this model.",
+    "Heights above and below the shared orbit are drawn seven times too large. The ships are drawn far too big.",
+    "The Gemini IV try had other problems too, such as weak lights on the rocket stage. The model does not copy that flight."
+  ],
+  "sources": [
+    {
+      "title": "The Delicate Dance of Orbital Rendezvous",
+      "url": "https://arxiv.org/abs/1908.02592",
+      "note": "Bradley Carroll, 2019. Why a push toward the target is wrong, the motion formulas and the Gemini IV story. Free to read."
+    },
+    {
+      "title": "Gemini IV",
+      "url": "https://www.nasa.gov/missions/gemini/gemini-iv/",
+      "note": "NASA mission page. The try to reach the rocket stage, and the 42% of fuel used."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests check energy, angular momentum, the time of one trip and the motion formulas of the paper. No second AI and no human expert has reviewed it."
+}

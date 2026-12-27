@@ -1,0 +1,398 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "conrey",
+      "title": "Conrey et al. 2016 · Intransitive Dice, Mathematics Magazine 89, arXiv:1311.6511",
+      "url": "https://arxiv.org/abs/1311.6511",
+      "location": "First page",
+      "sha256": "b7c4adf5427962f441c9d8554bf36bbe75b0db39ac772c040bcac444372a8cdc",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "mathworld",
+      "title": "Efron's Dice · Wolfram MathWorld",
+      "url": "https://mathworld.wolfram.com/EfronsDice.html",
+      "location": "Main text",
+      "sha256": "fb1c7223fab06b9ea264c50f0708b085fb0647d70ab899c9254e81bd0d68006e",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "The dice are perfect, so all six sides have the same chance. Real dice are never perfect.",
+    "The rolls come from a small random number program with fixed starts. The same game number gives the same rolls again.",
+    "On screen you see ten throws. With 100 rolls, each shown throw is the last one of ten.",
+    "The ring shows only which die beats the next one. The other two pairs are green against red with 20 of 36, and blue against gold with 18 of 36, which is even.",
+    "This works for these special dice. Normal dice are all equal, and no one can beat them this way."
+  ],
+  "claims": [
+    {
+      "id": "set",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "text": "The four dice were invented by Bradley Efron and shown by Martin Gardner in 1970.",
+      "basis": "The faces are red 0 0 4 4 4 4, blue 3 3 3 3 3 3, green 2 2 2 2 6 6 and gold 1 1 1 5 5 5. The paper calls them A, B, C and D.",
+      "passages": {
+        "conrey": "In 1970 Martin Gardner introduced intransitive (also called “nontransitive”) dice"
+      },
+      "sources": [
+        "conrey"
+      ]
+    },
+    {
+      "id": "pairs",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "text": "The better die wins 24 of the 36 pairs of faces.",
+      "basis": "All 36 pairs are listed. 24 of 36 is 2 out of 3.",
+      "checks": [
+        {
+          "field": "exact",
+          "eq": 24
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "kind": "sourced",
+      "steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "Red beats blue, blue beats green, green beats gold, and gold beats red, all with the same chance.",
+      "basis": "The paper calls it a cycle of dominance. The chance is 2/3, or 2 out of 3, each time.",
+      "passages": {
+        "conrey": "The result is a paradoxical cycle of dominance",
+        "mathworld": "Efron's dice are a set of four nontransitive dice"
+      },
+      "sources": [
+        "conrey",
+        "mathworld"
+      ]
+    },
+    {
+      "id": "r100",
+      "kind": "simulated",
+      "steps": [
+        0
+      ],
+      "text": "In game 1 with 100 rolls gold beats red 72 times.",
+      "basis": "The expected number is 67.",
+      "when": "preset",
+      "variant": "red",
+      "checks": [
+        {
+          "field": "myWins",
+          "eq": 72
+        }
+      ]
+    },
+    {
+      "id": "r1000",
+      "kind": "simulated",
+      "steps": [
+        5
+      ],
+      "text": "In game 1 with 1,000 rolls green beats gold 673 times.",
+      "basis": "The expected number is 667.",
+      "when": "preset",
+      "variant": "gold",
+      "checks": [
+        {
+          "field": "myWins",
+          "eq": 673
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The colors, the ring and the arrows are drawing choices.",
+      "basis": "The paper names the dice with letters. Ana and Ben are made-up people."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "You must win more than half of 10 rolls.",
+      "basis": "With 10 rolls you win some of the 20 games by luck. With 1,000 rolls you lose all 20 games, with every die.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "leader",
+          "eq": "you"
+        },
+        {
+          "field": "rolls",
+          "eq": 10
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "set",
+        "pairs"
+      ],
+      "narration": [
+        "set",
+        "r100",
+        "pairs"
+      ]
+    },
+    {
+      "title": [
+        "cycle"
+      ],
+      "narration": [
+        "cycle",
+        "pairs"
+      ]
+    },
+    {
+      "title": [
+        "cycle"
+      ],
+      "narration": [
+        "set",
+        "pairs",
+        "cycle"
+      ]
+    },
+    {
+      "title": [
+        "cycle"
+      ],
+      "narration": [
+        "set",
+        "cycle",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "cycle"
+      ],
+      "narration": [
+        "cycle",
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "r1000"
+      ],
+      "narration": [
+        "r1000",
+        "cycle",
+        "pairs"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target",
+        "cycle"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "red-100",
+      "claim": "r100",
+      "step": 0,
+      "variant": "red",
+      "params": {
+        "rolls": 100,
+        "game": 1
+      },
+      "basis": "A fixed list of rolls. The expected number is 67, and 72 is well inside the spread of 5",
+      "checks": [
+        {
+          "field": "myWins",
+          "eq": 72
+        }
+      ]
+    },
+    {
+      "id": "gold-24",
+      "claim": "pairs",
+      "step": 1,
+      "variant": "gold",
+      "params": {
+        "rolls": 100,
+        "game": 1
+      },
+      "basis": "Green 2 beats gold 1: 4 x 3 = 12. Green 6 beats all: 2 x 6 = 12",
+      "checks": [
+        {
+          "field": "exact",
+          "eq": 24
+        },
+        {
+          "field": "mine",
+          "eq": "green"
+        }
+      ]
+    },
+    {
+      "id": "green-24",
+      "claim": "pairs",
+      "step": 2,
+      "variant": "green",
+      "params": {
+        "rolls": 100,
+        "game": 1
+      },
+      "basis": "Blue 3 beats green 2: 6 x 4 = 24",
+      "checks": [
+        {
+          "field": "exact",
+          "eq": 24
+        },
+        {
+          "field": "mine",
+          "eq": "blue"
+        }
+      ]
+    },
+    {
+      "id": "blue-24",
+      "claim": "pairs",
+      "step": 3,
+      "variant": "blue",
+      "params": {
+        "rolls": 100,
+        "game": 1
+      },
+      "basis": "Red 4 beats blue 3: 4 x 6 = 24",
+      "checks": [
+        {
+          "field": "exact",
+          "eq": 24
+        },
+        {
+          "field": "mine",
+          "eq": "red"
+        }
+      ]
+    },
+    {
+      "id": "gold-1000",
+      "claim": "r1000",
+      "step": 5,
+      "variant": "gold",
+      "params": {
+        "rolls": 1000,
+        "game": 1
+      },
+      "basis": "The expected number is 667, with a spread of 15",
+      "checks": [
+        {
+          "field": "myWins",
+          "eq": 673
+        }
+      ]
+    },
+    {
+      "id": "lucky",
+      "claim": "target",
+      "step": 6,
+      "variant": "red",
+      "params": {
+        "rolls": 10,
+        "game": 5
+      },
+      "accepted": true,
+      "basis": "You win 6 of 10",
+      "checks": [
+        {
+          "field": "leader",
+          "eq": "you"
+        },
+        {
+          "field": "rolls",
+          "eq": 10
+        }
+      ]
+    },
+    {
+      "id": "unlucky",
+      "claim": "target",
+      "step": 6,
+      "variant": "red",
+      "params": {
+        "rolls": 10,
+        "game": 1
+      },
+      "accepted": false,
+      "basis": "I win 8 of 10",
+      "checks": [
+        {
+          "field": "leader",
+          "eq": "me"
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "claim": "target",
+      "step": 6,
+      "variant": "red",
+      "params": {
+        "rolls": 1000,
+        "game": 5
+      },
+      "accepted": false,
+      "basis": "In a long game the better die wins",
+      "checks": [
+        {
+          "field": "leader",
+          "eq": "me"
+        },
+        {
+          "field": "rolls",
+          "eq": 1000
+        }
+      ]
+    }
+  ]
+}

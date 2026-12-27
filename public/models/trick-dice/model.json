@@ -1,0 +1,40 @@
+{
+  "title": "Pick any die. I will pick a better one",
+  "question": "In this set of four dice, is there one best die that no other die beats more often than not?",
+  "correct": "no",
+  "tryIt": "Choose Red, Blue, Green or Gold. I pick second. Set Rolls to 1000 and count how many I win.",
+  "answerTitle": "They beat each other in a ring",
+  "answer": [
+    "Red beats blue, blue beats green, and green beats gold. You may think that red must be the best. But gold beats red. So for every die there is another one that beats it.",
+    "Two dice make 36 pairs of faces. The better die wins 24 of them, which is 2 out of 3. This is the same for all four steps of the ring.",
+    "The trick is to pick second. In a short game you can still be lucky. In 1,000 rolls, I won every game that we tested."
+  ],
+  "aiMistakes": [
+    "The 6 could look like a 9 when a die was tumbling. It now has a line under it.",
+    "On a wide screen one die covered the edge of the sign. The ring was made a little smaller.",
+    "The frames around the two chosen dice were black, so they were hard to see in the dark view. They are now gray."
+  ],
+  "limits": [
+    "This works only for these special dice. Normal dice are all equal.",
+    "The dice here are perfect. Real dice always have small faults.",
+    "The rolls come from a small random number program. The same game number always shows the same rolls.",
+    "You see ten throws. With more rolls, each throw on screen stands for a whole batch.",
+    "The arrows show only four of the six pairs. Green also beats red, with 20 of 36. Blue and gold are even."
+  ],
+  "sources": [
+    {
+      "title": "Intransitive Dice",
+      "url": "https://arxiv.org/abs/1311.6511",
+      "note": "Conrey and others, Mathematics Magazine, 2016. The numbers on the four dice, the chances and the history. Free to read."
+    },
+    {
+      "title": "Efron's Dice",
+      "url": "https://mathworld.wolfram.com/EfronsDice.html",
+      "note": "Wolfram MathWorld. A short text about such sets of four dice, with other examples."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests list all 36 pairs of faces, compare them with the paper and check that the rolls are fair. No second AI and no human expert has reviewed it."
+}

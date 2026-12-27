@@ -1,0 +1,38 @@
+{
+  "title": "The exam question with no right answer",
+  "question": "A small circle rolls once around a circle three times as wide. Seen by someone standing still, does it turn exactly three times?",
+  "correct": "no",
+  "tryIt": "Watch the arrow and count each time it points straight up. Then choose Along a line, and then Around, no rolling.",
+  "answerTitle": "It turns four times",
+  "answer": [
+    "The edge of the big circle is three times as long as the edge of the small one. On a straight line of that length, the small circle turns exactly three times.",
+    "But going around adds one more turn. You can see it alone: choose Around, no rolling. The same spot always touches the big circle, and the arrow still makes one full turn. So 3 + 1 = 4.",
+    "This was a question in the American SAT exam in 1982. The expected answer was three, and four was not one of the choices. About 300,000 students took the test. Three of them reported the mistake, and the exams were scored again."
+  ],
+  "aiMistakes": [
+    "The first calculation used straight steps that cut the curve a little short. The last turn stopped just before four, and a test counted only three. The steps now follow the curve.",
+    "The colored blocks on the sign had thin gaps in the middle of a turn, as if one turn were two. The gaps were removed."
+  ],
+  "limits": [
+    "A turn is counted by a viewer who stands still. If you count from the big circle instead, you get three.",
+    "The circles are perfect and never slip. Real coins can slip a little.",
+    "The question here is a short version of the exam question. The pictures are not from the exam.",
+    "The model shows circles and a line. The same extra turn also comes with other closed shapes, but you cannot try them here."
+  ],
+  "sources": [
+    {
+      "title": "The SAT Problem That Everybody Got Wrong",
+      "url": "https://www.scientificamerican.com/article/the-sat-problem-that-everybody-got-wrong/",
+      "note": "Jack Murtagh, Scientific American, 2023. The exam story, the answer four and the coin test."
+    },
+    {
+      "title": "Coin Paradox",
+      "url": "https://mathworld.wolfram.com/CoinParadox.html",
+      "note": "Wolfram MathWorld. The rule for any two sizes, and the missing answer in the exam."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests check that the touching point never slips and compare the turns with both sources. No second AI and no human expert has reviewed it."
+}

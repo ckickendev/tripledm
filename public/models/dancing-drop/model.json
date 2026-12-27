@@ -1,0 +1,49 @@
+{
+  "title": "The water drop that refuses to boil",
+  "question": "Does a hotter pan always make a drop of water vanish faster?",
+  "correct": "no",
+  "tryIt": "Move the slider from 170 to 360 degrees. Watch the clocks and see where the drop suddenly lasts much longer.",
+  "answerTitle": "Past one point, the hotter pan is much slower",
+  "answer": [
+    "No. In the measured curve a drop is gone in 10 seconds on a plate at 190 degrees Celsius. On a plate at 220 degrees it lasts 73 seconds.",
+    "On the very hot plate the bottom of the drop turns to steam at once. The drop floats on this thin steam layer. Steam carries heat badly, so the drop boils away slowly. This is called the Leidenfrost effect.",
+    "Even hotter plates win back some time. At 350 degrees the drop lasts 43 seconds, still longer than at 190 degrees."
+  ],
+  "limits": [
+    "The solid line is measured data from one plate and one drop size. The source does not give the size of the drop.",
+    "The dashed line is calculated with a published rule. It is up to 25 percent away from the measured curve.",
+    "The jump depends on the pan. One lab found about 171 degrees on polished aluminum and 250 degrees on a rougher surface.",
+    "The film runs 10 times faster than real life. The drop and the gap below it are drawn too big."
+  ],
+  "sources": [
+    {
+      "title": "Jearl Walker: Boiling and the Leidenfrost Effect",
+      "url": "https://physics.csuchico.edu/ayars/427/handouts/Leidenfrost_Walker.pdf",
+      "note": "The measured curve of drop lifetimes in figure 3, and the thickness of the steam layer."
+    },
+    {
+      "title": "Bernardin and Mudawar, 1999: The Leidenfrost Point",
+      "url": "https://engineering.purdue.edu/mudawar/files/articles-all/1999/1999_10.pdf",
+      "note": "It shows how much the jump temperature depends on the surface."
+    },
+    {
+      "title": "Celestini, Frisch and Pomeau, 2013: Room temperature water Leidenfrost droplets",
+      "url": "https://arxiv.org/abs/1308.0941",
+      "note": "The rule for how fast a floating drop loses water. It gives the dashed line."
+    },
+    {
+      "title": "Van Limbeek and others, 2017: Leidenfrost drops cooling surfaces",
+      "url": "https://www.cambridge.org/core/product/6F73E245200555CDB43E06B568E590A2",
+      "note": "It describes how the drying time changes with temperature: first shorter, then a sudden jump, then shorter again."
+    }
+  ],
+  "aiMistakes": [
+    "The first text said that a plate at 190 degrees dries the drop faster than one at 180 degrees. The measured curve says the opposite: 10 seconds against 7. The text was corrected.",
+    "In the first picture the two metal plates were drawn inside out, so they looked like black bowls. The AI turned the surface around.",
+    "The first number cards were half sunk into the table, so the clocks could not be read."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare it with the words and the curve of the measurement and with a published rule. No second AI and no human expert has reviewed it."
+}

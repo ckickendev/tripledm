@@ -1,0 +1,40 @@
+{
+  "title": "The planet that spins slower than its year",
+  "question": "One full spin of Venus takes longer than its year. So is the time from one sunrise to the next also longer than a Venus year?",
+  "correct": "no",
+  "tryIt": "Watch the orange flag and the three bars. Then choose Spins forward and compare the bar for sunrise.",
+  "answerTitle": "The next sunrise comes after 117 Earth days",
+  "answer": [
+    "The word day has two meanings. One full spin of Venus takes 243 Earth days, and its year takes 225. But from one sunrise to the next it takes only 117 Earth days. That is about half a Venus year.",
+    "Venus goes around the Sun one way and spins the other way. Both movements bring you back to the Sun. So the Sun comes up again long before the spin is complete.",
+    "If Venus spun forward just as slowly, the two movements would almost cancel. The next sunrise would then come after about 2,980 Earth days."
+  ],
+  "aiMistakes": [
+    "The first idea for the title said that a day on Venus is longer than its year. That is true only for a full spin, so the title was changed.",
+    "On a phone Venus was first drawn too small. It was made larger.",
+    "The model first stopped looking for the next sunrise after 20,000 days. With one setting it takes more than 29,000 days. A test found this."
+  ],
+  "limits": [
+    "The orbit is a perfect circle and the spin axis stands straight up. For the real Venus this is almost true.",
+    "Venus has thick clouds. From the ground you could not see a clear sunrise.",
+    "One NASA page says that sunrise to sunset takes 117 days. The NASA fact sheet and this model show that it is sunrise to sunrise.",
+    "Only the backward spin with 243 days is the real Venus. The other settings test the idea.",
+    "Sizes and distances are not to scale."
+  ],
+  "sources": [
+    {
+      "title": "Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "note": "NASA. The spin of 243 days, the year of 225 days, and the Sun that rises in the west."
+    },
+    {
+      "title": "Venus Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "note": "NASA. The exact numbers: 5832.6 hours for one spin, 2802.0 hours for the length of day."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare the length of day with the NASA fact sheet and check the same code with the numbers of Earth. No second AI and no human expert has reviewed it."
+}

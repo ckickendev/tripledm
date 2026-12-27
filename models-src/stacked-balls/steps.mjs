@@ -1,0 +1,30 @@
+const ALL = ["floor", "ruler", "big", "small", "board"];
+const REAL = { heavy: 10, bounce: 75 };
+export const STEPS = [
+  { tab: "Overview", title: "Two balls, one drop",
+    narration: "A small ball sits on top of a big ball that is 10 times heavier. Both fall together from a height of 1 meter. Can the small ball bounce higher than the place it fell from? Make a guess, then watch.",
+    variant: "stack", sim: REAL, callouts: [{ target: "small", label: "Small ball", place: "right" }] },
+  { tab: "Alone", title: "Alone it stays low",
+    narration: "First drop the small ball alone, on a hard block. It loses a bit of energy in the bounce, so it comes back to only 56 centimeters. No ball can bounce higher than its drop without help.",
+    variant: "alone", sim: REAL, callouts: [{ target: "small", label: "Small ball", place: "right" }] },
+  { tab: "Together", title: "Together it flies to 3 meters",
+    narration: "Now drop both. The small ball shoots up to 3.2 meters in the model. In a student test with a tennis ball on a basketball, the tennis ball reached 3 meters.",
+    variant: "stack", sim: REAL, callouts: [{ target: "small", label: "Small ball", place: "right" }] },
+  { tab: "Why", title: "The big ball pays for it",
+    narration: "The big ball hits the floor first and comes back up. The small ball is still falling, so the two meet head on. The big ball gives energy to the small one. After the hit the big ball rises only 22 centimeters.",
+    variant: "stack", sim: REAL, callouts: [{ target: "big", label: "Big ball", place: "right" }] },
+  { tab: "Same weight", title: "Equal balls do not work",
+    narration: "Make both balls equally heavy. Now the lower ball has too little energy to give. The upper ball reaches only 28 centimeters, less than when it was alone.",
+    variant: "stack", sim: { heavy: 1, bounce: 75 }, callouts: [{ target: "small", label: "Upper ball", place: "right" }] },
+  { tab: "The limit", title: "Nine times is a dream",
+    narration: "Books often say 9 times the height. That needs balls that lose nothing, and a big ball that is endlessly heavier. Even with 100 times the weight and perfect bounces, the small ball reaches 8.8 meters.",
+    variant: "stack", sim: { heavy: 100, bounce: 100 }, callouts: [{ target: "small", label: "Small ball", place: "right" }] },
+  { tab: "Try it", title: "Reach 5 meters",
+    narration: "Use both balls. Find a weight and a bounciness that send the small ball higher than 5 meters.",
+    variant: "stack", sim: REAL, callouts: [{ target: "small", label: "Small ball", place: "right" }],
+    tryOut: {
+      prompt: "Both balls: send the small ball higher than 5 meters.",
+      checkSrc: "(sim) => sim.stacked === 1 && sim.topCm > 500",
+      successText: "Very bouncy balls and a much heavier big ball. A real tennis ball on a basketball reached 3 meters.",
+    } },
+].map((s, step) => ({ step, focus: null, reveal: ALL, tryOut: null, camera: { preset: "hero", zoom: 0.96 }, ...s }));

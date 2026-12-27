@@ -1,0 +1,365 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "kondo",
+      "title": "Kondo and Nakanishi 2017 · Rattleback dynamics and its reversal time of rotation",
+      "url": "https://arxiv.org/abs/1704.06717",
+      "location": "Equations 3 to 11 and 39 to 58, table I, figure 5",
+      "sha256": "c68a51cc33aec156fbd21bb34dbc94d9e9c07066221defd9f266be67b6fb4d70",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "franti",
+      "title": "Franti 2012 · On the rotational dynamics of the Rattleback",
+      "url": "https://arxiv.org/abs/1202.6506",
+      "location": "Abstract and the part about friction",
+      "sha256": "d26164e5392b205845576a1a05767d65de36367d4de0c15e8565091f48b36c10",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    },
+    {
+      "id": "takano",
+      "title": "Takano 2012 · Spin reversal of a rattleback with viscous friction",
+      "url": "https://arxiv.org/abs/1112.4913",
+      "location": "Section I",
+      "sha256": "039e5fd874f1e76254b2f98cfd1e79bc2324090fd6e9f243b8d07a012b3540f2",
+      "accessed": "2026-12-26",
+      "recheckBy": "2027-12-25"
+    }
+  ],
+  "limits": [
+    "The model has no friction losses and no slipping. So its stone never gets tired and even turns back several times. A real stone slows down and stops.",
+    "The shape and the weight are the numbers of the paper. The real size, 1 cm from the table to the center of mass, is our choice. A bigger stone needs longer.",
+    "The start is a spin of 30 turns per minute with a tiny shake. With a much faster spin the stone can behave in other ways.",
+    "The orange bar stands for the way the weight lies. Its angle is drawn 8 times larger. A real toy can hide this in its shape.",
+    "The film of the left spin runs in real time. The film of the right spin runs 3 times faster."
+  ],
+  "claims": [
+    {
+      "id": "turns",
+      "kind": "sourced",
+      "steps": [
+        0,
+        1
+      ],
+      "text": "Spun in one direction, the toy begins to rock, stops and then spins in the opposite direction.",
+      "basis": "This toy is called a rattleback.",
+      "sources": [
+        "kondo",
+        "franti"
+      ],
+      "passages": {
+        "kondo": "direction, it soon begins pitching and stops spinning, then it starts to spin in the opposite direction,",
+        "franti": "The oscillation soon dies out and the rattleback starts to spin in the preferred way."
+      }
+    },
+    {
+      "id": "friction",
+      "kind": "sourced",
+      "steps": [
+        2
+      ],
+      "text": "Most real stones turn back only one way, because friction stops them before the slow turn.",
+      "basis": "The slow turn takes about seven times longer in the model.",
+      "sources": [
+        "kondo"
+      ],
+      "passages": {
+        "kondo": "one way before they stop by dissipation."
+      }
+    },
+    {
+      "id": "twist",
+      "kind": "sourced",
+      "steps": [
+        3,
+        4
+      ],
+      "text": "A small angle between the way the weight lies and the shape of the belly links the spin with the rocking.",
+      "basis": "1.72 degrees is the value of table I in the paper.",
+      "sources": [
+        "kondo",
+        "takano"
+      ],
+      "passages": {
+        "kondo": "misalignment couples the spinning with the pitching and the rolling oscillations.",
+        "takano": "This inertial asymmetry is responsible for spin"
+      }
+    },
+    {
+      "id": "law",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "The turning back only seems to break the laws of motion.",
+      "basis": "The force at the contact point gives the turning push. The equations include it.",
+      "sources": [
+        "kondo"
+      ],
+      "passages": {
+        "kondo": "to violate the angular momentum conservation, and the"
+      }
+    },
+    {
+      "id": "run",
+      "kind": "simulated",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The motion is the full rolling motion from the equations of the paper.",
+      "basis": "Spin of 30 turns per minute at 1.72 degrees: the stone turns back after 3.6 seconds when it is spun to the left and after 25.9 seconds when it is spun to the right. With an angle of 0 it does not turn back in 40 seconds."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The look of the stone, the orange bar and the arrows are drawing choices.",
+      "basis": "The angle of the bar is drawn 8 times larger."
+    },
+    {
+      "id": "target",
+      "kind": "simulated",
+      "steps": [
+        6
+      ],
+      "text": "Spun to the left, the stone turns back in less than 2 seconds when the angle is 3.5 or 5 degrees.",
+      "basis": "All slider positions were run.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "way",
+          "eq": 1
+        },
+        {
+          "field": "turns",
+          "eq": 1
+        },
+        {
+          "field": "turnTime",
+          "max": 1.9
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "drawing"
+      ],
+      "narration": [
+        "turns",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "turns"
+      ],
+      "narration": [
+        "turns",
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run",
+        "friction"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "twist"
+      ],
+      "narration": [
+        "twist",
+        "drawing"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "run"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    },
+    {
+      "title": [
+        "run"
+      ],
+      "narration": [
+        "law",
+        "run"
+      ],
+      "callout.0": [
+        "law"
+      ]
+    },
+    {
+      "title": [
+        "target"
+      ],
+      "narration": [
+        "target"
+      ],
+      "prompt": [
+        "target"
+      ],
+      "success": [
+        "target"
+      ],
+      "callout.0": [
+        "drawing"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "left",
+      "claim": "run",
+      "step": 1,
+      "variant": "stubborn",
+      "params": {
+        "skew": 1.72
+      },
+      "basis": "Figure 5a: 112 units of time. One unit is sqrt(0.01 / 9.81) = 0.0319 s, so 3.58 s.",
+      "checks": [
+        {
+          "field": "turnTime",
+          "min": 3.5,
+          "max": 3.7
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "claim": "run",
+      "step": 2,
+      "variant": "smooth",
+      "params": {
+        "skew": 1.72
+      },
+      "basis": "Figure 5b: 810 units of time, so 25.9 s.",
+      "checks": [
+        {
+          "field": "turnTime",
+          "min": 25.6,
+          "max": 26.1
+        }
+      ]
+    },
+    {
+      "id": "straight",
+      "claim": "run",
+      "step": 4,
+      "variant": "stubborn",
+      "params": {
+        "skew": 0
+      },
+      "basis": "Equations 39 and 40: no skew, no link.",
+      "checks": [
+        {
+          "field": "turns",
+          "eq": 0
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "claim": "target",
+      "step": 6,
+      "variant": "stubborn",
+      "params": {
+        "skew": 5
+      },
+      "accepted": true,
+      "basis": "Equation 56: 40.9 units, so 1.3 s.",
+      "checks": [
+        {
+          "field": "way",
+          "eq": 1
+        },
+        {
+          "field": "turns",
+          "eq": 1
+        },
+        {
+          "field": "turnTime",
+          "min": 1.2,
+          "max": 1.5
+        }
+      ]
+    },
+    {
+      "id": "weak",
+      "claim": "target",
+      "step": 6,
+      "variant": "stubborn",
+      "params": {
+        "skew": 1
+      },
+      "accepted": false,
+      "basis": "Equation 56: 184 units, so 5.9 s.",
+      "checks": [
+        {
+          "field": "turnTime",
+          "min": 5.6,
+          "max": 6.4
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "claim": "target",
+      "step": 6,
+      "variant": "smooth",
+      "params": {
+        "skew": 5
+      },
+      "accepted": false,
+      "basis": "Equation 58: 328 units, so 10.5 s.",
+      "checks": [
+        {
+          "field": "turnTime",
+          "min": 9.5,
+          "max": 11
+        }
+      ]
+    }
+  ]
+}
