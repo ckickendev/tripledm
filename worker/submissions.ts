@@ -1,6 +1,10 @@
 import { Hono, type Context } from "hono";
 import { isHtmlPage, MAX_GZIP_BYTES, MAX_HTML_BYTES, pickSubmission, validateModel, type ModelInfo } from "../shared/model.ts";
+import { MODEL_POLICY } from "../shared/policy.ts";
+import { readJson } from "./body.ts";
 import type { AppEnv } from "./env.ts";
+
+const MAX_PENDING = 5;
 
 type Row = { id: number; user_id: string; user_name: string; status: string; info: string; review_message: string; created_at: string };
 
@@ -63,27 +67,16 @@ export async function readUpload(c: Context<AppEnv>): Promise<Upload | { error: 
   return { form, info: info as ModelInfo, gzip };
 }
 
-export async function storeSubmission(c: Context<AppEnv>, userId: string, { info, gzip }: Upload) {
-  const row = await c.env.DB.prepare("INSERT INTO submissions (user_id, info, html_gzip) VALUES (?, ?, ?) RETURNING id")
-    .bind(userId, JSON.stringify(pickSubmission(info)), gzip).first<{ id: number }>();
-  return row!.id;
+/**
+ * Stores a model for review. With a limit, returns null when the user already has that many waiting.
+ * Counting and adding in one statement, so uploads sent at the same time cannot pass the limit.
+ */
+export async function storeSubmission(c: Context<AppEnv>, userId: string, { info, gzip }: Upload, limit: number | null = null) {
+  const row = await c.env.DB.prepare(`INSERT INTO submissions (user_id, info, html_gzip) SELECT ?1, ?2, ?3
+    WHERE ?4 IS NULL OR (SELECT COUNT(*) FROM submissions WHERE user_id = ?1 AND status = 'pending') < ?4 RETURNING id`)
+    .bind(userId, JSON.stringify(pickSubmission(info)), gzip, limit).first<{ id: number }>();
+  return row?.id ?? null;
 }
-
-// Submitted pages are untrusted code. "sandbox" without allow-same-origin gives them
-// no access to our cookies or API, even when someone opens the address directly.
-const FILE_POLICY = [
-  "sandbox allow-scripts",
-  "default-src 'none'",
-  "script-src 'unsafe-inline' 'unsafe-eval' blob:",
-  "worker-src blob:",
-  "style-src 'unsafe-inline'",
-  "font-src data:",
-  "img-src data: blob:",
-  "media-src data: blob:",
-  "form-action 'none'",
-  "base-uri 'none'",
-  "frame-ancestors 'self'",
-].join("; ");
 
 export const submissions = new Hono<AppEnv>()
   .get("/models", async (c) => {
@@ -100,7 +93,7 @@ export const submissions = new Hono<AppEnv>()
     const html = await readHtml(new Uint8Array(row.html_gzip).buffer);
     return c.body(html ?? "", 200, {
       "content-type": "text/html; charset=utf-8",
-      "content-security-policy": FILE_POLICY,
+      "content-security-policy": MODEL_POLICY,
       "x-content-type-options": "nosniff",
       "cache-control": row.status === "approved" ? "public, max-age=300" : "private, no-store",
     });
@@ -118,10 +111,8 @@ export const submissions = new Hono<AppEnv>()
     if (!(await c.env.WRITE_LIMIT.limit({ key: user.id })).success) return c.json({ error: "Too many requests. Wait a minute." }, 429);
     const upload = await readUpload(c);
     if ("error" in upload) return c.json({ error: upload.error }, upload.status);
-
-    const waiting = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM submissions WHERE user_id = ? AND status = 'pending'").bind(user.id).first<number>("n");
-    if ((waiting ?? 0) >= 5) return c.json({ error: "You already have 5 models waiting for review." }, 409);
-    return c.json({ id: await storeSubmission(c, user.id, upload) }, 201);
+    const id = await storeSubmission(c, user.id, upload, MAX_PENDING);
+    return id === null ? c.json({ error: `You already have ${MAX_PENDING} models waiting for review.` }, 409) : c.json({ id }, 201);
   })
 
   .delete("/submissions/:id{[0-9]+}", async (c) => {
@@ -139,7 +130,7 @@ export const submissions = new Hono<AppEnv>()
   .post("/review/:id{[0-9]+}", async (c) => {
     const user = c.var.user;
     if (!user?.admin) return c.json({ error: "Reviewers only." }, 403);
-    const body = (await c.req.json().catch(() => ({}))) as { status?: unknown; message?: unknown };
+    const body = await readJson(c);
     const message = typeof body.message === "string" ? body.message.trim().slice(0, 1000) : "";
     if (body.status !== "approved" && body.status !== "rejected") return c.json({ error: "Choose approve or reject." }, 400);
     if (body.status === "rejected" && !message) return c.json({ error: "Say what needs to change." }, 400);

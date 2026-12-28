@@ -1,15 +1,16 @@
 import { Hono, type Context } from "hono";
 import { isStep, MAX_DESCRIPTION, MIN_DESCRIPTION, type Job, type ModelRequest } from "../shared/request.ts";
 import { adminIds } from "./auth.ts";
+import { readJson } from "./body.ts";
 import type { AppEnv } from "./env.ts";
 import { readUpload, storeSubmission } from "./submissions.ts";
 
 const COLUMNS = `r.id, u.name AS "by", r.description, r.status, r.step, r.message, r.brief, r.cost_usd AS costUsd,
   r.submission_id AS submissionId, r.created_at AS createdAt FROM requests r JOIN users u ON u.id = r.user_id`;
 const LOST_AFTER = 10 * 60_000;
+const MAX_OPEN = 3;
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const json = async (c: Context<AppEnv>) => (await c.req.json().catch(() => ({}))) as Record<string, unknown>;
 
 /** A runner that stopped must not leave its request "running" for ever. It is not retried by itself, because each try costs money. */
 const markLost = (c: Context<AppEnv>) =>
@@ -21,18 +22,17 @@ export const requests = new Hono<AppEnv>()
     const user = c.var.user;
     if (!user) return c.json({ error: "Sign in first." }, 401);
     if (!(await c.env.WRITE_LIMIT.limit({ key: user.id })).success) return c.json({ error: "Too many requests. Wait a minute." }, 429);
-    const { description } = await json(c);
+    const { description } = await readJson(c);
     const wish = typeof description === "string" ? description.trim() : "";
     if (wish.length < MIN_DESCRIPTION || wish.length > MAX_DESCRIPTION) {
       return c.json({ error: `Describe the model in ${MIN_DESCRIPTION} to ${MAX_DESCRIPTION} characters.` }, 400);
     }
-    const open = await c.env.DB.prepare("SELECT COUNT(*) AS n FROM requests WHERE user_id = ? AND status IN ('waiting', 'approved', 'running')")
-      .bind(user.id).first<number>("n");
-    if ((open ?? 0) >= 3) return c.json({ error: "You already have 3 open requests." }, 409);
+    // Counting and adding in one statement, so requests sent at the same time cannot pass the limit.
     // The owner's own request needs no second click.
-    const row = await c.env.DB.prepare("INSERT INTO requests (user_id, description, status) VALUES (?, ?, ?) RETURNING id")
-      .bind(user.id, wish, user.admin ? "approved" : "waiting").first<{ id: number }>();
-    return c.json({ id: row!.id }, 201);
+    const row = await c.env.DB.prepare(`INSERT INTO requests (user_id, description, status) SELECT ?1, ?2, ?3
+      WHERE (SELECT COUNT(*) FROM requests WHERE user_id = ?1 AND status IN ('waiting', 'approved', 'running')) < ?4 RETURNING id`)
+      .bind(user.id, wish, user.admin ? "approved" : "waiting", MAX_OPEN).first<{ id: number }>();
+    return row ? c.json({ id: row.id }, 201) : c.json({ error: `You already have ${MAX_OPEN} open requests.` }, 409);
   })
 
   .get("/requests/mine", async (c) => {
@@ -51,7 +51,7 @@ export const requests = new Hono<AppEnv>()
 
   .post("/requests/:id{[0-9]+}", async (c) => {
     if (!c.var.user?.admin) return c.json({ error: "Reviewers only." }, 403);
-    const body = await json(c);
+    const body = await readJson(c);
     const message = text(body.message, 500);
     if (body.status !== "approved" && body.status !== "rejected") return c.json({ error: "Choose approve or reject." }, 400);
     if (body.status === "rejected" && !message) return c.json({ error: "Say why." }, 400);
@@ -78,7 +78,7 @@ export const runner = new Hono<AppEnv>()
   .post("/claim", async (c) => {
     await markLost(c);
     // Without an API key, the runner uses the owner's own Claude plan. That plan may not serve other people.
-    const { visitors } = await json(c);
+    const { visitors } = await readJson(c);
     const admins = adminIds(c);
     const mine = visitors === true ? "" : `AND user_id IN (${admins.map(() => "?").join(",") || "NULL"})`;
     const row = await c.env.DB.prepare(`UPDATE requests SET status = 'running', step = 'brief', message = '', attempt = attempt + 1, seen_at = ?
@@ -89,7 +89,7 @@ export const runner = new Hono<AppEnv>()
   })
 
   .post("/:id{[0-9]+}/:attempt{[0-9]+}/progress", async (c) => {
-    const body = await json(c);
+    const body = await readJson(c);
     const { meta } = await c.env.DB.prepare(`UPDATE requests SET seen_at = ?, step = COALESCE(?, step), brief = COALESCE(?, brief)
       WHERE id = ? AND attempt = ? AND status = 'running'`)
       .bind(Date.now(), isStep(body.step) ? body.step : null, text(body.brief, 8000) || null, Number(c.req.param("id")), Number(c.req.param("attempt"))).run();
@@ -97,7 +97,7 @@ export const runner = new Hono<AppEnv>()
   })
 
   .post("/:id{[0-9]+}/:attempt{[0-9]+}/failed", async (c) => {
-    const body = await json(c);
+    const body = await readJson(c);
     const cost = typeof body.costUsd === "number" && body.costUsd >= 0 ? body.costUsd : 0;
     const { meta } = await c.env.DB.prepare(`UPDATE requests SET status = 'failed', step = '', message = ?, cost_usd = COALESCE(cost_usd, 0) + ?
       WHERE id = ? AND attempt = ? AND status = 'running'`)

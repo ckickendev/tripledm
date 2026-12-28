@@ -1,6 +1,8 @@
+# The first policy is a copy of MODEL_POLICY in shared/policy.ts.
 /models/*
-  Content-Security-Policy: sandbox allow-scripts; frame-ancestors 'self'
-  X-Content-Type-Options: nosniff
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; form-action 'none'; base-uri 'none'; frame-ancestors 'self'
+# frame-src stops a model from opening another website inside the viewer.
 /*
+  Content-Security-Policy: frame-src 'self'
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff

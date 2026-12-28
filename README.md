@@ -53,5 +53,5 @@ Never set `DEV_LOGIN` online. The API also ignores it on any address that is not
 
 ## Licence
 
-The code is under the [MIT License](LICENSE). Each model has its own licence, named in its `model.json` or on its page. Third-party notices are in `public/licenses/`.
+The code is under the [MIT License](LICENSE). Each model has its own licence, named in its `model.json` or on its page. Third-party notices are in `public/licenses/` and `src/licenses/`.
 "# tripledm" 

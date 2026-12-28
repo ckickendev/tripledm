@@ -1,5 +1,6 @@
 import { Hono, type Context } from "hono";
 import repoModels from "virtual:repo-models";
+import { readJson } from "./body.ts";
 import type { AppEnv } from "./env.ts";
 
 async function modelExists(c: Context<AppEnv>, slug: string) {
@@ -18,7 +19,7 @@ export const guesses = new Hono<AppEnv>()
     const key = c.req.header("cf-connecting-ip") ?? "local";
     if (!(await c.env.GUESS_LIMIT.limit({ key })).success) return c.json({ error: "Too many requests." }, 429);
     const slug = c.req.param("slug");
-    const { guess } = (await c.req.json().catch(() => ({}))) as { guess?: unknown };
+    const { guess } = await readJson(c);
     if (guess !== "yes" && guess !== "no") return c.json({ error: "Guess yes or no." }, 400);
     if (!(await modelExists(c, slug))) return c.json({ error: "Not found" }, 404);
     await c.env.DB.prepare(`INSERT INTO guesses (slug, ${guess}) VALUES (?, 1) ON CONFLICT (slug) DO UPDATE SET ${guess} = ${guess} + 1`).bind(slug).run();

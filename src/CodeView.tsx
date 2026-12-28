@@ -7,7 +7,10 @@ export function CodeView({ src }: { src: string }) {
     const response = await fetch(src).catch(() => null);
     setCode(response?.ok ? await response.text() : "The code could not load.");
   };
-  return code
-    ? <pre className="code" tabIndex={0}>{code}</pre>
-    : <button type="button" className="button second" onClick={load}>Read the code</button>;
+  return (
+    <details onToggle={(e) => { if (e.currentTarget.open && !code) load(); }}>
+      <summary>Read the code</summary>
+      <pre className="code" tabIndex={0}>{code || "Loading…"}</pre>
+    </details>
+  );
 }

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm run check:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:api:*)",
+      "PowerShell(npm run check:*)",
+      "PowerShell(npm run typecheck:*)",
+      "PowerShell(npm test:*)",
+      "PowerShell(npm run test:api:*)"
+    ],
+    "ask": [
+      "Bash(npm run deploy:*)",
+      "Bash(npm run db:remote:*)",
+      "Bash(npm run runner:*)",
+      "Bash(npx wrangler deploy:*)",
+      "Bash(npx wrangler secret:*)",
+      "Bash(npx wrangler d1:*)",
+      "PowerShell(npm run deploy:*)",
+      "PowerShell(npm run db:remote:*)",
+      "PowerShell(npm run runner:*)",
+      "PowerShell(npx wrangler deploy:*)",
+      "PowerShell(npx wrangler secret:*)",
+      "PowerShell(npx wrangler d1:*)"
+    ],
+    "deny": [
+      "Read(./.dev.vars)",
+      "Read(./runner/.env)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verify.mjs\"",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

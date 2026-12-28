@@ -80,6 +80,31 @@ test("other websites and sandboxed models cannot write", async () => {
   }
 });
 
+test("a body that is not an object is refused, not a crash", async () => {
+  const admin = await signIn("admin");
+  for (const path of ["/guesses/espresso", "/auth/dev", "/requests", "/requests/999999999", "/review/999999999"]) {
+    for (const body of [null, 5, "text", []]) assert.equal((await post(path, body, path === "/requests" ? await signIn(newName()) : admin)).status, 400, `${path} ${JSON.stringify(body)}`);
+  }
+});
+
+test("limits hold when everything is sent at the same time", async () => {
+  const [asker, author, admin] = await Promise.all([signIn(newName()), signIn(newName()), signIn("admin")]);
+  const count = (list: Response[], status: number) => list.filter((r) => r.status === status).length;
+
+  const asked = await Promise.all(Array.from({ length: 8 }, () => post("/requests", { description: "How does a bicycle stay upright?" }, asker)));
+  assert.deepEqual([count(asked, 201), count(asked, 409)], [3, 5]);
+  for (const r of asked.filter((r) => r.ok)) {
+    assert.equal((await post(`/requests/${(await r.json()).id}`, { status: "rejected", message: "test" }, admin)).status, 200);
+  }
+  assert.equal((await post("/requests", { description: "How does a bicycle stay upright?" }, asker)).status, 201, "a closed request frees a place");
+  const [last] = await (await call("/requests/mine", { cookie: asker })).json();
+  await post(`/requests/${last.id}`, { status: "rejected", message: "test" }, admin);
+
+  const sent = await Promise.all(Array.from({ length: 8 }, () => send(author)));
+  assert.deepEqual([count(sent, 201), count(sent, 409)], [5, 3]);
+  for (const r of sent.filter((r) => r.ok)) await call(`/submissions/${(await r.json()).id}`, { method: "DELETE", cookie: author });
+});
+
 test("guesses are counted", async () => {
   const before = await (await call("/guesses/espresso")).json();
   const after = await (await post("/guesses/espresso", { guess: "yes" })).json();

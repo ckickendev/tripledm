@@ -5,3 +5,4 @@ dist/
 *.log
 runner/.env
 runner/jobs/
+.claude/settings.local.json

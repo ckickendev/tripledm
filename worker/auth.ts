@@ -1,5 +1,6 @@
 import { Hono, type Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
+import { readJson } from "./body.ts";
 import type { AppEnv, User } from "./env.ts";
 
 const SESSION_DAYS = 30;
@@ -90,7 +91,7 @@ export const auth = new Hono<AppEnv>()
 
   .post("/auth/dev", async (c) => {
     if (!devLogin(c)) return c.json({ error: "Not found" }, 404);
-    const { name } = (await c.req.json().catch(() => ({}))) as { name?: unknown };
+    const { name } = await readJson(c);
     if (typeof name !== "string" || !/^[a-z0-9-]{1,39}$/i.test(name)) {
       return c.json({ error: "Use letters, numbers and hyphens." }, 400);
     }

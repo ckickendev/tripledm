@@ -1,13 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "./Icon.tsx";
 
 /**
  * Opens a model over the whole screen, so the 3D view cannot trap page scrolling.
  * The sandbox has no allow-same-origin: a model cannot reach our cookies or API.
  */
-export function ModelViewer({ title, src, onClose }: { title: string; src: string; onClose: () => void }) {
+export function ModelViewer({ title, src, hint, onClose }: { title: string; src: string; hint?: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  const [ready, setReady] = useState(false);
+  const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
     const element = dialog.current!;
@@ -26,12 +29,18 @@ export function ModelViewer({ title, src, onClose }: { title: string; src: strin
   return (
     <dialog ref={dialog} aria-label={title} onCancel={(e) => { e.preventDefault(); history.back(); }}>
       <div className="dialogbar">
-        <span>{title}</span>
-        <button type="button" onClick={() => history.back()}>Close</button>
+        <strong>{title}</strong>
+        <button type="button" onClick={() => history.back()}><Icon name="cross" />Close</button>
       </div>
+      {hint && showHint && (
+        <div className="hint">
+          <p><b>Test it.</b> {hint}</p>
+          <button type="button" onClick={() => setShowHint(false)}>Hide</button>
+        </div>
+      )}
       <div className="frame">
-        <p>Loading the model…</p>
-        <iframe title={title} src={src} sandbox="allow-scripts" />
+        {!ready && <p role="status"><span className="spin"><Icon name="cube" /></span>Loading the 3D model</p>}
+        <iframe title={title} src={src} sandbox="allow-scripts" onLoad={() => setReady(true)} />
       </div>
     </dialog>
   );

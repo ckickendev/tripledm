@@ -1,0 +1,377 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "kingston-kvr32",
+      "title": "Kingston Technology 2020 · KVR32N22S8/8 8GB 1Rx8 DDR4-3200 288-Pin DIMM Datasheet",
+      "url": "https://www.kingston.com/datasheets/KVR32N22S8_8.pdf",
+      "location": "Pages 1-2 (Description, Features, Specifications and Module Dimensions)",
+      "sha256": "bbb002b0c6de2ae5cbc7b884069f3d73c196cc6284f7a3e8eb2ea1c6c3173652",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "ghose-2019",
+      "title": "Ghose, Li, Hajinazar, Senol Cali and Mutlu 2019 · Understanding the Interactions of Workloads and DRAM Types (ACM POMACS / arXiv:1902.07609)",
+      "url": "https://arxiv.org/abs/1902.07609",
+      "location": "Sections 1, 2.1, 2.2.1, Table 1 and Appendix A",
+      "sha256": "8e9a2dcb0293c9f048484006319b2a20da6a7e00b77ae91ef8ff2ee368ca8bb5",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    },
+    {
+      "id": "seshadri-2019",
+      "title": "Seshadri and Mutlu 2020 · In-DRAM Bulk Bitwise Execution Engine (arXiv:1905.09822)",
+      "url": "https://arxiv.org/abs/1905.09822",
+      "location": "Sections 2.2.1, 2.2.2, 2.2.4 and 2.3",
+      "sha256": "52b14a5d9371301f82a97d53c8aeffd513c0d95659a529b0a1b689c30762b3e2",
+      "accessed": "2026-12-27",
+      "recheckBy": "2027-12-27"
+    }
+  ],
+  "limits": [
+    "Peak bandwidth (25.6 GB/s at DDR4-3200) is the theoretical bus ceiling. Real programs reach less because of row conflicts, refresh pauses and memory controller overhead.",
+    "The slider steps by 100 MHz from 800 to 1600 MHz. Real JEDEC bins also include fractional steps such as 933, 1067, 1333 and 1467 MHz.",
+    "The exploded silicon die and 1T1C cell are magnified far above real scale and simplified to show structure; a real 8 Gb chip holds billions of cells across subarrays and MATs.",
+    "The SPD EEPROM is drawn in the front center gap so it stays visible without turning the stick around; Kingston's KVR32N22S8/8 drawing mounts it on the back face.",
+    "The animation slows nanosecond electrical pulses down by roughly a billion times so individual clock edges and capacitor cycles can be watched."
+  ],
+  "claims": [
+    {
+      "id": "stick-hardware",
+      "kind": "sourced",
+      "steps": [0, 1],
+      "text": "A standard 8GB DDR4-3200 desktop stick uses eight 1G x 8-bit FBGA DRAM chips, 288 gold edge pins and an on-board SPD EEPROM.",
+      "basis": "Kingston KVR32N22S8/8 module specification, page 1.",
+      "sources": ["kingston-kvr32"],
+      "passages": {
+        "kingston-kvr32": "is a 1G x 64-bit (8GB) DDR4-3200 CL22 SDRAM (Synchronous DRAM), 1Rx8, memory module, based on eight 1G x 8-bit FBGA components. The SPD is programmed to JEDEC standard latency DDR4-3200 timing of 22-22-22 at 1.2V. Each 288-pin DIMM uses gold contact fingers."
+      }
+    },
+    {
+      "id": "pcb-size",
+      "kind": "sourced",
+      "steps": [0, 1],
+      "text": "The DDR4 UDIMM circuit board measures 133.35 mm long and 31.25 mm tall, with an off-center key notch at 72.25 mm from the left edge.",
+      "basis": "Kingston KVR32N22S8/8 mechanical drawing, page 2.",
+      "sources": ["kingston-kvr32"],
+      "passages": {
+        "kingston-kvr32": "Length: 133.35 mm (mounting holes at 1.75 mm and 131.60 mm) Height: 31.25 mm Key notch center: 72.25 mm from left edge"
+      }
+    },
+    {
+      "id": "spd-power",
+      "kind": "sourced",
+      "steps": [1],
+      "text": "DDR4 runs at 1.2 V nominal supply voltage, and its on-board SPD EEPROM stores the 22-cycle CAS latency and timing profile.",
+      "basis": "Kingston KVR32N22S8/8 description and electrical specifications, page 1.",
+      "sources": ["kingston-kvr32"],
+      "passages": {
+        "kingston-kvr32": "The SPD is programmed to JEDEC standard latency DDR4-3200 timing of 22-22-22 at 1.2V."
+      }
+    },
+    {
+      "id": "ddr4-3200",
+      "kind": "sourced",
+      "steps": [0, 2, 3, 4],
+      "text": "Table 1 lists DDR4 with a data rate of 3200 (MT/s), clock frequency of 1600 (MHz), 64-bit channel width and 102.4 (GBps) across 4 channels.",
+      "basis": "Ghose et al. (2019), Table 1: DDR4 Data Rate 3200 MT/s, Clock Frequency 1600 MHz, 64-bit channel, 102.4 GBps over 4 channels (25.6 GB/s per stick).",
+      "sources": ["ghose-2019"],
+      "passages": {
+        "ghose-2019": "Data Rate (MT/s): 3200 Clock Frequency (MHz): 1600 Maximum Bandwidth (GBps): 102.4 Channels/Ranks per Channel: 4/1 Banks per Rank: 16 Channel Width (bits): 64"
+      }
+    },
+    {
+      "id": "eight-chips",
+      "kind": "sourced",
+      "steps": [0, 2],
+      "text": "Eight DRAM chips in a rank operate in lockstep across a 64-bit bus, with each chip supplying 8 bytes per burst for 64 bytes total.",
+      "basis": "Ghose et al. (2019) Sec 1 & 2.1 and Seshadri & Mutlu (2020) Sec 2.3.",
+      "sources": ["ghose-2019", "seshadri-2019"],
+      "passages": {
+        "ghose-2019": "Double Data Rate (e.g., DDR3, DDR4) memories exchange data with the CPU using a 64-bit bus.",
+        "seshadri-2019": "Many commodity DRAM ranks consist of 8 chips with each chip accessing 8 bytes of data in response to each READ or WRITE command. Therefore, in total, each READ or WRITE command accesses 64 bytes of data, the typical cache line size in many processors."
+      }
+    },
+    {
+      "id": "ddr-edges",
+      "kind": "sourced",
+      "steps": [3],
+      "text": "Double Data Rate transfers data on both positive and negative edges of the bus clock, doubling the transfer rate without raising clock frequency.",
+      "basis": "Ghose et al. (2019), Appendix A.",
+      "sources": ["ghose-2019"],
+      "passages": {
+        "ghose-2019": "transmits data on both the positive and negative edges of the bus clock, which doubles the data rate by allowing a data burst (i.e., a piece of data) to be transmitted in only half a clock cycle."
+      }
+    },
+    {
+      "id": "banks-groups",
+      "kind": "sourced",
+      "steps": [4, 5],
+      "text": "Each DDR4 chip organizes 16 internal banks into 4 bank groups of 4 banks each so accesses to different groups can overlap.",
+      "basis": "Kingston KVR32N22S8/8 features and Ghose et al. (2019) Sec 2.2.1 & Appendix A.",
+      "sources": ["kingston-kvr32", "ghose-2019"],
+      "passages": {
+        "kingston-kvr32": "16 internal banks; 4 groups of 4 banks each",
+        "ghose-2019": "DDR4 [79] increases the number of banks per rank, to 16, by introducing bank groups, a new level of hierarchy in the DRAM subsystem."
+      }
+    },
+    {
+      "id": "prefetch-8n",
+      "kind": "sourced",
+      "steps": [4],
+      "text": "Inside a chip, each bank outputs 64 bits at once, which the chip I/O streams out 8 bits per half cycle across 4 clock cycles.",
+      "basis": "Seshadri & Mutlu (2020), Section 2.2.4, page 8.",
+      "sources": ["seshadri-2019"],
+      "passages": {
+        "seshadri-2019": "Any piece of data accessed from a DRAM bank is first buffered at the chip I/O and sent out on the memory bus 8 bits at a time. With the DDR (double data rate) technology, 8 bits are sent out each half cycle. Therefore, it takes 4 cycles to transfer 64 bits of data from a DRAM chip I/O logic on to the memory channel."
+      }
+    },
+    {
+      "id": "cell-1t1c",
+      "kind": "sourced",
+      "steps": [5],
+      "text": "Each DRAM cell connects one storage capacitor through an access transistor on a wordline to a bitline and sense amplifier.",
+      "basis": "Seshadri & Mutlu (2020), Section 2.2.2, page 5.",
+      "sources": ["seshadri-2019"],
+      "passages": {
+        "seshadri-2019": "the capacitor is connected to an access transistor that acts as a switch between the capacitor and the sense amplifier. The transistor is controller by a wire called wordline. The wire that connects the transistor to the top end of the sense amplifier is called bitline."
+      }
+    },
+    {
+      "id": "cell-restore",
+      "kind": "sourced",
+      "steps": [5],
+      "text": "When activated, charge flows from the capacitor onto the bitline; the sense amplifier amplifies the difference and restores the capacitor's charge.",
+      "basis": "Seshadri & Mutlu (2020), Section 2.2.2, page 6.",
+      "sources": ["seshadri-2019"],
+      "passages": {
+        "seshadri-2019": "The sense amplifier detects the difference in voltage levels between its two ends and amplifies the deviation, till it reaches the stable state where the top end is at VDD (state 5). Since the capacitor is still connected to the bitline, the charge on the capacitor is also fully restored."
+      }
+    },
+    {
+      "id": "ddr4-latency",
+      "kind": "sourced",
+      "steps": [5],
+      "text": "Bank-group I/O sharing raises DDR4 access latency by 11-14% compared to DDR3, trading lower latency for more banks and higher bandwidth.",
+      "basis": "Ghose et al. (2019), Section 1 Key Observation 1, page 2: 11 to 14 percent higher access latency than DDR3.",
+      "sources": ["ghose-2019"],
+      "passages": {
+        "ghose-2019": "the access latency of DDR4 is 11-14% higher than that of DDR3."
+      }
+    },
+    {
+      "id": "sim-timing",
+      "kind": "simulated",
+      "steps": [0, 2, 3, 4, 6],
+      "text": "Transfer rate equals bus clock times edges per cycle, core clock equals transfer rate divided by 8, and one 64-bit stick delivers 25.6 GB/s at 3200 MT/s.",
+      "basis": "Computed in model.mjs from busClock, edges, chips and 8n prefetch: 3200 MT/s * 8 bytes = 25600 MB/s = 25.6 GB/s (matching 102.4 / 4)."
+    },
+    {
+      "id": "one-chip-sim",
+      "kind": "simulated",
+      "steps": [2],
+      "text": "A single 8-bit chip at 1600 MHz (3200 MT/s) delivers 8 bytes per burst and 3.2 GB/s, one eighth of the 8-chip stick.",
+      "basis": "3200 MT/s * 1 byte = 3200 MB/s = 3.2 GB/s; 1 chip * 8 bytes = 8 bytes per burst."
+    },
+    {
+      "id": "sdr-sim",
+      "kind": "simulated",
+      "steps": [3],
+      "text": "Using only one edge of a 1600 MHz clock halves throughput to 1600 MT/s and 12.8 GB/s across 8 chips.",
+      "basis": "1600 MHz * 1 edge = 1600 MT/s; 1600 MT/s * 8 bytes = 12800 MB/s = 12.8 GB/s."
+    },
+    {
+      "id": "core-clock-sim",
+      "kind": "derived",
+      "steps": [4, 6],
+      "text": "Because an 8n prefetch burst takes 4 DDR clock cycles, the internal memory core runs at one quarter of the bus clock (400 MHz at DDR4-3200 and 300 MHz at DDR4-2400).",
+      "basis": "coreClock = busClock / 4 = transferRate / 8: 1600 / 4 = 400 MHz for DDR4-3200 and 1200 / 4 = 300 MHz for DDR4-2400."
+    },
+    {
+      "id": "drawing",
+      "kind": "illustrative",
+      "steps": [0, 1, 2, 3, 4, 5, 6],
+      "text": "The colors, exploded cutaway struts, pulse speeds and front placement of the SPD chip are visual choices for clarity.",
+      "basis": "Real nanosecond pulses are slowed down so edges and cycles are visible."
+    },
+    {
+      "id": "target-2400",
+      "kind": "simulated",
+      "steps": [6],
+      "text": "On DDR4 (2 edges, 8 chips), reaching 2400 MT/s and 19.2 GB/s requires a 1200 MHz bus clock and a 300 MHz cell core.",
+      "basis": "1200 MHz * 2 edges = 2400 MT/s; 2400 * 8 bytes / 1000 = 19.2 GB/s; 2400 / 8 = 300 MHz.",
+      "when": "success",
+      "checks": [
+        { "field": "mode", "eq": "ddr4" },
+        { "field": "transferRate", "eq": 2400 },
+        { "field": "bandwidthGBs", "eq": 19.2 }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "title": ["ddr4-3200"],
+      "narration": ["stick-hardware", "pcb-size", "ddr4-3200", "sim-timing"],
+      "callout.0": ["eight-chips"],
+      "callout.1": ["stick-hardware", "pcb-size"]
+    },
+    {
+      "title": ["stick-hardware", "pcb-size"],
+      "narration": ["stick-hardware", "pcb-size", "spd-power"],
+      "callout.0": ["pcb-size"],
+      "callout.1": ["spd-power"]
+    },
+    {
+      "title": ["one-chip-sim"],
+      "narration": ["eight-chips", "one-chip-sim", "ddr4-3200", "sim-timing"],
+      "callout.0": ["eight-chips", "one-chip-sim"]
+    },
+    {
+      "title": ["ddr-edges", "ddr4-3200"],
+      "narration": ["ddr-edges", "sdr-sim", "ddr4-3200", "sim-timing", "drawing"],
+      "callout.0": ["ddr-edges", "drawing"]
+    },
+    {
+      "title": ["banks-groups", "prefetch-8n", "core-clock-sim"],
+      "narration": ["banks-groups", "prefetch-8n", "core-clock-sim", "ddr4-3200"],
+      "callout.0": ["banks-groups"]
+    },
+    {
+      "title": ["cell-1t1c"],
+      "narration": ["cell-1t1c", "cell-restore", "banks-groups", "ddr4-latency"],
+      "callout.0": ["cell-1t1c"]
+    },
+    {
+      "title": ["target-2400"],
+      "narration": ["target-2400", "sim-timing"],
+      "prompt": ["target-2400"],
+      "success": ["target-2400", "core-clock-sim"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "ddr4-3200-full",
+      "claim": "sim-timing",
+      "step": 0,
+      "variant": "ddr4",
+      "params": { "busClock": 1600 },
+      "basis": "1600 MHz * 2 edges = 3200 MT/s; 3200 / 8 = 400 MHz core; 3200 * 8 B = 25.6 GB/s",
+      "checks": [
+        { "field": "transferRate", "eq": 3200 },
+        { "field": "coreClock", "eq": 400 },
+        { "field": "bandwidthGBs", "eq": 25.6 },
+        { "field": "burstCycles", "eq": 4 },
+        { "field": "burstBytes", "eq": 64 }
+      ]
+    },
+    {
+      "id": "one-chip-1600",
+      "claim": "one-chip-sim",
+      "step": 2,
+      "variant": "onechip",
+      "params": { "busClock": 1600 },
+      "basis": "One x8 chip at 3200 MT/s sends 8 B per burst and 3.2 GB/s",
+      "checks": [
+        { "field": "chips", "eq": 1 },
+        { "field": "busBits", "eq": 8 },
+        { "field": "burstBytes", "eq": 8 },
+        { "field": "bandwidthGBs", "eq": 3.2 }
+      ]
+    },
+    {
+      "id": "sdr-1600",
+      "claim": "sdr-sim",
+      "step": 3,
+      "variant": "sdr",
+      "params": { "busClock": 1600 },
+      "basis": "Single clock edge at 1600 MHz gives 1600 MT/s and 12.8 GB/s across 8 chips",
+      "checks": [
+        { "field": "edges", "eq": 1 },
+        { "field": "transferRate", "eq": 1600 },
+        { "field": "bandwidthGBs", "eq": 12.8 }
+      ]
+    },
+    {
+      "id": "core-400",
+      "claim": "core-clock-sim",
+      "step": 4,
+      "variant": "ddr4",
+      "params": { "busClock": 1600 },
+      "basis": "8n prefetch sends 8 beats over 4 DDR cycles, so core = 1600 / 4 = 400 MHz",
+      "checks": [
+        { "field": "coreClock", "eq": 400 },
+        { "field": "burstCycles", "eq": 4 }
+      ]
+    },
+    {
+      "id": "target-pass",
+      "claim": "target-2400",
+      "step": 6,
+      "variant": "ddr4",
+      "params": { "busClock": 1200 },
+      "accepted": true,
+      "basis": "DDR4 at 1200 MHz gives 2400 MT/s, 19.2 GB/s and 300 MHz core",
+      "checks": [
+        { "field": "mode", "eq": "ddr4" },
+        { "field": "transferRate", "eq": 2400 },
+        { "field": "bandwidthGBs", "eq": 19.2 },
+        { "field": "coreClock", "eq": 300 }
+      ]
+    },
+    {
+      "id": "target-low",
+      "claim": "target-2400",
+      "step": 6,
+      "variant": "ddr4",
+      "params": { "busClock": 1100 },
+      "accepted": false,
+      "basis": "1100 MHz gives 2200 MT/s and 17.6 GB/s, below target",
+      "checks": [
+        { "field": "transferRate", "eq": 2200 },
+        { "field": "bandwidthGBs", "eq": 17.6 }
+      ]
+    },
+    {
+      "id": "target-high",
+      "claim": "target-2400",
+      "step": 6,
+      "variant": "ddr4",
+      "params": { "busClock": 1300 },
+      "accepted": false,
+      "basis": "1300 MHz gives 2600 MT/s and 20.8 GB/s, above target",
+      "checks": [
+        { "field": "transferRate", "eq": 2600 },
+        { "field": "bandwidthGBs", "eq": 20.8 }
+      ]
+    },
+    {
+      "id": "target-wrong-sdr",
+      "claim": "target-2400",
+      "step": 6,
+      "variant": "sdr",
+      "params": { "busClock": 1200 },
+      "accepted": false,
+      "basis": "SDR at 1200 MHz gives only 1200 MT/s and 9.6 GB/s",
+      "checks": [
+        { "field": "mode", "eq": "sdr" },
+        { "field": "transferRate", "eq": 1200 },
+        { "field": "bandwidthGBs", "eq": 9.6 }
+      ]
+    },
+    {
+      "id": "target-wrong-onechip",
+      "claim": "target-2400",
+      "step": 6,
+      "variant": "onechip",
+      "params": { "busClock": 1200 },
+      "accepted": false,
+      "basis": "One chip hits 2400 MT/s per pin but only 2.4 GB/s across 8 bits",
+      "checks": [
+        { "field": "mode", "eq": "onechip" },
+        { "field": "transferRate", "eq": 2400 },
+        { "field": "bandwidthGBs", "eq": 2.4 }
+      ]
+    }
+  ]
+}

@@ -1,85 +1,86 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useParams } from "react-router";
 import repoModels from "virtual:repo-models";
 import type { Model } from "../../shared/model.ts";
-import { api, useApi, type Guesses } from "../api.ts";
+import { useApi, type Guesses } from "../api.ts";
+import { readGuess, saveGuess, type Guess } from "../guess.ts";
+import { GuessHero } from "../GuessHero.tsx";
+import { Icon } from "../Icon.tsx";
 import { ModelArticle } from "../ModelArticle.tsx";
+import { ModelCard } from "../ModelCard.tsx";
 import { ModelViewer } from "../ModelViewer.tsx";
 
-type Guess = "yes" | "no";
-const MIN_GUESSES = 20; // a percentage of three people means nothing
-
-function crowdText(g: Guesses | null, correct: Guess) {
-  const total = g ? g.yes + g.no : 0;
-  if (!g || total < MIN_GUESSES) return undefined;
-  const wrong = total - g[correct];
-  return `${Math.round((wrong / total) * 100)}% of ${total} guesses on this site were wrong.`;
+function Share({ title }: { title: string }) {
+  const [text, setText] = useState("Share this question");
+  const share = async () => {
+    try {
+      if (navigator.share) return await navigator.share({ title, url: location.href });
+      await navigator.clipboard.writeText(location.href);
+      setText("Link copied");
+    } catch (e) {
+      // Closing the phone's share menu is not a problem to report.
+      if (!(e instanceof DOMException && e.name === "AbortError")) setText("Copy the address from the bar above");
+    }
+  };
+  return <button type="button" className="button second" onClick={share}><Icon name="link" /><span aria-live="polite">{text}</span></button>;
 }
 
-const readGuess = (key: string): Guess | null => {
-  try {
-    const v = localStorage.getItem(key);
-    return v === "yes" || v === "no" ? v : null;
-  } catch { return null; }
-};
-
 function Play({ model: m }: { model: Model }) {
-  const key = `guess:${m.slug}`;
-  const [guess, setGuess] = useState<Guess | null>(() => readGuess(key));
+  // A guess made on the home page arrives with the link, in case this browser stores nothing.
+  const sent = (useLocation().state as { guess?: Guess } | null)?.guess;
+  const [guess, setGuess] = useState<Guess | null>(() => readGuess(m.slug) ?? sent ?? null);
   const [open, setOpen] = useState(false);
+  const [tested, setTested] = useState(false);
   const [answer, setAnswer] = useState(false);
-  const [crowd, setCrowd] = useState<Guesses | null>(null);
+  const crowd = useApi<Guesses>(answer ? `/guesses/${m.slug}` : null);
+  const next = useRef<HTMLButtonElement>(null);
+  const others = repoModels.filter((x) => x.slug !== m.slug).slice(0, 2);
 
   useEffect(() => {
-    if (answer) {
-      const title = document.getElementById("answer");
-      title?.scrollIntoView();
-      title?.focus({ preventScroll: true });
-    }
+    if (!answer) return;
+    const title = document.getElementById("answer");
+    title?.closest("section")?.scrollIntoView();
+    title?.focus({ preventScroll: true });
   }, [answer]);
 
   const choose = (value: Guess) => {
+    saveGuess(m.slug, value);
     setGuess(value);
-    if (readGuess(key)) return; // only the first guess from this browser counts
-    try { localStorage.setItem(key, value); } catch { /* private mode */ }
-    api<Guesses>(`/guesses/${m.slug}`, { json: { guess: value } }).then(setCrowd, () => {});
+    // The pressed button is gone, so keyboard users continue on the next step.
+    requestAnimationFrame(() => next.current?.focus({ preventScroll: true }));
   };
-  const show = () => {
-    setAnswer(true);
-    if (!crowd) api<Guesses>(`/guesses/${m.slug}`).then(setCrowd, () => {});
-  };
+  const openModel = <button ref={next} type="button" className={tested ? "button second" : "button"} onClick={() => setOpen(true)}><Icon name="cube" />{tested ? "Open the model again" : "Open the 3D model"}</button>;
+  const showAnswer = !answer && <button type="button" className={tested ? "button" : "button second"} onClick={() => setAnswer(true)}>Show the answer</button>;
 
   return (
     <>
       <title>{`${m.title} | TRIPLEDM`}</title>
-      <section className="wrap stage">
-        <div className={m.poster ? "hero" : "hero nopicture"}>
-          <div className="stack">
-            <h1>{m.question}</h1>
-            <div className="guess" role="group" aria-label="Your guess">
-              {(["yes", "no"] as const).map((v) => (
-                <button type="button" key={v} aria-pressed={guess === v} onClick={() => choose(v)}>{v === "yes" ? "Yes" : "No"}</button>
-              ))}
+      <GuessHero model={m} onGuess={choose} lead={<p className="lead"><Link to="/">All questions</Link><span>{m.title}</span></p>}>
+        {guess && (
+          <section className={`next ${guess}`}>
+            <div>
+              <h2>{tested ? "So, were you right?" : `You said ${guess}. Now test it.`}</h2>
+              <p>{m.tryIt}</p>
             </div>
-            {guess && (
-              <>
-                <p aria-live="polite">You said {guess}. Now test it. {m.tryIt}</p>
-                <button type="button" className="button" onClick={() => setOpen(true)}>Open the 3D model</button>
-                <div><button type="button" className="plain" onClick={show}>Show the answer</button></div>
-              </>
-            )}
-          </div>
-          {m.poster && <img src={m.poster} width="1300" height="975" alt={`Picture of the model: ${m.title}`} />}
-        </div>
-      </section>
+            <div className="row">
+              {tested ? <>{showAnswer}{openModel}</> : <>{openModel}{showAnswer}</>}
+              {!answer && <button type="button" className="plain" onClick={() => setGuess(null)}>Change my guess</button>}
+            </div>
+          </section>
+        )}
+      </GuessHero>
       {answer && guess && (
-        <ModelArticle
-          model={m}
-          verdict={guess === m.correct ? `You said ${guess}. You were right.` : `You said ${guess}. Here, the answer is ${m.correct}.`}
-          crowd={crowdText(crowd, m.correct)}
-        />
+        <>
+          <ModelArticle model={m} guess={guess} crowd={crowd.data} />
+          <section className="wrap space">
+            <div className="between"><h2>Try another question</h2><Share title={m.question} /></div>
+            <div className="cards">{others.map((x) => <ModelCard key={x.slug} model={x} />)}
+              <Link className="card make" to="/create"><Icon name="plus" /><h3>Ask your own question</h3><p>Describe it, and AI builds the model.</p></Link>
+            </div>
+          </section>
+        </>
       )}
-      {open && <ModelViewer title={m.title} src={m.file + (m.startHash ? `#${m.startHash}` : "")} onClose={() => setOpen(false)} />}
+      {open && <ModelViewer title={m.title} hint={m.tryIt} src={m.file + (m.startHash ? `#${m.startHash}` : "")} onClose={() => { setOpen(false); setTested(true); }} />}
     </>
   );
 }
@@ -91,10 +92,10 @@ export function ModelPage() {
   const model = own ?? community.data?.find((m) => m.slug === slug);
   if (model) return <Play key={model.slug} model={model} />;
   return (
-    <section className="wrap space stack">
+    <section className="wrap space stack center">
       <h1>{community.error ? "The model could not load" : community.data ? "This model does not exist" : "Loading…"}</h1>
-      {community.error && <p>{community.error}</p>}
-      <Link to="/">See all models</Link>
+      {community.error && <><p>{community.error}</p><button type="button" className="button" onClick={community.reload}>Try again</button></>}
+      <p><Link to="/">See all questions</Link></p>
     </section>
   );
 }

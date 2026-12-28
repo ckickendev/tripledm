@@ -1,0 +1,46 @@
+{
+  "title": "The RAM stick that is slower than its label",
+  "question": "A DDR4-3200 stick moves 3,200 million transfers a second. Does its clock tick at 3,200 MHz?",
+  "correct": "no",
+  "tryIt": "Switch between DDR4 (2 edges, 8 chips), One clock edge (SDR) and One chip only (8-bit). Move the Bus clock slider from 800 to 1600 MHz and compare the cell core, bus clock and pin rate.",
+  "answerTitle": "Its clock ticks at 1,600 MHz, and its memory cells run at 400 MHz",
+  "answer": [
+    "A DDR4-3200 stick sends 3,200 million transfers a second on each data pin, yet its bus clock ticks at 1,600 MHz. Double Data Rate sends data on both the rising and falling edges of every tick, doubling the output without speeding up the clock.",
+    "The stick holds 8 black DRAM chips along a 133.35 mm circuit board with 288 gold pins, an off-center notch at 72.25 mm and a small SPD setup chip. All 8 chips work in lockstep across a 64-bit bus, turning 3,200 MT/s into 25.6 GB/s (64 bytes per burst). With only one chip active, peak speed drops to 3.2 GB/s.",
+    "Inside each chip, 16 banks sit in 4 bank groups of 4 banks each, storing bits as charge in tiny capacitors behind access transistors. Each bank fetches 64 bits at once and streams 8 bits out every half cycle across 4 clock ticks. That 8n prefetch lets the memory core run at just 400 MHz."
+  ],
+  "aiMistakes": [
+    "An early draft tried to dim idle chips and highlight active banks by mutating standard PBR materials directly, which the studio focus pass resets every frame. Switching those states to dedicated unlit overlay meshes fixed both effects.",
+    "The first evidence build failed validation because one sourced claim gave 25.6 GB/s directly instead of the paper's 102.4 GB/s four-channel total, and callout coverage was written as an array instead of indexed fields. Checking each claim against the saved source text fixed both.",
+    "The first visual review caught four defects: a solid gold bezel hid IC 5's label, the silicon die title clipped at its edges, the phone camera zoomed too far out, and close-up steps cut off the edge of the board. Replacing the bezel with a hollow frame, widening the label canvas and retuning both desktop and phone cameras fixed all four."
+  ],
+  "limits": [
+    "Peak bandwidth (25.6 GB/s at DDR4-3200) is the bus ceiling. Real programs reach less because of row conflicts, refresh pauses and controller scheduling.",
+    "Ghose et al. (2019) found that DDR4's bank-group I/O sharing raises single-access latency by 11 to 14 percent over DDR3, so higher peak bandwidth does not make every program faster.",
+    "The Bus clock slider moves in 100 MHz steps from 800 to 1600 MHz. Real JEDEC DDR4 bins also include 933, 1067, 1333 and 1467 MHz.",
+    "The exploded silicon die and capacitor cell are drawn far above real scale and simplified to show structure; a real 8 Gb chip holds billions of cells.",
+    "The SPD EEPROM chip is shown in the front center gap so it stays visible without rotating the stick; Kingston's KVR32N22S8/8 drawing mounts it on the back face.",
+    "Electrical pulses and capacitor cycles are slowed down by roughly a billion times so each clock edge can be followed by eye."
+  ],
+  "sources": [
+    {
+      "title": "KVR32N22S8/8: 8GB 1Rx8 1G x 64-Bit PC4-3200 CL22 288-Pin DIMM",
+      "url": "https://www.kingston.com/datasheets/KVR32N22S8_8.pdf",
+      "note": "Kingston Technology, 2020. Mechanical dimensions (133.35 x 31.25 mm, 72.25 mm notch), 288 gold pins, eight 1G x 8-bit chips, 1.2 V supply, SPD EEPROM, 16 banks in 4 groups and CL22 timing."
+    },
+    {
+      "title": "Understanding the Interactions of Workloads and DRAM Types: A Comprehensive Experimental Study",
+      "url": "https://arxiv.org/abs/1902.07609",
+      "note": "Ghose, Li, Hajinazar, Senol Cali and Mutlu, ACM POMACS / SIGMETRICS 2019. DDR4-3200 clock (1600 MHz), 64-bit bus, double-edge transfers, 16 banks in bank groups and 11 to 14 percent latency trade-off."
+    },
+    {
+      "title": "In-DRAM Bulk Bitwise Execution Engine",
+      "url": "https://arxiv.org/abs/1905.09822",
+      "note": "Seshadri and Mutlu, Advances in Computers 2020. 1T1C capacitor cell, wordline, bitline, sense amplifier charge restoration, 64-bit bank prefetch over 4 DDR cycles and 64-byte rank bursts."
+    }
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests verify the bus clock, double-edge transfer rate, 8n prefetch core clock and 64-bit bandwidth equations against Kingston KVR32N22S8/8, Ghose et al. (2019) and Seshadri and Mutlu (2020), and cross-check bandwidth via two independent formulas. No second AI and no human expert has reviewed it."
+}
