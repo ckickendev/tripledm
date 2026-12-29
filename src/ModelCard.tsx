@@ -12,7 +12,7 @@ export function ModelCard({ model: m }: { model: Model }) {
         : <span className="blank" aria-hidden="true"><Icon name="cube" />{m.title}</span>}
       <div>
         <h3>{m.question}</h3>
-        <p>{m.title}. By {m.author}</p>
+        <p>{m.title}{m.slug.startsWith("c-") && `. By ${m.author}`}</p>
         <span className={`tag ${guess ?? ""}`}>{guess ? `You said ${guess}` : "Make your guess"}<Icon name="arrow" /></span>
       </div>
     </Link>

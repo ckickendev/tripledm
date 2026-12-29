@@ -19,6 +19,7 @@ button,a,summary,label,input,select{touch-action:manipulation}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 h1,h2,legend{font-family:var(--display);font-weight:800;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
 h1{font-size:clamp(38px,5.2vw,76px);line-height:1}
+h1.long{font-size:clamp(31px,4vw,58px);line-height:1.04}
 h2{font-size:clamp(27px,3vw,40px);line-height:1.08}
 h3{font-size:20px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
 .big{font-size:clamp(32px,4.4vw,60px);line-height:1.02}
@@ -42,6 +43,7 @@ code{font:15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .no{background:var(--no);color:var(--ink)}
 .space{padding-block:clamp(48px,7vw,104px)}
 .pagetop{padding-block:clamp(28px,4vw,56px)}
+.pagetop+.space{padding-top:clamp(32px,4vw,56px)}
 .pagetop>*+*{margin-top:18px}
 .pagetop p{color:var(--soft)}
 .stack>*+*{margin-top:18px}
@@ -59,8 +61,8 @@ nav[aria-label=Main]{display:flex;justify-content:space-between;align-items:cent
 header a{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600}
 header nav div{display:flex;gap:clamp(14px,3vw,32px)}
 header .name{font:800 20px var(--display);letter-spacing:-.01em}
-header nav div a{box-shadow:inset 0 0 0 var(--ink);transition:box-shadow var(--fast)}
-header nav div a:hover,header nav div a[aria-current]{box-shadow:inset 0 -3px 0 var(--ink)}
+header nav div a{border-block:3px solid transparent;transition:border-color var(--fast)}
+header nav div a:hover,header nav div a[aria-current]{border-bottom-color:var(--ink)}
 footer{background:var(--ink);color:#d9d8d5;padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
 footer p{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;max-width:none}
 footer a,footer button{min-height:44px;display:inline-flex;align-items:center}
@@ -123,6 +125,7 @@ footer button{appearance:none;border:0;background:none;color:inherit;font:inheri
 .card.make .icon{width:40px;height:40px;margin-bottom:auto}
 .card.make p{margin-bottom:0}
 .card.make:hover{border-color:var(--ink);background:var(--stage)}
+.showall{margin-top:32px;max-width:none;text-align:center}
 .card.loading{min-height:240px;animation:pulse 1.4s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.55}}
 .caught{list-style:none;padding:0}
@@ -294,6 +297,19 @@ dialog[open]{display:flex;flex-direction:column;animation:rise 240ms var(--ease)
  .steps li{border-top:0;border-left:5px solid var(--line);padding:6px 0 6px 12px}
 }
 @media(max-width:560px){
+ .between input[type=search],.showall .button{width:100%}
+ .hero.bare h1.long{font-size:36px}
+ /* A picture beside the question: three or four cards fit on one screen, not one and a half */
+ .cards{gap:12px;margin-top:24px}
+ .card:not(.make,.loading){flex-direction:row}
+ .card:not(.make,.loading)>img,.card .blank{width:132px;height:auto;aspect-ratio:auto;object-fit:contain;flex:none}
+ .card .blank{font-size:0;padding:16px;justify-content:center;align-items:center}
+ .card:not(.make)>div{padding:14px 16px 14px 12px}
+ .card h3{font-size:18px;line-height:1.2}
+ .card p{margin:4px 0 10px;line-height:1.4}
+ .card.make,.card.loading{min-height:150px}
+ .card.make{padding:18px}
+ .card.make .icon{width:32px;height:32px;margin-bottom:12px}
  .next .button,.askbar .button{width:100%}
  .askbar div{display:grid;gap:12px}
  .askbar input,.askbar .button{border-radius:6px;border:2px solid var(--ink)}

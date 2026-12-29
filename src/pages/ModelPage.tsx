@@ -34,7 +34,13 @@ function Play({ model: m }: { model: Model }) {
   const [answer, setAnswer] = useState(false);
   const crowd = useApi<Guesses>(answer ? `/guesses/${m.slug}` : null);
   const next = useRef<HTMLButtonElement>(null);
-  const others = repoModels.filter((x) => x.slug !== m.slug).slice(0, 2);
+  const band = useRef<HTMLElement>(null);
+  // The questions after this one, and first those without a guess.
+  const [others] = useState(() => {
+    const at = repoModels.findIndex((x) => x.slug === m.slug);
+    const rest = [...repoModels.slice(at + 1), ...repoModels.slice(0, Math.max(at, 0))];
+    return [...rest.filter((x) => !readGuess(x.slug)), ...rest.filter((x) => readGuess(x.slug))].slice(0, 2);
+  });
 
   useEffect(() => {
     if (!answer) return;
@@ -43,11 +49,17 @@ function Play({ model: m }: { model: Model }) {
     title?.focus({ preventScroll: true });
   }, [answer]);
 
+  // On a phone the next step is taller than the two buttons, so its own buttons would be off the screen.
+  const showBand = () => requestAnimationFrame(() => band.current?.scrollIntoView({ block: "nearest" }));
+  // Not for a guess from an earlier visit: that page opens at the question.
+  useEffect(() => { if (sent || tested) showBand(); }, [tested]);
+
   const choose = (value: Guess) => {
     saveGuess(m.slug, value);
     setGuess(value);
     // The pressed button is gone, so keyboard users continue on the next step.
     requestAnimationFrame(() => next.current?.focus({ preventScroll: true }));
+    showBand();
   };
   const openModel = <button ref={next} type="button" className={tested ? "button second" : "button"} onClick={() => setOpen(true)}><Icon name="cube" />{tested ? "Open the model again" : "Open the 3D model"}</button>;
   const showAnswer = !answer && <button type="button" className={tested ? "button" : "button second"} onClick={() => setAnswer(true)}>Show the answer</button>;
@@ -57,10 +69,10 @@ function Play({ model: m }: { model: Model }) {
       <title>{`${m.title} | TRIPLEDM`}</title>
       <GuessHero model={m} onGuess={choose} lead={<p className="lead"><Link to="/">All questions</Link><span>{m.title}</span></p>}>
         {guess && (
-          <section className={`next ${guess}`}>
+          <section ref={band} className={`next ${guess}`}>
             <div>
               <h2>{tested ? "So, were you right?" : `You said ${guess}. Now test it.`}</h2>
-              <p>{m.tryIt}</p>
+              {!tested && <p>{m.tryIt}</p>}
             </div>
             <div className="row">
               {tested ? <>{showAnswer}{openModel}</> : <>{openModel}{showAnswer}</>}

@@ -44,21 +44,24 @@ const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 /** Everything below the guess: the answer, the AI's mistakes, the limits and the sources. Reviewers see it without a guess. */
 export function ModelArticle({ model: m, guess, crowd }: { model: Model; guess?: Guess; crowd?: Guesses | null }) {
   const right = guess === m.correct;
+  const title = (
+    <>
+      {guess && (
+        <p className="verdict"><span className={right ? "mark right" : "mark"}><Icon name={right ? "check" : "cross"} /></span>
+          {right ? `You said ${guess}. You were right.` : `You said ${guess}. Here, the answer is ${m.correct}.`}</p>
+      )}
+      <h2 className="big" id={guess && "answer"} tabIndex={-1}>{m.answerTitle}</h2>
+    </>
+  );
+  const text = <div className="stack prose"><Texts items={m.answer} /></div>;
+  const others = crowd && <Crowd guesses={crowd} correct={m.correct} />;
   return (
     <article>
       <section className="wrap dark space">
-        {guess && (
-          <p className="verdict"><span className={right ? "mark right" : "mark"}><Icon name={right ? "check" : "cross"} /></span>
-            {right ? `You said ${guess}. You were right.` : `You said ${guess}. Here, the answer is ${m.correct}.`}</p>
-        )}
-        <h2 className="big" id={guess && "answer"} tabIndex={-1}>{m.answerTitle}</h2>
-        <div className={m.chart || crowd ? "two" : undefined}>
-          <div className="stack prose"><Texts items={m.answer} /></div>
-          <div className="stack wide">
-            {m.chart && <Chart chart={m.chart} />}
-            {crowd && <Crowd guesses={crowd} correct={m.correct} />}
-          </div>
-        </div>
+        {m.chart
+          ? <>{title}<div className="two">{text}<div><Chart chart={m.chart} />{others}</div></div></>
+          // Without a chart, the title takes its column, so half of the band is not empty.
+          : <div className="two"><div>{title}</div><div>{text}{others}</div></div>}
       </section>
       <section className="wrap space">
         <h2>What the AI got wrong</h2>
