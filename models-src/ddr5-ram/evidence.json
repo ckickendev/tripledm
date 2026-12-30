@@ -1,0 +1,694 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "kingston-cudimm",
+      "title": "Kingston 2024 · KVR64A52BS8-16, 16GB DDR5-6400 CUDIMM",
+      "url": "https://kingston.com/datasheets/KVR64A52BS8-16.pdf",
+      "location": "Pages 1 and 2, with the drawing",
+      "sha256": "6192beac8a428f308c1a60a4e66cdebc9a8b10e28867aae6ca49b27b11886495",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "kingston-ddr5",
+      "title": "Kingston 2022 · DDR5 Memory Standard",
+      "url": "https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf",
+      "location": "Dual 32-bit subchannels, On-die ECC and the table",
+      "sha256": "68b833a738b1dcf5f303b8aee943a73853d792fe28dd19a480d75b119e89a997",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "micron-client",
+      "title": "Micron 2021 · DDR5: Client Module Features, white paper",
+      "url": "https://www.simms.co.uk/Uploads/Resources/27/357d2ced-2662-46ad-9d63-22f3ae58a98f.pdf",
+      "location": "Module Layout and Data Access, page 1",
+      "sha256": "ab7b17d1b69c870a3d449c473ec57e42d2a40a9fe8eeddc60af297ec59d02ecd",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "gigabyte-2026",
+      "title": "Ke 2026 · Single 32-bit Sub-Channel DDR5 DIMMs, arXiv 2605.08725",
+      "url": "https://arxiv.org/abs/2605.08725",
+      "location": "Sections III and IV, Table I",
+      "sha256": "7ba8b1ffa7db1354d1eefbee986c11f0877c4497d3e498d6983eee1bd66cbc79",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "hudimm-2026",
+      "title": "TechPowerUp 2026 · ASRock Develops HUDIMM Memory Standard",
+      "url": "https://www.techpowerup.com/348323/asrock-develops-hudimm-memory-standard-ddr5-with-just-one-sub-channel",
+      "location": "The article",
+      "sha256": "ec6eace19e8740268635639e97b43b44ab0fdcae615b9958c730bc22177bfc65",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "micron-9200",
+      "title": "TechPowerUp 2026 · Micron Begins Sampling of 256 GB DDR5 9200 MT/s RDIMM",
+      "url": "https://www.techpowerup.com/348966/micron-begins-sampling-of-256-gb-ddr5-9200-mt-s-rdimm-server-modules",
+      "location": "First paragraph of the press release",
+      "sha256": "95b18ee2320695f1c42c86bd10df05efed84b0a2c52d81bf077e9255715ece05",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    },
+    {
+      "id": "corsair-ckd",
+      "title": "Corsair · Understanding CORSAIR CUDIMMs: A Technical Deep Dive",
+      "url": "https://www.corsair.com/ch/en/explorer/diy-builder/memory/understanding-corsair-cudimms-a-technical-deep-dive/",
+      "location": "The Role of CKD",
+      "sha256": "8870ff393b402d36b369d433cfb1d181897508e9e533bb423737c599590d8795",
+      "accessed": "2026-12-30",
+      "recheckBy": "2027-12-30"
+    }
+  ],
+  "limits": [
+    "Only the time on the data wires is counted. Before the first byte, a read on this stick also waits for 52 clock ticks, about 16 ns.",
+    "The eight reads are all different, and each half can start the next read at once. Real programs also wait for closed rows, refresh and other traffic.",
+    "The version without a split is a what-if. No real DDR5 stick works like this.",
+    "The speed slider goes to 9,200 MT/s, the speed that Micron announced for server sticks in 2026. This Kingston stick is made for 6,400 MT/s."
+  ],
+  "claims": [
+    {
+      "id": "stick",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2,
+        3
+      ],
+      "text": "This is a 16 GB DDR5-6400 stick with eight memory chips and one clock driver.",
+      "basis": "Each chip is 8 bits wide.",
+      "passages": {
+        "kingston-cudimm": "KVR64A52BS8-16\n16GB 1Rx8 2G x 64-Bit\nPC5-6400 CL52 288-Pin CUDIMM"
+      },
+      "sources": [
+        "kingston-cudimm"
+      ]
+    },
+    {
+      "id": "sixtyfour",
+      "kind": "sourced",
+      "steps": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "text": "A PC reads 64 bytes at a time. This piece is called a cache line.",
+      "basis": "The same size is used by Intel and AMD PCs.",
+      "passages": {
+        "gigabyte-2026": "universally employ a 64-byte cache line"
+      },
+      "sources": [
+        "gigabyte-2026"
+      ]
+    },
+    {
+      "id": "question",
+      "kind": "derived",
+      "steps": [
+        0
+      ],
+      "text": "The question is how many of the eight chips answer one read of 64 bytes.",
+      "basis": "The next steps show the answer."
+    },
+    {
+      "id": "clock",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "The clock driver cleans the clock signal for the memory chips.",
+      "basis": "It corrects the timing and the strength of the signal.",
+      "passages": {
+        "corsair-ckd": "It reconditions both the timing and voltage amplitude of these signals"
+      },
+      "sources": [
+        "corsair-ckd"
+      ]
+    },
+    {
+      "id": "power",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "A power chip on the stick makes the voltages. The memory chips use 1.1 V.",
+      "basis": "On older sticks the motherboard did this.",
+      "passages": {
+        "micron-client": "DDR5 modules introduce local voltage regulation",
+        "kingston-cudimm": "Power Supply: VDD = 1.1V Typical"
+      },
+      "sources": [
+        "micron-client",
+        "kingston-cudimm"
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "A small hub chip holds the setup data of the stick.",
+      "basis": "This is the SPD hub.",
+      "passages": {
+        "micron-client": "The SPD hub also contains the programmable read-only memory (PROM)"
+      },
+      "sources": [
+        "micron-client"
+      ]
+    },
+    {
+      "id": "banks",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "Each of these memory chips has 32 banks, in 8 groups.",
+      "basis": "Kingston gives this for 16 Gb chips like these.",
+      "passages": {
+        "kingston-ddr5": "32 Banks (8 Bank Groups)"
+      },
+      "sources": [
+        "kingston-ddr5"
+      ]
+    },
+    {
+      "id": "ecc",
+      "kind": "sourced",
+      "steps": [
+        1
+      ],
+      "text": "The chip corrects bit errors inside itself. It stores 8 extra bits for every 128 bits.",
+      "basis": "It cannot correct errors on the way to the processor.",
+      "passages": {
+        "kingston-ddr5": "128b+8b SEC error check and scrub"
+      },
+      "sources": [
+        "kingston-ddr5"
+      ]
+    },
+    {
+      "id": "halves",
+      "kind": "sourced",
+      "steps": [
+        2,
+        3,
+        6
+      ],
+      "text": "The stick has two halves that work on their own, with 32 data wires each.",
+      "basis": "The halves are called subchannels.",
+      "passages": {
+        "kingston-ddr5": "DDR5 splits the memory module into two independent 32-bit"
+      },
+      "sources": [
+        "kingston-ddr5"
+      ]
+    },
+    {
+      "id": "four",
+      "kind": "derived",
+      "steps": [
+        2,
+        3
+      ],
+      "text": "Four chips answer one read. Each of them sends 16 bytes.",
+      "basis": "32 wires / 8 wires for each chip = 4 chips. 16 bits on 8 wires = 16 bytes. 4 x 16 = 64 bytes."
+    },
+    {
+      "id": "burst",
+      "kind": "sourced",
+      "steps": [
+        2,
+        4
+      ],
+      "text": "With 16 bits in a row on 32 wires, one half gives 64 bytes. Both halves together give 128 bytes.",
+      "basis": "32 x 16 / 8 = 64",
+      "passages": {
+        "micron-client": "each subchannel allows for 32 data I/Os with a BL of 16, resulting in 64-byte payloads. A READ operation from the combined subchannels results in an output of 128 bytes."
+      },
+      "sources": [
+        "micron-client"
+      ]
+    },
+    {
+      "id": "time",
+      "kind": "derived",
+      "steps": [
+        2,
+        3,
+        4
+      ],
+      "text": "Eight reads take 10 ns when both halves share them, and 20 ns when one half does all of them.",
+      "basis": "16 bits at 6,400 million a second take 2.5 ns. Four turns are 10 ns, eight turns are 20 ns. The first wait of about 16 ns is not counted."
+    },
+    {
+      "id": "wide",
+      "kind": "derived",
+      "steps": [
+        4
+      ],
+      "text": "Without the split, one read would use all 64 wires and bring 128 bytes. The PC asked for 64, so half of the time is lost.",
+      "basis": "64 x 16 / 8 = 128 bytes. No real DDR5 stick works like this."
+    },
+    {
+      "id": "half",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "In 2026 ASRock developed sticks with only one half to lower the price, and Team Group made them.",
+      "basis": "They are called HUDIMM.",
+      "passages": {
+        "hudimm-2026": "Saturday, April 18th 2026\nASRock Develops HUDIMM Memory Standard: DDR5 with Just One Sub-channel"
+      },
+      "sources": [
+        "hudimm-2026"
+      ]
+    },
+    {
+      "id": "halfspeed",
+      "kind": "sourced",
+      "steps": [
+        5
+      ],
+      "text": "With one half, a read still brings 64 bytes, but the top speed is half as high.",
+      "basis": "25.6 instead of 51.2 GB/s at 6,400 MT/s.",
+      "passages": {
+        "hudimm-2026": "Such a DIMM would only offer half its bandwidth",
+        "gigabyte-2026": "transfers exactly one 64-byte x86 cache line per burst"
+      },
+      "sources": [
+        "hudimm-2026",
+        "gigabyte-2026"
+      ]
+    },
+    {
+      "id": "fast",
+      "kind": "sourced",
+      "steps": [
+        6
+      ],
+      "text": "The fastest setting is 9,200 million transfers a second. Micron announced server sticks with this speed in 2026.",
+      "basis": "The slider goes from 4,800 to 9,200.",
+      "passages": {
+        "micron-9200": "Tuesday, May 12th 2026\nMicron Begins Sampling of 256 GB DDR5 9200 MT/s RDIMM Server Modules"
+      },
+      "sources": [
+        "micron-9200"
+      ]
+    },
+    {
+      "id": "start",
+      "kind": "derived",
+      "steps": [
+        6
+      ],
+      "text": "At the start, seven reads wait for half A and one for half B.",
+      "basis": "The challenge starts with this setting."
+    },
+    {
+      "id": "goal",
+      "kind": "derived",
+      "steps": [
+        6
+      ],
+      "text": "Eight reads can finish in 8 ns or less.",
+      "basis": "Each half needs four reads. 4 x 16 / 8,000 million a second = 8 ns."
+    },
+    {
+      "id": "solved",
+      "kind": "derived",
+      "steps": [
+        6
+      ],
+      "text": "Both halves get four reads, and each wire makes at least 8,000 million transfers a second.",
+      "basis": "With five reads on one side, even the fastest setting of 9,200 needs 8.7 ns.",
+      "when": "success",
+      "checks": [
+        {
+          "field": "mode",
+          "eq": "ddr5"
+        },
+        {
+          "field": "sideA",
+          "eq": 4
+        },
+        {
+          "field": "rate",
+          "min": 8000
+        },
+        {
+          "field": "timeNs",
+          "max": 8
+        }
+      ]
+    },
+    {
+      "id": "drawing",
+      "kind": "derived",
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "text": "The stick and its parts have the shape of the drawing. The motion is about 650 million times slower than real life.",
+      "basis": "1 ns is shown as 0.65 seconds. The two close looks are not to scale."
+    }
+  ],
+  "coverage": [
+    {
+      "title": [
+        "question"
+      ],
+      "narration": [
+        "stick",
+        "sixtyfour",
+        "question"
+      ]
+    },
+    {
+      "title": [
+        "clock",
+        "ecc"
+      ],
+      "narration": [
+        "clock",
+        "power",
+        "banks",
+        "ecc",
+        "setup"
+      ]
+    },
+    {
+      "title": [
+        "four"
+      ],
+      "narration": [
+        "halves",
+        "four",
+        "burst",
+        "time"
+      ]
+    },
+    {
+      "title": [
+        "time"
+      ],
+      "narration": [
+        "halves",
+        "time",
+        "stick"
+      ]
+    },
+    {
+      "title": [
+        "wide"
+      ],
+      "narration": [
+        "burst",
+        "wide",
+        "sixtyfour"
+      ]
+    },
+    {
+      "title": [
+        "half"
+      ],
+      "narration": [
+        "half",
+        "halfspeed",
+        "sixtyfour"
+      ]
+    },
+    {
+      "title": [
+        "goal"
+      ],
+      "narration": [
+        "start",
+        "goal",
+        "fast"
+      ],
+      "prompt": [
+        "goal"
+      ],
+      "success": [
+        "solved"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "one-half",
+      "claim": "four",
+      "step": 2,
+      "variant": "ddr5",
+      "params": {
+        "rate": 6400,
+        "sideA": 8
+      },
+      "basis": "32 / 8 = 4 chips, 8 turns of 2.5 ns",
+      "checks": [
+        {
+          "field": "chips",
+          "eq": 4
+        },
+        {
+          "field": "perChip",
+          "eq": 16
+        },
+        {
+          "field": "timeNs",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "both-halves",
+      "claim": "time",
+      "step": 3,
+      "variant": "ddr5",
+      "params": {
+        "rate": 6400,
+        "sideA": 4
+      },
+      "basis": "4 turns of 2.5 ns, 512 bytes in 10 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 10
+        },
+        {
+          "field": "speed",
+          "eq": 51.2
+        }
+      ]
+    },
+    {
+      "id": "no-split",
+      "claim": "wide",
+      "step": 4,
+      "variant": "wide",
+      "params": {
+        "rate": 6400,
+        "sideA": 4
+      },
+      "basis": "64 x 16 / 8 = 128 bytes",
+      "checks": [
+        {
+          "field": "bytesSent",
+          "eq": 128
+        },
+        {
+          "field": "wasted",
+          "eq": 64
+        },
+        {
+          "field": "timeNs",
+          "eq": 20
+        }
+      ]
+    },
+    {
+      "id": "half-stick",
+      "claim": "halfspeed",
+      "step": 5,
+      "variant": "half",
+      "params": {
+        "rate": 6400,
+        "sideA": 4
+      },
+      "basis": "half of 51.2 GB/s",
+      "checks": [
+        {
+          "field": "peak",
+          "eq": 25.6
+        },
+        {
+          "field": "bytesSent",
+          "eq": 64
+        }
+      ]
+    },
+    {
+      "id": "solved-exact",
+      "claim": "solved",
+      "step": 6,
+      "variant": "ddr5",
+      "params": {
+        "rate": 8000,
+        "sideA": 4
+      },
+      "basis": "4 x 16 / 8 = 8 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 8
+        },
+        {
+          "field": "mode",
+          "eq": "ddr5"
+        },
+        {
+          "field": "sideA",
+          "eq": 4
+        },
+        {
+          "field": "rate",
+          "eq": 8000
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "solved-fast",
+      "claim": "solved",
+      "step": 6,
+      "variant": "ddr5",
+      "params": {
+        "rate": 9200,
+        "sideA": 4
+      },
+      "basis": "64 / 9.2 = 6.96 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 6.96
+        },
+        {
+          "field": "mode",
+          "eq": "ddr5"
+        },
+        {
+          "field": "sideA",
+          "eq": 4
+        },
+        {
+          "field": "rate",
+          "eq": 9200
+        }
+      ],
+      "accepted": true
+    },
+    {
+      "id": "too-slow",
+      "claim": "solved",
+      "step": 6,
+      "variant": "ddr5",
+      "params": {
+        "rate": 7600,
+        "sideA": 4
+      },
+      "basis": "64 / 7.6 = 8.42 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 8.42
+        },
+        {
+          "field": "mode",
+          "eq": "ddr5"
+        },
+        {
+          "field": "sideA",
+          "eq": 4
+        },
+        {
+          "field": "rate",
+          "eq": 7600
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "not-shared",
+      "claim": "solved",
+      "step": 6,
+      "variant": "ddr5",
+      "params": {
+        "rate": 9200,
+        "sideA": 5
+      },
+      "basis": "80 / 9.2 = 8.7 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 8.7
+        },
+        {
+          "field": "mode",
+          "eq": "ddr5"
+        },
+        {
+          "field": "sideA",
+          "eq": 5
+        },
+        {
+          "field": "rate",
+          "eq": 9200
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "id": "wrong-type",
+      "claim": "solved",
+      "step": 6,
+      "variant": "half",
+      "params": {
+        "rate": 9200,
+        "sideA": 4
+      },
+      "basis": "128 / 9.2 = 13.91 ns",
+      "checks": [
+        {
+          "field": "timeNs",
+          "eq": 13.91
+        },
+        {
+          "field": "mode",
+          "eq": "half"
+        },
+        {
+          "field": "sideA",
+          "eq": 4
+        },
+        {
+          "field": "rate",
+          "eq": 9200
+        }
+      ],
+      "accepted": false
+    }
+  ]
+}

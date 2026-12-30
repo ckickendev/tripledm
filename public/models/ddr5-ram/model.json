@@ -1,0 +1,74 @@
+{
+  "title": "Who answers when your PC asks its RAM?",
+  "question": "This DDR5 stick has eight memory chips. Your PC reads one piece of 64 bytes from it. Do all eight chips answer?",
+  "correct": "no",
+  "tryIt": "Step through the seven views first. Then stay on DDR5: two halves, open Tune and move Reads for half A from 0 to 8. Compare it with What if: no split and Half a stick.",
+  "answerTitle": "Only four of the eight chips answer",
+  "answer": [
+    "A DDR5 stick is split into two halves. Each half has four chips and 32 data wires, and works on its own. For one read, each of the four chips sends 16 bytes. Together that is 64 bytes, the piece a PC reads at a time.",
+    "The other four chips are free, so they can answer another read at the same time. At 6,400 million transfers a second, eight reads take 10 ns when both halves share them. If all eight are for the same half, they take 20 ns.",
+    "Why not use all eight chips together? A DDR5 chip sends 16 bits in a row on every wire. Eight chips would bring 128 bytes, and half of them would be bytes nobody asked for."
+  ],
+  "limits": [
+    "Only the time on the data wires is counted. Before the first byte, a read on this stick also waits for 52 clock ticks, about 16 ns.",
+    "The eight reads are all different, and each half can start its next read at once. Real programs also wait for closed rows, refresh and other traffic.",
+    "The version without a split is a what-if. No real DDR5 stick works like this.",
+    "The speed slider goes up to 9,200 MT/s, the speed that Micron announced for server sticks in May 2026. The stick shown here is made for 6,400 MT/s. Faster DDR5 kits for overclocking are not covered.",
+    "The outline and the places of the parts follow Kingston's drawing, which has no names for the small parts. We found the clock driver by comparing it with the drawing of a stick without one. The names of the power chip and the setup chip are our reading of their size and place.",
+    "The colors, the wires and the two close looks are simplified. The motion is about 650 million times slower than real life.",
+    "The study about single halves is a 2026 preprint by an engineer at GIGABYTE. The JEDEC standard itself was not opened."
+  ],
+  "sources": [
+    {
+      "title": "KVR64A52BS8-16: 16GB 1Rx8 PC5-6400 CL52 288-Pin CUDIMM",
+      "url": "https://kingston.com/datasheets/KVR64A52BS8-16.pdf",
+      "note": "Kingston, 2024. The stick in this model: size, drawing, eight chips, clock driver, 1.1 V and the 52 clock ticks."
+    },
+    {
+      "title": "DDR5 Memory Standard",
+      "url": "https://media.kingston.com/kingston/articles/MKF_954-DDR5-Collateral_us.pdf",
+      "note": "Kingston, 2022. The two 32-bit halves, 32 banks, 16 bits in a row and the error check inside each chip."
+    },
+    {
+      "title": "Micron DDR5: Client Module Features",
+      "url": "https://www.simms.co.uk/Uploads/Resources/27/357d2ced-2662-46ad-9d63-22f3ae58a98f.pdf",
+      "note": "Micron, 2021, copy on the website of Simms. 64 bytes from one half, 128 bytes from both, the power chip and the setup chip."
+    },
+    {
+      "title": "Single 32-bit Sub-Channel DDR5 DIMMs: Architecture, Performance Bounds, and Standardisation",
+      "url": "https://arxiv.org/abs/2605.08725",
+      "note": "Chih-Hua Ke, GIGABYTE, 2026, preprint. Why 64 bytes, and the top speeds of one half and two halves."
+    },
+    {
+      "title": "ASRock Develops HUDIMM Memory Standard: DDR5 with Just One Sub-channel",
+      "url": "https://www.techpowerup.com/348323/asrock-develops-hudimm-memory-standard-ddr5-with-just-one-sub-channel",
+      "note": "TechPowerUp, April 2026. Sticks with only one half."
+    },
+    {
+      "title": "Micron Begins Sampling of 256 GB DDR5 9200 MT/s RDIMM Server Modules",
+      "url": "https://www.techpowerup.com/348966/micron-begins-sampling-of-256-gb-ddr5-9200-mt-s-rdimm-server-modules",
+      "note": "Press release on TechPowerUp, May 2026. The highest speed on the slider."
+    },
+    {
+      "title": "Understanding CORSAIR CUDIMMs: A Technical Deep Dive",
+      "url": "https://www.corsair.com/ch/en/explorer/diy-builder/memory/understanding-corsair-cudimms-a-technical-deep-dive/",
+      "note": "Corsair. What the clock driver does."
+    },
+    {
+      "title": "KVR56U46BS8-16: 16GB 1Rx8 PC5-5600 CL46 288-Pin DIMM",
+      "url": "https://kingston.com/datasheets/KVR56U46BS8-16.pdf",
+      "note": "Kingston, 2022. A stick without a clock driver. Its drawing showed which part is new."
+    }
+  ],
+  "aiMistakes": [
+    "In a window that was not wide, both ends of the scene were cut off. The poster showed it. The scene now gets smaller to fit.",
+    "The label on the PC block disappeared when the block was made deeper, because the code no longer added it to the scene. A picture of the page showed it.",
+    "The label for the version without a split was first drawn across the small parts in the middle of the stick. It now sits over the left chips.",
+    "In the half stick, empty places for bytes were still shown under the missing chips. They are now hidden.",
+    "The first view asks which chips answer, but the numbers above it already said 4 of 8. That number was removed there."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare the bytes for one read and the top speeds with Micron and the 2026 preprint, and count the time of every setting beat by beat. No second AI and no human expert has reviewed it."
+}
