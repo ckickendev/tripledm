@@ -1,0 +1,67 @@
+{
+  "title": "The iron tower that is lighter than the air around it",
+  "question": "Put a round tube around the Eiffel Tower that just touches the four corners of its base. Is the iron of the tower heavier than the air in the tube?",
+  "correct": "no",
+  "tryIt": "Step through the seven views first. Then choose Square box and compare the two weights. In Sun on one side, open Tune and make the tower lean.",
+  "answerTitle": "The air in the tube is heavier",
+  "answer": [
+    "At 10 °C, the air in the tube weighs about 9,900 tonnes. The iron of the tower weighs 7,300 tonnes.",
+    "The tower looks huge, but it is almost all empty space. All its iron would fit in a cube with sides of about 9.8 meters. And air is not weightless: one cubic meter weighs about 1.2 kilograms, and the tube holds about 8.1 million cubic meters.",
+    "The shape matters. A square box around the tower holds only about 6,300 tonnes of air at the same temperature, and then the iron is heavier."
+  ],
+  "limits": [
+    "Only the iron is counted. With lifts, shops and antennas the tower weighs about 10,100 tonnes. That is more than the air in the tube at 10 °C.",
+    "The air is dry, with normal pressure at the ground. Its temperature is the same at every height.",
+    "The lean is a simple calculation. One side is warmer, and the warmth falls evenly to the other side. Nobody published the real difference, so the model cannot prove it.",
+    "Sources give different values for the largest lean. Wikipedia says up to 18 cm. Eiffel measured 15 cm from the normal place in August 1894.",
+    "The outline comes from measured data. The beams, arches, floors, lifts and the top are simplified, and the beams are drawn thicker. In the sun view, movements are drawn 200 times larger.",
+    "The official website of the tower could not be opened for this work, so its numbers were not compared."
+  ],
+  "sources": [
+    {
+      "title": "Model equations for the Eiffel Tower profile, Comptes Rendus Mécanique",
+      "url": "https://comptes-rendus.academie-sciences.fr/mecanique/item/10.1016/j.crme.2004.02.021.pdf",
+      "note": "Patrick Weidman and Iosif Pinelis, 2004. The measured outline, the wind plans and the two curves."
+    },
+    {
+      "title": "Eiffel Tower",
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "note": "Wikipedia. Height, base, weight of the iron, the names, and the square box of air."
+    },
+    {
+      "title": "What your bones have in common with the Eiffel Tower, Empirical Zeal",
+      "url": "https://aatishb.com/empiricalzeal/2015/03/09/eiffel-tower/",
+      "note": "Aatish Bhatia, 2015. The idea of the smallest tube around the tower."
+    },
+    {
+      "title": "Oscillations of the top of the Eiffel Tower",
+      "url": "https://www.wonders-of-the-world.net/Eiffel-Tower/Oscillations-of-the-top-of-the-Eiffel-tower.php",
+      "note": "wonders-of-the-world.net, a private website with an English version of Eiffel's own book. The measurements of August 1894."
+    },
+    {
+      "title": "Description of the Eiffel Tower",
+      "url": "https://www.wonders-of-the-world.net/Eiffel-Tower/Description-of-the-Eiffel-tower.php",
+      "note": "wonders-of-the-world.net, also from Eiffel's book. Floors, arches and legs."
+    },
+    {
+      "title": "Density of air",
+      "url": "https://en.wikipedia.org/wiki/Density_of_air",
+      "note": "Wikipedia. The weight of dry air at different temperatures."
+    },
+    {
+      "title": "Thermal Expansion - Linear Expansion Coefficients",
+      "url": "https://www.engineeringtoolbox.com/linear-expansion-coefficients-d_95.html",
+      "note": "The Engineering ToolBox. How much forged iron grows with heat."
+    }
+  ],
+  "aiMistakes": [
+    "A test expected 6,200 tonnes of air in the published square box, but the model gave about 6,080. The published number uses the thick air at the ground for the whole height. The test now compares both ways.",
+    "The first page showed the sign but no tower. The tower was built but never added to the scene. A picture of the page showed it.",
+    "The first text said that Eiffel feared the wind more than the weight. No source said this, so the sentence was removed.",
+    "In the sun view, the tip first leaned less than the tower below it. It now follows the same curve."
+  ],
+  "author": "TRIPLEDM, with AI",
+  "license": "MIT",
+  "thirdParty": "Visualize (MIT, Copyright (c) 2026 Aaryan), Three.js (MIT), and the fonts Manrope, IBM Plex Mono, Instrument Serif and Ballet (SIL Open Font License 1.1).",
+  "reviewNote": "This model is an AI draft. Tests compare the weight of air, the outline of the tower and the box of air with the sources, and calculate the lean in a second way. No second AI and no human expert has reviewed it."
+}
